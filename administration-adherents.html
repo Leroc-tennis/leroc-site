@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Gestion des comptes adhérents du LEROC.">
+  <title>Administration des adhérents — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-wrap{max-width:1100px;margin:0 auto}
+    .admin-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+    .admin-list{display:grid;gap:12px;margin-top:24px}
+    .admin-member{border:1px solid var(--line);padding:18px;border-radius:4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+    .admin-member h3{margin:0;font:700 18px Manrope,sans-serif}
+    .admin-meta{font-size:13px;color:var(--muted);margin:4px 0}
+    .admin-status{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .admin-actions button{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:3px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+    .admin-actions button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+    .admin-actions button:disabled{opacity:.5;cursor:wait}
+    .admin-empty{color:var(--muted);padding:18px;border:1px dashed var(--line)}
+    @media(max-width:700px){.admin-member{grid-template-columns:1fr}.admin-actions{justify-content:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Gestion du club</p>
+      <h1>Administration des adhérents</h1>
+      <p>Examinez les demandes et gérez les autorisations d’accès aux espaces réservés.</p>
+    </section>
+    <section class="content-section">
+      <div class="admin-wrap">
+        <div class="section-heading"><p class="eyebrow">Comptes LEROC</p><h2>Gestion des comptes</h2></div>
+        <p id="admin-message" class="admin-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
+        <div id="admin-list" class="admin-list"></div>
+        <p style="margin-top:1.5rem"><a class="text-link" href="espace-adherents.html">← Retour à l’espace adhérents</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (async function () {
+      const message = document.getElementById('admin-message');
+      const list = document.getElementById('admin-list');
+      const labels = { pending: 'En attente', approved: 'Validé', rejected: 'Refusé', disabled: 'Désactivé' };
+
+      if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
+        message.textContent = "Le service d’administration est indisponible pour le moment.";
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        window.LEROC_SUPABASE_URL,
+        window.LEROC_SUPABASE_PUBLISHABLE_KEY
+      );
+
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        message.textContent = "Vous devez être connecté avec un compte administrateur.";
+        return;
+      }
+
+      const currentUserId = sessionData.session.user.id;
+      const { data: me, error: meError } = await client
+        .from('profiles')
+        .select('status,role')
+        .eq('id', currentUserId)
+        .single();
+
+      if (meError || !me || me.role !== 'admin' || me.status !== 'approved') {
+        message.textContent = "Accès refusé : cette page est réservée aux administrateurs validés du LEROC.";
+        return;
+      }
+
+      async function loadProfiles() {
+        message.textContent = "Chargement des comptes…";
+        list.replaceChildren();
+
+        const { data: profiles, error } = await client
+          .from('profiles')
+          .select('id,first_name,last_name,phone,status,role,created_at')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          message.textContent = "Impossible de charger les comptes. Vérifiez les autorisations Supabase.";
+          return;
+        }
+
+        if (!profiles || profiles.length === 0) {
+          message.textContent = "Aucun compte à afficher.";
+          return;
+        }
+
+        message.textContent = profiles.length + " compte(s) trouvé(s).";
+        profiles.forEach(profile => {
+          const card = document.createElement('article');
+          card.className = 'admin-member';
+
+          const info = document.createElement('div');
+          const name = document.createElement('h3');
+          name.textContent = [profile.first_name, profile.last_name].filter(Boolean).join(' ') || 'Nom non renseigné';
+          const details = document.createElement('p');
+          details.className = 'admin-meta';
+          details.textContent = (profile.phone || 'Téléphone non renseigné') + ' · ' + (profile.role === 'admin' ? 'Administrateur' : 'Adhérent');
+          const status = document.createElement('p');
+          status.className = 'admin-status';
+          status.textContent = 'Statut : ' + (labels[profile.status] || profile.status);
+          info.append(name, details, status);
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-actions';
+
+          const addAction = (label, nextStatus, primary) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            if (primary) button.classList.add('primary');
+            if (profile.id === currentUserId && nextStatus !== 'approved') {
+              button.disabled = true;
+              button.title = 'Pour éviter de bloquer votre propre accès administrateur';
+            }
+            button.addEventListener('click', async () => {
+              button.disabled = true;
+              const { error: updateError } = await client
+                .from('profiles')
+                .update({ status: nextStatus })
+                .eq('id', profile.id);
+              if (updateError) {
+                message.textContent = "La modification n’a pas abouti. Vérifiez les règles de sécurité Supabase.";
+                button.disabled = false;
+                return;
+              }
+              await loadProfiles();
+            });
+            actions.append(button);
+          };
+
+          if (profile.status !== 'approved') addAction('Valider', 'approved', true);
+          if (profile.status !== 'rejected') addAction('Refuser', 'rejected', false);
+          if (profile.status !== 'disabled') addAction('Désactiver', 'disabled', false);
+          card.append(info, actions);
+          list.append(card);
+        });
+      }
+
+      await loadProfiles();
+    })();
+  </script>
+</body>
+</html>
