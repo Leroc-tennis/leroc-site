@@ -20,6 +20,9 @@ if (signupForm && loginForm) {
   const signupMessage = document.querySelector('#signup-message');
   const loginMessage = document.querySelector('#login-message');
   const logoutButton = document.querySelector('#logout-button');
+  const resetRequestForm = document.querySelector('#reset-request-form');
+  const newPasswordForm = document.querySelector('#new-password-form');
+  const passwordMessage = document.querySelector('#password-message');
 
   if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
     signupMessage.textContent = "Le service d'inscription n'est pas disponible pour le moment. Merci de réessayer plus tard.";
@@ -59,6 +62,58 @@ if (signupForm && loginForm) {
       loginMessage.textContent = "Bonjour " + (profile.first_name || "") + " ! Votre compte est validé. Les rubriques réservées seront accessibles depuis votre espace.";
       logoutButton.hidden = false;
     };
+
+    client.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        newPasswordForm.hidden = false;
+        resetRequestForm.hidden = true;
+        passwordMessage.textContent = "Choisissez votre nouveau mot de passe.";
+      }
+    });
+
+    resetRequestForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      passwordMessage.textContent = "";
+      const email = String(new FormData(resetRequestForm).get('email') || '').trim();
+      const submit = resetRequestForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      submit.textContent = "Envoi en cours…";
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://leroc-tennis.github.io/leroc-site/espace-adherents.html"
+      });
+      submit.disabled = false;
+      submit.textContent = "Recevoir un lien de réinitialisation";
+      passwordMessage.textContent = error
+        ? "Impossible d'envoyer le lien : " + error.message
+        : "Si cette adresse correspond à un compte, un e-mail de réinitialisation vient d'être envoyé. Consultez votre boîte de réception.";
+    });
+
+    newPasswordForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(newPasswordForm);
+      const password = String(form.get('password') || '');
+      const confirmation = String(form.get('password_confirm') || '');
+      if (password.length < 8 || password !== confirmation) {
+        passwordMessage.textContent = password !== confirmation
+          ? "Les deux mots de passe ne correspondent pas."
+          : "Le mot de passe doit contenir au moins 8 caractères.";
+        return;
+      }
+      const submit = newPasswordForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      submit.textContent = "Enregistrement…";
+      const { error } = await client.auth.updateUser({ password });
+      submit.disabled = false;
+      submit.textContent = "Enregistrer le nouveau mot de passe";
+      passwordMessage.textContent = error
+        ? "La modification a échoué : " + error.message
+        : "Votre mot de passe a été modifié. Vous pouvez maintenant vous connecter.";
+      if (!error) {
+        newPasswordForm.reset();
+        newPasswordForm.hidden = true;
+        resetRequestForm.hidden = false;
+      }
+    });
 
     signupForm.addEventListener('submit', async (event) => {
       event.preventDefault();
