@@ -113,7 +113,7 @@
           name.textContent = [profile.first_name, profile.last_name].filter(Boolean).join(' ') || 'Nom non renseigné';
           const details = document.createElement('p');
           details.className = 'admin-meta';
-          details.textContent = (profile.phone || 'Téléphone non renseigné') + ' · ' + (profile.role === 'admin' ? 'Administrateur' : 'Adhérent');
+          details.textContent = 'Téléphone : ' + (profile.phone || 'non renseigné') + ' · ' + (profile.role === 'admin' ? 'Administrateur' : 'Adhérent');
           const status = document.createElement('p');
           status.className = 'admin-status';
           status.textContent = 'Statut : ' + (labels[profile.status] || profile.status);
