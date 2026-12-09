@@ -52,10 +52,11 @@
         .select('first_name, last_name, status, role')
         .eq('id', authData.user.id)
         .maybeSingle();
+      const { data: approvedCheck, error: approvedError } = await client.rpc('is_leroc_approved_member');
+      const { data: adminCheck, error: adminError } = await client.rpc('is_leroc_admin');
       const { data, error } = await client
         .from('private_content')
-        .select('title, body')
-        .eq('section_key', 'test');
+        .select('id, section_key, title, body');
       await client.auth.signOut();
       if (profileError) {
         result.textContent = 'Connexion réussie, mais lecture du profil impossible : ' + profileError.message;
@@ -63,13 +64,15 @@
         const profileInfo = profile
           ? 'Profil reconnu : ' + profile.first_name + ' ' + profile.last_name + '\nStatut : ' + profile.status + '\nRôle : ' + profile.role + '\n\n'
           : 'Aucun profil trouvé pour ce compte.\n\n';
+        const checks = 'Vérification adhérent autorisé : ' + (approvedError ? 'ERREUR — ' + approvedError.message : String(approvedCheck)) +
+          '\nVérification administrateur : ' + (adminError ? 'ERREUR — ' + adminError.message : String(adminCheck)) + '\n\n';
         if (error) {
-          result.textContent = profileInfo + 'Erreur de lecture du contenu privé : ' + error.message;
+          result.textContent = profileInfo + checks + 'Erreur de lecture du contenu privé : ' + error.message;
         } else if (data && data.length > 0) {
-          result.textContent = profileInfo + 'ACCÈS AUTORISÉ : ce compte peut lire le contenu réservé.\n\n' +
-            data.map(item => item.title + '\n' + (item.body || '')).join('\n\n');
+          result.textContent = profileInfo + checks + 'ACCÈS AUTORISÉ : ' + data.length + ' contenu(s) visible(s).\n\n' +
+            data.map(item => 'Rubrique : ' + item.section_key + '\n' + item.title + '\n' + (item.body || '')).join('\n\n');
         } else {
-          result.textContent = profileInfo + 'La connexion fonctionne, mais aucun contenu de test n’est visible pour ce compte.';
+          result.textContent = profileInfo + checks + 'La connexion fonctionne, mais aucune ligne de la table private_content n’est visible.';
         }
       }
     });
