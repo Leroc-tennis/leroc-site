@@ -69,6 +69,16 @@
             <button class="auth-submit" type="submit">Me connecter</button>
           </form>
           <p id="login-message" class="auth-message" role="status" aria-live="polite"></p>
+          <form id="reset-request-form" class="auth-form">
+            <label>Mot de passe oublié ? Saisissez votre adresse e-mail<input name="email" type="email" autocomplete="email" required></label>
+            <button class="auth-submit" type="submit">Recevoir un lien de réinitialisation</button>
+          </form>
+          <form id="new-password-form" class="auth-form" hidden>
+            <label>Nouveau mot de passe<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>Confirmer le nouveau mot de passe<input name="password_confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button class="auth-submit" type="submit">Enregistrer le nouveau mot de passe</button>
+          </form>
+          <p id="password-message" class="auth-message" role="status" aria-live="polite"></p>
           <button id="logout-button" class="auth-submit" type="button" hidden style="margin-top:14px">Me déconnecter</button>
         </section>
       </div>
