@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérification de sécurité — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="content-section" style="max-width:760px;margin:50px auto">
+    <h1>Vérification de sécurité</h1>
+    <p>Cette page vérifie la lecture de la table privée sans utiliser de compte adhérent.</p>
+    <p id="result">Vérification en cours…</p>
+    <p><a href="index.html">Retour au site</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    (async () => {
+      const result = document.getElementById('result');
+      if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
+        result.textContent = "Configuration Supabase introuvable.";
+        return;
+      }
+      const client = window.supabase.createClient(
+        window.LEROC_SUPABASE_URL,
+        window.LEROC_SUPABASE_PUBLISHABLE_KEY,
+        { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+      );
+      const { data, error } = await client.from('private_content').select('title');
+      if (error) {
+        result.textContent = "La requête a été refusée : " + error.message;
+      } else if (!data || data.length === 0) {
+        result.textContent = "TEST RÉUSSI : aucun contenu privé n’est visible sans connexion.";
+      } else {
+        result.textContent = "ATTENTION : du contenu privé est visible sans connexion (" + data.length + " ligne(s)).";
+      }
+    })();
+  </script>
+</body>
+</html>
