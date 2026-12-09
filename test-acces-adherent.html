@@ -44,7 +44,9 @@
       const password = document.getElementById('password').value;
       const { data: authData, error: loginError } = await client.auth.signInWithPassword({ email, password });
       if (loginError) {
-        result.textContent = 'Connexion impossible : vérifiez l’adresse e-mail, le mot de passe et la confirmation de l’adresse.';
+        result.textContent = 'Connexion impossible. Détail communiqué par Supabase : ' + loginError.message +
+          (loginError.code ? '\nCode : ' + loginError.code : '') +
+          (loginError.status ? '\nStatut HTTP : ' + loginError.status : '');
         return;
       }
       const { data: profile, error: profileError } = await client
