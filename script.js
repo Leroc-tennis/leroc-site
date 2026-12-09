@@ -51,8 +51,8 @@ if (signupForm && loginForm) {
         await client.auth.signOut();
         const messages = {
           pending: "Votre adresse e-mail est confirmée, mais votre demande est encore en attente de validation par un responsable du LEROC.",
-          rejected: "Votre demande de compte n'a pas été acceptée. Vous pouvez contacter le club pour obtenir des informations.",
-          disabled: "Votre compte a été désactivé. Merci de contacter un responsable du LEROC."
+          rejected: "Votre demande de compte a été refusée par un responsable du LEROC. Vous pouvez contacter le club pour obtenir des informations.",
+          disabled: "Votre compte a été désactivé par un responsable du LEROC. Vous ne pouvez plus accéder aux espaces réservés. Contactez le club si vous pensez qu’il s’agit d’une erreur."
         };
         loginMessage.textContent = messages[profile.status] || "Votre compte n'est pas encore autorisé à accéder à cet espace.";
         logoutButton.hidden = true;
@@ -177,7 +177,11 @@ if (signupForm && loginForm) {
       submit.textContent = "Me connecter";
 
       if (error) {
-        loginMessage.textContent = "Connexion impossible : vérifiez votre adresse e-mail et votre mot de passe, ainsi que la confirmation de votre adresse e-mail.";
+        loginMessage.textContent = error.code === "email_not_confirmed"
+          ? "Votre adresse e-mail n’a pas encore été confirmée. Consultez le message envoyé par Supabase."
+          : error.code === "user_banned"
+            ? "Ce compte a été désactivé. Contactez un responsable du LEROC."
+            : "Connexion impossible : vérifiez votre adresse e-mail et votre mot de passe. Si votre compte a été désactivé, le message correspondant s’affichera après une connexion réussie.";
         return;
       }
       await showProfileStatus(data.user);
