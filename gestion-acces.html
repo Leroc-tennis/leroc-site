@@ -37,13 +37,15 @@
     <section class="content-section">
       <div class="access-wrap">
         <p id="access-message" class="access-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
-        <p class="access-help">Choisissez un niveau pour chaque rubrique, puis appuyez sur « Enregistrer les modifications ». Les réglages seront communs à tous les visiteurs.</p>
-        <div id="access-settings"></div>
-        <div class="access-actions">
-          <button id="save-access" class="access-save" type="button" disabled>Enregistrer les modifications</button>
-          <span id="save-status" class="access-help" aria-live="polite"></span>
+        <div id="access-panel" hidden>
+          <p class="access-help">Choisissez un niveau pour chaque rubrique, puis appuyez sur « Enregistrer les modifications ». Les réglages seront communs à tous les visiteurs.</p>
+          <div id="access-settings"></div>
+          <div class="access-actions">
+            <button id="save-access" class="access-save" type="button" disabled>Enregistrer les modifications</button>
+            <span id="save-status" class="access-help" aria-live="polite"></span>
+          </div>
+          <a class="access-back" href="administration-adherents.html">← Retour à l’administration</a>
         </div>
-        <a class="access-back" href="administration-adherents.html">← Retour à l’administration</a>
       </div>
     </section>
   </main>
@@ -57,6 +59,7 @@
       const container = document.getElementById('access-settings');
       const saveButton = document.getElementById('save-access');
       const saveStatus = document.getElementById('save-status');
+      const accessPanel = document.getElementById('access-panel');
 
       const groups = [
         { title: 'Navigation principale', keys: ['accueil', 'le-club', 'competitions', 'actualites', 'partenaires', 'plus'] },
@@ -147,6 +150,7 @@
         return;
       }
 
+      accessPanel.hidden = false;
       message.textContent = "Vous pouvez modifier les niveaux d’accès. Les changements ne seront appliqués qu’après enregistrement.";
       saveButton.disabled = false;
 
