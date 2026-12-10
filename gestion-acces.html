@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Gestion des accès aux rubriques du site LEROC.">
+  <title>Gestion des accès — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .access-wrap{max-width:1000px;margin:0 auto}
+    .access-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+    .access-group{margin:28px 0}
+    .access-group h2{font:700 20px Manrope,sans-serif;margin:0 0 12px}
+    .access-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,240px);gap:18px;align-items:center;padding:15px 16px;border:1px solid var(--line);border-bottom:0;background:#fff}
+    .access-row:last-child{border-bottom:1px solid var(--line)}
+    .access-row label{font-weight:600}
+    .access-row select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;font:600 14px 'DM Sans',sans-serif;color:var(--dark)}
+    .access-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0}
+    .access-save{border:0;border-radius:4px;background:var(--red);color:#fff;padding:13px 20px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+    .access-save:disabled{opacity:.55;cursor:wait}
+    .access-help{font-size:13px;color:var(--muted);max-width:720px}
+    .access-back{display:inline-block;margin-top:12px;color:var(--red);font-weight:700}
+    @media(max-width:600px){.access-row{grid-template-columns:1fr;gap:8px}.access-row select{max-width:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><p class="eyebrow">Gestion du club</p><h1>Gestion des accès au site</h1><p>Choisissez qui peut consulter chaque rubrique du site LEROC.</p></section>
+    <section class="content-section">
+      <div class="access-wrap">
+        <p id="access-message" class="access-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
+        <p class="access-help">Choisissez un niveau pour chaque rubrique, puis appuyez sur « Enregistrer les modifications ». Les réglages seront communs à tous les visiteurs.</p>
+        <div id="access-settings"></div>
+        <div class="access-actions">
+          <button id="save-access" class="access-save" type="button" disabled>Enregistrer les modifications</button>
+          <span id="save-status" class="access-help" aria-live="polite"></span>
+        </div>
+        <a class="access-back" href="administration-adherents.html">← Retour à l’administration</a>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (async function () {
+      const message = document.getElementById('access-message');
+      const container = document.getElementById('access-settings');
+      const saveButton = document.getElementById('save-access');
+      const saveStatus = document.getElementById('save-status');
+
+      const groups = [
+        { title: 'Navigation principale', keys: ['accueil', 'le-club', 'competitions', 'actualites', 'partenaires', 'plus'] },
+        { title: 'Le club', keys: ['presentation', 'installations', 'administration-club', 'enseignants-dirigeants'] },
+        { title: 'Compétitions', keys: ['competitions-adultes', 'competitions-jeunes', 'competitions-resultats', 'competitions-tournois', 'competitions-classements'] },
+        { title: 'Services et informations', keys: ['boutique', 'calendrier', 'actu-tennis', 'acces-horaires', 'galerie-photos', 'documents-utiles', 'liens-utiles'] },
+        { title: 'Comptes et administration', keys: ['espace-adherents', 'administration'] }
+      ];
+
+      if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
+        message.textContent = "Le service est indisponible pour le moment.";
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        window.LEROC_SUPABASE_URL,
+        window.LEROC_SUPABASE_PUBLISHABLE_KEY,
+        { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
+      );
+
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        message.textContent = "Connectez-vous avec un compte administrateur validé pour gérer les accès.";
+        return;
+      }
+
+      const { data: profile, error: profileError } = await client
+        .from('profiles')
+        .select('status,role')
+        .eq('id', sessionData.session.user.id)
+        .single();
+
+      if (profileError || !profile || profile.status !== 'approved' || profile.role !== 'admin') {
+        message.textContent = "Accès refusé : cette rubrique est réservée aux administrateurs validés du LEROC.";
+        return;
+      }
+
+      const { data: settings, error: settingsError } = await client
+        .from('site_access_settings')
+        .select('section_key,label,access_level');
+
+      if (settingsError) {
+        message.textContent = "La table des réglages n’est pas encore prête. Il faudra d’abord exécuter le fichier supabase-gestion-acces.sql dans Supabase.";
+        return;
+      }
+
+      const settingsByKey = new Map((settings || []).map(item => [item.section_key, item]));
+      const controls = new Map();
+
+      groups.forEach(group => {
+        const section = document.createElement('section');
+        section.className = 'access-group';
+        const heading = document.createElement('h2');
+        heading.textContent = group.title;
+        section.append(heading);
+
+        group.keys.forEach(key => {
+          const item = settingsByKey.get(key);
+          if (!item) return;
+          const row = document.createElement('div');
+          row.className = 'access-row';
+          const label = document.createElement('label');
+          label.textContent = item.label;
+          label.htmlFor = 'access-' + key;
+          const select = document.createElement('select');
+          select.id = 'access-' + key;
+          select.setAttribute('aria-label', 'Accès pour ' + item.label);
+          [
+            { value: 'public', label: 'Accessible à tous' },
+            { value: 'members', label: 'Adhérents validés' },
+            { value: 'admins', label: 'Administrateurs uniquement' }
+          ].forEach(optionData => {
+            const option = document.createElement('option');
+            option.value = optionData.value;
+            option.textContent = optionData.label;
+            select.append(option);
+          });
+          select.value = item.access_level;
+          controls.set(key, select);
+          row.append(label, select);
+          section.append(row);
+        });
+        if (section.children.length > 1) container.append(section);
+      });
+
+      if (!settings || settings.length === 0) {
+        message.textContent = "Aucun réglage n’a été trouvé. Vérifiez le script SQL dans Supabase.";
+        return;
+      }
+
+      message.textContent = "Vous pouvez modifier les niveaux d’accès. Les changements ne seront appliqués qu’après enregistrement.";
+      saveButton.disabled = false;
+
+      saveButton.addEventListener('click', async () => {
+        saveButton.disabled = true;
+        saveButton.textContent = 'Enregistrement…';
+        saveStatus.textContent = '';
+        const updates = Array.from(controls.entries()).map(([sectionKey, select]) => ({
+          section_key: sectionKey,
+          access_level: select.value,
+          updated_at: new Date().toISOString(),
+          updated_by: sessionData.session.user.id
+        }));
+        const { error } = await client
+          .from('site_access_settings')
+          .upsert(updates, { onConflict: 'section_key' });
+        saveButton.disabled = false;
+        saveButton.textContent = 'Enregistrer les modifications';
+        if (error) {
+          saveStatus.textContent = "L’enregistrement a échoué. Vérifiez les autorisations Supabase.";
+          return;
+        }
+        saveStatus.textContent = "Modifications enregistrées.";
+      });
+    })();
+  </script>
+</body>
+</html>
