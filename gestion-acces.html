@@ -138,6 +138,11 @@
             select.append(option);
           });
           select.value = item.access_level;
+          if (key === "administration") {
+            select.value = "admins";
+            select.disabled = true;
+            select.title = "Cette rubrique reste exclusivement réservée aux administrateurs validés.";
+          }
           controls.set(key, select);
           row.append(label, select);
           section.append(row);
