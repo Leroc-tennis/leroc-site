@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <title>Rubrique compétition — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .member-content{max-width:900px;margin:0 auto}
+    .member-notice{padding:16px 18px;background:var(--cream);border-left:3px solid var(--red);margin:22px 0}
+    .member-article{padding:22px 0;border-bottom:1px solid var(--line)}
+    .member-article h2{font:700 22px Manrope,sans-serif;margin:0 0 10px}
+    .member-article p{white-space:pre-wrap;color:#555}
+    .member-back{display:inline-block;margin-top:24px;color:var(--red);font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a class="active" href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><p class="eyebrow">Espace adhérents</p><h1 id="rubric-title">Compétitions</h1><p id="rubric-subtitle">Informations réservées aux adhérents validés du LEROC.</p></section>
+    <section class="content-section">
+      <div class="member-content">
+        <p id="member-message" class="member-notice" role="status" aria-live="polite">Vérification de votre accès…</p>
+        <div id="member-articles"></div>
+        <a class="member-back" href="competitions.html">← Retour aux cinq rubriques</a>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js?v=20261210-competitions1"></script>
+  <script>
+    (async function () {
+      const sections = {
+        adultes: { title: "Équipes adultes", key: "competitions-adultes" },
+        jeunes: { title: "Équipes jeunes", key: "competitions-jeunes" },
+        resultats: { title: "Résultats", key: "competitions-resultats" },
+        tournois: { title: "Tournois", key: "competitions-tournois" },
+        classements: { title: "Classements", key: "competitions-classements" }
+      };
+      const params = new URLSearchParams(window.location.search);
+      const section = sections[params.get("rubrique")];
+      const message = document.getElementById("member-message");
+      const articles = document.getElementById("member-articles");
+
+      if (!section) {
+        message.textContent = "Cette rubrique n’existe pas. Retournez à la page Compétitions.";
+        return;
+      }
+      document.title = section.title + " — LEROC";
+      document.getElementById("rubric-title").textContent = section.title;
+
+      if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
+        message.textContent = "Le service est momentanément indisponible. Réessayez plus tard.";
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        window.LEROC_SUPABASE_URL,
+        window.LEROC_SUPABASE_PUBLISHABLE_KEY,
+        { auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true } }
+      );
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        message.textContent = "Connectez-vous à votre compte LEROC pour consulter cette rubrique.";
+        return;
+      }
+
+      const { data: profile, error: profileError } = await client
+        .from("profiles")
+        .select("status")
+        .eq("id", sessionData.session.user.id)
+        .single();
+
+      if (profileError || !profile || profile.status !== "approved") {
+        await client.auth.signOut();
+        message.textContent = "Votre compte doit être validé par un responsable du LEROC pour accéder à cette rubrique.";
+        return;
+      }
+
+      const { data: rows, error } = await client
+        .from("private_content")
+        .select("title,body,created_at")
+        .eq("section_key", section.key)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        message.textContent = "Impossible de charger le contenu pour le moment. Réessayez plus tard.";
+        return;
+      }
+      message.textContent = rows && rows.length
+        ? "Accès autorisé. Voici les informations de cette rubrique."
+        : "Accès autorisé. Cette rubrique est prête ; son contenu sera ajouté prochainement.";
+      (rows || []).forEach(row => {
+        const article = document.createElement("article");
+        article.className = "member-article";
+        const title = document.createElement("h2");
+        title.textContent = row.title || section.title;
+        const body = document.createElement("p");
+        body.textContent = row.body || "";
+        article.append(title, body);
+        articles.append(article);
+      });
+    })();
+  </script>
+</body>
+</html>
