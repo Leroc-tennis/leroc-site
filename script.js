@@ -63,8 +63,10 @@ if (signupForm && loginForm) {
       logoutButton.hidden = false;
     };
 
-    client.auth.onAuthStateChange((event) => {
+    let recoverySessionReady = false;
+    client.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') {
+        recoverySessionReady = Boolean(session);
         newPasswordForm.hidden = false;
         resetRequestForm.hidden = true;
         passwordMessage.textContent = "Choisissez votre nouveau mot de passe.";
@@ -97,6 +99,11 @@ if (signupForm && loginForm) {
         passwordMessage.textContent = password !== confirmation
           ? "Les deux mots de passe ne correspondent pas."
           : "Le mot de passe doit contenir au moins 8 caractères.";
+        return;
+      }
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session || !recoverySessionReady) {
+        passwordMessage.textContent = "Le lien de réinitialisation a été ouvert, mais la session temporaire n'est pas disponible. Demandez un nouveau lien et ouvrez-le directement dans Safari, sans copier-coller l'adresse.";
         return;
       }
       const submit = newPasswordForm.querySelector('button[type="submit"]');
