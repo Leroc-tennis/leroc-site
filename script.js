@@ -23,6 +23,8 @@ if (signupForm && loginForm) {
   const resetRequestForm = document.querySelector('#reset-request-form');
   const newPasswordForm = document.querySelector('#new-password-form');
   const passwordMessage = document.querySelector('#password-message');
+  // Une session de récupération ne doit pas être traitée comme une connexion ordinaire.
+  let passwordRecoveryInProgress = /(?:[?&#])type=recovery(?:&|$)/.test(window.location.search + window.location.hash);
 
   if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
     signupMessage.textContent = "Le service d'inscription n'est pas disponible pour le moment. Merci de réessayer plus tard.";
@@ -74,6 +76,7 @@ if (signupForm && loginForm) {
 
     client.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
+        passwordRecoveryInProgress = true;
         newPasswordForm.hidden = false;
         resetRequestForm.hidden = true;
         passwordMessage.textContent = "Choisissez votre nouveau mot de passe.";
@@ -208,7 +211,9 @@ if (signupForm && loginForm) {
     });
 
     client.auth.getSession().then(({ data }) => {
-      if (data.session) showProfileStatus(data.session.user);
+      // Ne pas appeler showProfileStatus pendant une récupération : cette fonction
+      // déconnecte volontairement les comptes en attente de validation.
+      if (data.session && !passwordRecoveryInProgress) showProfileStatus(data.session.user);
     });
   }
 }
