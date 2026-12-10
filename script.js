@@ -63,10 +63,8 @@ if (signupForm && loginForm) {
       logoutButton.hidden = false;
     };
 
-    let recoverySessionReady = false;
-    client.auth.onAuthStateChange((event, session) => {
+    client.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
-        recoverySessionReady = Boolean(session);
         newPasswordForm.hidden = false;
         resetRequestForm.hidden = true;
         passwordMessage.textContent = "Choisissez votre nouveau mot de passe.";
@@ -102,7 +100,7 @@ if (signupForm && loginForm) {
         return;
       }
       const { data: sessionData, error: sessionError } = await client.auth.getSession();
-      if (sessionError || !sessionData.session || !recoverySessionReady) {
+      if (sessionError || !sessionData.session) {
         passwordMessage.textContent = "Le lien de réinitialisation a été ouvert, mais la session temporaire n'est pas disponible. Demandez un nouveau lien et ouvrez-le directement dans Safari, sans copier-coller l'adresse.";
         return;
       }
