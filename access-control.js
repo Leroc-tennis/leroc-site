@@ -99,14 +99,16 @@
       document.querySelectorAll("a[href]").forEach(anchor => {
         const key = keyForLink(anchor);
         if (!key) return;
-        const level = settings.get(key);
+        // La rubrique Plus doit toujours rester visible pour permettre la connexion.
+        const level = key === "plus" ? "public" : settings.get(key);
         if (!level || !permitted(level, user)) {
           anchor.hidden = true;
           anchor.setAttribute("aria-hidden", "true");
         }
       });
 
-      const currentLevel = settings.get(currentKey);
+      // La page Plus reste publique, même si un ancien réglage Supabase la marque privée.
+      const currentLevel = currentKey === "plus" ? "public" : settings.get(currentKey);
       if (!currentLevel || !permitted(currentLevel, user)) {
         showDenied(currentLevel === "admins"
           ? "Cette rubrique est réservée aux administrateurs validés du LEROC."
