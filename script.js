@@ -33,9 +33,9 @@ if (signupForm && loginForm) {
       window.LEROC_SUPABASE_PUBLISHABLE_KEY,
       {
         auth: {
-          // Le flux PKCE évite le problème de récupération de session observé sur Safari.
-          // Le lien doit être demandé et ouvert dans le même navigateur et appareil.
-          flowType: 'pkce',
+          // Le site LEROC est un site statique côté navigateur (GitHub Pages).
+          // Le flux implicit est adapté à ce fonctionnement sans serveur ni échange PKCE.
+          flowType: 'implicit',
           detectSessionInUrl: true,
           persistSession: true
         }
