@@ -175,7 +175,9 @@
         saveButton.disabled = false;
         saveButton.textContent = 'Enregistrer les modifications';
         if (error) {
-          saveStatus.textContent = "L’enregistrement a échoué. Vérifiez les autorisations Supabase.";
+          console.error("Erreur détaillée lors de l’enregistrement des accès LEROC :", error);
+          const details = [error.message, error.details, error.hint, error.code].filter(Boolean).join(" — ");
+          saveStatus.textContent = "Échec de l’enregistrement : " + (details || "erreur Supabase non précisée");
           return;
         }
         saveStatus.textContent = "Modifications enregistrées.";
