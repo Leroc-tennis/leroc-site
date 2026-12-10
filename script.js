@@ -30,7 +30,16 @@ if (signupForm && loginForm) {
   } else {
     const client = window.supabase.createClient(
       window.LEROC_SUPABASE_URL,
-      window.LEROC_SUPABASE_PUBLISHABLE_KEY
+      window.LEROC_SUPABASE_PUBLISHABLE_KEY,
+      {
+        auth: {
+          // Le flux PKCE évite le problème de récupération de session observé sur Safari.
+          // Le lien doit être demandé et ouvert dans le même navigateur et appareil.
+          flowType: 'pkce',
+          detectSessionInUrl: true,
+          persistSession: true
+        }
+      }
     );
 
     const showProfileStatus = async (user) => {
