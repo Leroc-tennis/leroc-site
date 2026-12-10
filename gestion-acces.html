@@ -107,6 +107,21 @@
       }
 
       const settingsByKey = new Map((settings || []).map(item => [item.section_key, item]));
+
+      // Plus doit toujours rester public pour que les visiteurs trouvent la connexion.
+      const plusSetting = settingsByKey.get('plus');
+      if (plusSetting && plusSetting.access_level !== 'public') {
+        const { error: plusError } = await client
+          .from('site_access_settings')
+          .update({ access_level: 'public', updated_at: new Date().toISOString(), updated_by: sessionData.session.user.id })
+          .eq('section_key', 'plus');
+        if (plusError) {
+          message.textContent = "Impossible de sécuriser automatiquement l’accès à Plus : " + plusError.message;
+          return;
+        }
+        plusSetting.access_level = 'public';
+      }
+
       const controls = new Map();
 
       groups.forEach(group => {
@@ -142,6 +157,11 @@
             select.value = "admins";
             select.disabled = true;
             select.title = "Cette rubrique reste exclusivement réservée aux administrateurs validés.";
+          }
+          if (key === "plus") {
+            select.value = "public";
+            select.disabled = true;
+            select.title = "Cette rubrique reste obligatoirement accessible à tous pour permettre aux visiteurs de se connecter.";
           }
           controls.set(key, select);
           row.append(label, select);
