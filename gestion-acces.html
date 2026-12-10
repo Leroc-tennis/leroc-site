@@ -165,6 +165,7 @@
         saveStatus.textContent = '';
         const updates = Array.from(controls.entries()).map(([sectionKey, select]) => ({
           section_key: sectionKey,
+          label: settingsByKey.get(sectionKey).label,
           access_level: select.value,
           updated_at: new Date().toISOString(),
           updated_by: sessionData.session.user.id
