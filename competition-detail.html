@@ -68,21 +68,48 @@
         window.LEROC_SUPABASE_PUBLISHABLE_KEY,
         { auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true } }
       );
-      const { data: sessionData, error: sessionError } = await client.auth.getSession();
-      if (sessionError || !sessionData.session) {
-        message.textContent = "Connectez-vous à votre compte LEROC pour consulter cette rubrique.";
+
+      const { data: accessSetting, error: settingError } = await client
+        .from("site_access_settings")
+        .select("access_level")
+        .eq("section_key", section.key)
+        .single();
+
+      if (settingError || !accessSetting) {
+        message.textContent = "Impossible de vérifier les droits d’accès à cette rubrique. Réessayez plus tard.";
         return;
       }
 
-      const { data: profile, error: profileError } = await client
-        .from("profiles")
-        .select("status")
-        .eq("id", sessionData.session.user.id)
-        .single();
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError) {
+        message.textContent = "Impossible de vérifier votre connexion. Réessayez plus tard.";
+        return;
+      }
 
-      if (profileError || !profile || profile.status !== "approved") {
-        await client.auth.signOut();
-        message.textContent = "Votre compte doit être validé par un responsable du LEROC pour accéder à cette rubrique.";
+      let profile = null;
+      if (sessionData.session) {
+        const { data, error } = await client
+          .from("profiles")
+          .select("status,role")
+          .eq("id", sessionData.session.user.id)
+          .single();
+        if (!error) profile = data;
+      }
+
+      const approved = !!profile && profile.status === "approved";
+      const isAdmin = approved && profile.role === "admin";
+      const level = accessSetting.access_level;
+
+      if (level === "admins" && !isAdmin) {
+        message.textContent = "Cette rubrique est réservée aux administrateurs validés du LEROC.";
+        return;
+      }
+      if (level === "members" && !approved) {
+        message.textContent = "Connectez-vous avec un compte adhérent validé pour consulter cette rubrique.";
+        return;
+      }
+      if (level !== "public" && level !== "members" && level !== "admins") {
+        message.textContent = "Le niveau d’accès de cette rubrique est invalide. Contactez un responsable du LEROC.";
         return;
       }
 
