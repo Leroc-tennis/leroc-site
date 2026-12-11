@@ -15,7 +15,7 @@ WITH joueuses(display_order, first_name, last_name) AS (
     (3, 'Christelle', 'Agasse'),
     (4, 'Isabelle', 'Roques'),
     (5, 'Laure', 'Ducout'),
-    (6, 'Cynthia', 'Roosevelt'),
+    (6, 'Cynthia', 'Roosen'),
     (7, 'Celine', 'Cazy'),
     (8, 'Laëtitia', 'Lacoste')
 )
@@ -37,7 +37,7 @@ WITH joueuses(display_order, first_name, last_name) AS (
     (3, 'Christelle', 'Agasse'),
     (4, 'Isabelle', 'Roques'),
     (5, 'Laure', 'Ducout'),
-    (6, 'Cynthia', 'Roosevelt'),
+    (6, 'Cynthia', 'Roosen'),
     (7, 'Celine', 'Cazy'),
     (8, 'Laëtitia', 'Lacoste')
 )
