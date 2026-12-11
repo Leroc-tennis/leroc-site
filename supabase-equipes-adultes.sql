@@ -34,7 +34,17 @@ grant insert, update, delete on public.adult_team_players to authenticated;
 
 drop policy if exists "Adult teams are public" on public.adult_teams;
 create policy "Adult teams are public" on public.adult_teams
-for select to anon, authenticated using (true);
+for select to anon, authenticated using (
+  exists (
+    select 1 from public.site_access_settings s
+    where s.section_key = 'competitions-adultes'
+      and (
+        s.access_level = 'public'
+        or (s.access_level = 'members' and auth.uid() is not null and public.is_leroc_approved_member())
+        or (s.access_level = 'admins' and auth.uid() is not null and public.is_leroc_admin())
+      )
+  )
+);
 
 drop policy if exists "Admins manage adult teams" on public.adult_teams;
 create policy "Admins manage adult teams" on public.adult_teams
