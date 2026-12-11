@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+<title>Gestion des équipes adultes — LEROC</title><link rel="stylesheet" href="style.css">
+<style>
+.manage-wrap{max-width:1050px;margin:0 auto}.manage-note{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+.manage-team{border:1px solid var(--line);padding:18px;margin:18px 0;border-radius:4px}.manage-team h2{margin:0 0 12px;font:700 21px Manrope,sans-serif}
+.manage-team label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+.manage-team input{width:100%;max-width:520px;padding:10px;border:1px solid var(--line);border-radius:3px;font:inherit}
+.manage-team button{margin:10px 8px 0 0;padding:10px 14px;border:0;border-radius:3px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+.manage-team button.secondary{background:#555}.manage-player{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;border-top:1px solid var(--line);padding:12px 0}
+.manage-player input[type=file]{max-width:220px}.manage-player label{margin:0}
+@media(max-width:700px){.manage-player{grid-template-columns:1fr}.manage-player button{justify-self:start}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+<main><section class="page-hero"><p class="eyebrow">Gestion du club</p><h1>Gestion des équipes adultes</h1><p>Ajoutez les capitaines, les joueurs et les photos des équipes.</p></section>
+<section class="content-section"><div class="manage-wrap"><p id="manage-message" class="manage-note" role="status">Vérification de vos droits…</p><div id="manage-panel" hidden><p class="manage-note">Les photos de groupe et les portraits sont facultatifs. Formats acceptés : JPG, PNG ou WEBP, 5 Mo maximum.</p><div id="team-list"></div><p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p></div></div></section></main>
+<footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+<script>
+(async function(){
+ const message=document.getElementById('manage-message'),panel=document.getElementById('manage-panel'),list=document.getElementById('team-list');
+ const fail=t=>{message.textContent=t;};
+ if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){fail("Service indisponible.");return;}
+ const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
+ const {data:sessionData}=await client.auth.getSession();
+ if(!sessionData.session){fail("Connectez-vous avec un compte administrateur validé.");return;}
+ const {data:me,error:meError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+ if(meError||!me||me.status!=='approved'||me.role!=='admin'){fail("Accès refusé : cette page est réservée aux administrateurs validés.");return;}
+ panel.hidden=false;message.textContent="Accès administrateur autorisé.";
+ const esc=(s)=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function upload(file,teamId,kind){
+   if(!file)return null;
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('Choisissez une image JPG, PNG ou WEBP de 5 Mo maximum.');
+   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const path=teamId+'/'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+   const {error}=await client.storage.from('leroc-equipes').upload(path,file,{contentType:file.type,upsert:false});
+   if(error)throw error;
+   return client.storage.from('leroc-equipes').getPublicUrl(path).data.publicUrl;
+ }
+ async function load(){
+   const {data:teams,error}=await client.from('adult_teams').select('*').order('display_order');
+   if(error){fail("Impossible de charger les équipes. Vérifiez que le script SQL des équipes adultes a bien été exécuté dans Supabase.");return;}
+   const {data:players,error:playerError}=await client.from('adult_team_players').select('*').order('display_order');
+   if(playerError){fail("Impossible de charger les joueurs.");return;}
+   list.replaceChildren();
+   teams.forEach(team=>{
+     const card=document.createElement('section');card.className='manage-team';
+     card.innerHTML='<h2>'+esc(team.category)+' — '+esc(team.name)+'</h2>'+
+       '<label>Capitaine</label><input class="captain" value="'+esc(team.captain)+'" placeholder="Nom du capitaine">'+
+       '<label>Championnat / division (facultatif)</label><input class="championship" value="'+esc(team.championship)+'" placeholder="Ex. Championnat départemental">'+
+       '<label>Photo de groupe (facultative)</label><input class="group-file" type="file" accept="image/jpeg,image/png,image/webp">'+
+       (team.group_photo_url?'<p><a href="'+esc(team.group_photo_url)+'" target="_blank" rel="noopener">Voir la photo actuelle</a></p>':'')+
+       '<button class="save-team">Enregistrer les informations</button><button class="save-group secondary">Envoyer la photo de groupe</button><h3>Joueurs</h3><div class="players"></div><h3>Ajouter un joueur</h3><div class="new-player"><label>Prénom</label><input class="new-first" placeholder="Prénom"><label>Nom</label><input class="new-last" placeholder="Nom"><label>Photo (facultative)</label><input class="new-photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="add-player">Ajouter le joueur</button></div>';
+     const playersBox=card.querySelector('.players');
+     (players||[]).filter(p=>p.team_id===team.id).forEach(player=>{
+       const row=document.createElement('div');row.className='manage-player';
+       row.innerHTML='<label>Prénom<input class="first" value="'+esc(player.first_name)+'"></label><label>Nom<input class="last" value="'+esc(player.last_name)+'"></label><label>Photo<input class="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label><input class="show-photo" type="checkbox" '+(player.show_photo?'checked':'')+'> Afficher la photo</label><button class="save-player">Enregistrer</button><button class="remove-player secondary">Supprimer</button>';
+       row.querySelector('.save-player').addEventListener('click',async()=>{
+         try{let photo=player.photo_url;const file=row.querySelector('.photo').files[0];if(file)photo=await upload(file,team.id,'joueur');
+           const {error}=await client.from('adult_team_players').update({first_name:row.querySelector('.first').value.trim(),last_name:row.querySelector('.last').value.trim(),photo_url:photo,show_photo:row.querySelector('.show-photo').checked}).eq('id',player.id);
+           if(error)throw error;message.textContent='Joueur enregistré.';await load();
+         }catch(e){fail('Erreur : '+e.message);}
+       });
+       row.querySelector('.remove-player').addEventListener('click',async()=>{
+         if(!confirm('Supprimer ce joueur de l’équipe ?'))return;
+         const {error}=await client.from('adult_team_players').delete().eq('id',player.id);if(error){fail('Suppression impossible : '+error.message);return;}await load();
+       });
+       playersBox.append(row);
+     });
+     card.querySelector('.save-team').addEventListener('click',async()=>{
+       const {error}=await client.from('adult_teams').update({captain:card.querySelector('.captain').value.trim()||null,championship:card.querySelector('.championship').value.trim()||null,updated_at:new Date().toISOString()}).eq('id',team.id);
+       if(error){fail('Enregistrement impossible : '+error.message);return;}message.textContent='Informations enregistrées.';
+     });
+     card.querySelector('.save-group').addEventListener('click',async()=>{
+       try{const file=card.querySelector('.group-file').files[0];if(!file){fail('Choisissez d’abord une photo de groupe.');return;}
+         const url=await upload(file,team.id,'groupe');
+         const {error}=await client.from('adult_teams').update({group_photo_url:url,updated_at:new Date().toISOString()}).eq('id',team.id);
+         if(error)throw error;message.textContent='Photo de groupe enregistrée.';await load();
+       }catch(e){fail('Envoi impossible : '+e.message);}
+     });
+     card.querySelector('.add-player').addEventListener('click',async()=>{
+       try{const first=card.querySelector('.new-first').value.trim(),last=card.querySelector('.new-last').value.trim();if(!first&&!last){fail('Indiquez au moins le prénom ou le nom du joueur.');return;}
+         const file=card.querySelector('.new-photo').files[0];const photo=file?await upload(file,team.id,'joueur'):null;
+         const {error}=await client.from('adult_team_players').insert({team_id:team.id,first_name:first,last_name:last,photo_url:photo,show_photo:true,display_order:(players||[]).filter(p=>p.team_id===team.id).length+1});
+         if(error)throw error;message.textContent='Joueur ajouté.';await load();
+       }catch(e){fail('Ajout impossible : '+e.message);}
+     });
+     list.append(card);
+   });
+ }
+ await load();
+})();
+</script></body></html>
