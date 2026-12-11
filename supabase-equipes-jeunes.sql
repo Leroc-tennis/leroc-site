@@ -75,7 +75,9 @@ insert into public.youth_teams (id, category, name, captain, note, display_order
   ('jeunes-11-12-vert-filles', '11/12 ans Vert filles', '11/12 ans Vert filles', 'Christelle', null, 3),
   ('jeunes-11-12-dur-garcons', '11/12 ans Dur garçons', '11/12 ans Dur garçons', null, 'Entente avec Mimizan', 4),
   ('jeunes-13-14-garcons', '13/14 ans garçons', '13/14 ans garçons', null, 'Composition à venir', 5),
-  ('jeunes-13-14-filles', '13/14 ans filles', '13/14 ans filles', null, 'Composition à venir', 6)
+  ('jeunes-13-14-filles', '13/14 ans filles', '13/14 ans filles', null, 'Composition à venir', 6),
+  ('jeunes-15-18-garcons', '15/18 ans garçons', '15/18 ans garçons', null, 'Non engagée cette saison : manque d’effectifs', 7),
+  ('jeunes-15-18-filles', '15/18 ans filles', '15/18 ans filles', null, 'Non engagée cette saison : manque d’effectifs', 8)
 on conflict (id) do update set
   category = excluded.category,
   name = excluded.name,
