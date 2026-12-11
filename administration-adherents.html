@@ -44,28 +44,11 @@
       <div class="admin-wrap">
         <p id="admin-message" class="admin-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
         <div id="admin-panel" hidden>
-          <section class="admin-module">
-            <p class="eyebrow">Comptes LEROC</p>
-            <h2>Gestion des comptes</h2>
-            <p class="admin-module-intro">Consultez les demandes d’inscription et validez, refusez ou désactivez les comptes des adhérents.</p>
-            <div id="admin-list" class="admin-list"></div>
-          </section>
-          <div class="admin-module">
-            <strong>Gestion des équipes adultes</strong>
-            <p>Ajoutez les joueurs, les capitaines et les photos des équipes adultes.</p>
-            <a class="text-link" href="gestion-equipes-adultes.html">Gérer les équipes adultes →</a>
-          </div>
-          <div class="admin-module">
-            <strong>Gestion des équipes jeunes</strong>
-            <p>Modifiez les capitaines, les joueurs et les photos des équipes jeunes.</p>
-            <a class="text-link" href="gestion-equipes-jeunes.html">Gérer les équipes jeunes →</a>
-          </div>
-          <div class="admin-module">
-            <strong>Gestion des accès au site</strong>
-            <p>Choisissez les rubriques accessibles à tous, aux adhérents validés ou aux administrateurs.</p>
-            <a class="text-link" href="gestion-acces.html?v=20261210-fix3">Configurer les accès au site →</a>
-          </div>
-          <p style="margin-top:1.5rem"><a class="text-link" href="espace-adherents.html">← Retour à l’espace adhérents</a></p>
+          <div class="admin-module"><strong>Gestion des comptes</strong><p>Consultez les demandes et gérez les comptes utilisateurs.</p><a class="text-link" href="gestion-comptes.html">Gérer les comptes</a></div>
+          <div class="admin-module"><strong>Gestion des équipes adultes</strong><p>Ajoutez les joueurs, les capitaines et les photos des équipes adultes.</p><a class="text-link" href="gestion-equipes-adultes.html">Gérer les équipes adultes</a></div>
+          <div class="admin-module"><strong>Gestion des équipes jeunes</strong><p>Modifiez les capitaines, les joueurs et les photos des équipes jeunes.</p><a class="text-link" href="gestion-equipes-jeunes.html">Gérer les équipes jeunes</a></div>
+          <div class="admin-module"><strong>Gestion des accès au site</strong><p>Choisissez les rubriques accessibles à tous, aux adhérents validés ou aux administrateurs.</p><a class="text-link" href="gestion-acces.html?v=20261210-fix3">Configurer les accès au site</a></div>
+          <p><a class="text-link" href="espace-adherents.html">Retour à l’espace adhérents</a></p>
         </div>
       </div>
     </section>
@@ -77,9 +60,7 @@
   <script>
     (async function () {
       const message = document.getElementById('admin-message');
-      const list = document.getElementById('admin-list');
       const adminPanel = document.getElementById('admin-panel');
-      const labels = { pending: 'En attente', approved: 'Validé', rejected: 'Refusé', disabled: 'Désactivé' };
 
       if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
         message.textContent = "Le service d’administration est indisponible pour le moment.";
@@ -111,65 +92,8 @@
 
       adminPanel.hidden = false;
 
-      async function loadProfiles() {
-        message.textContent = "Chargement des comptes…";
-        list.replaceChildren();
+      message.textContent = "Accès administrateur autorisé";
 
-        const { data: profiles, error } = await client
-          .from('profiles')
-          .select('id,first_name,last_name,phone,status,role,created_at')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          message.textContent = "Impossible de charger les comptes. Vérifiez les autorisations Supabase.";
-          return;
-        }
-
-        if (!profiles || profiles.length === 0) {
-          message.textContent = "Aucun compte à afficher.";
-          return;
-        }
-
-        message.textContent = profiles.length + " compte(s) trouvé(s).";
-        profiles.forEach(profile => {
-          const card = document.createElement('article');
-          card.className = 'admin-member';
-
-          const info = document.createElement('div');
-          const name = document.createElement('h3');
-          name.textContent = [profile.first_name, profile.last_name].filter(Boolean).join(' ') || 'Nom non renseigné';
-          const details = document.createElement('p');
-          details.className = 'admin-meta';
-          details.textContent = 'Téléphone : ' + (profile.phone || 'non renseigné') + ' · ' + (profile.role === 'admin' ? 'Administrateur' : 'Adhérent');
-          const status = document.createElement('p');
-          status.className = 'admin-status';
-          status.textContent = 'Statut : ' + (labels[profile.status] || profile.status);
-          info.append(name, details, status);
-
-          const actions = document.createElement('div');
-          actions.className = 'admin-actions';
-
-          const addAction = (label, nextStatus, primary) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = label;
-            if (primary) button.classList.add('primary');
-            if (profile.id === currentUserId && nextStatus !== 'approved') {
-              button.disabled = true;
-              button.title = 'Pour éviter de bloquer votre propre accès administrateur';
-            }
-            button.addEventListener('click', async () => {
-              button.disabled = true;
-              const { error: updateError } = await client
-                .from('profiles')
-                .update({ status: nextStatus })
-                .eq('id', profile.id);
-              if (updateError) {
-                message.textContent = "La modification n’a pas abouti. Vérifiez les règles de sécurité Supabase.";
-                button.disabled = false;
-                return;
-              }
-              await loadProfiles();
             });
             actions.append(button);
           };
