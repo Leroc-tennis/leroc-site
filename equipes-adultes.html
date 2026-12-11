@@ -18,7 +18,6 @@
     .team-meta{font-size:14px;color:var(--muted);margin:5px 0}
     .team-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;margin-top:18px}
     .player{text-align:center;font-size:13px}
-    .player img{width:82px;height:82px;object-fit:cover;border-radius:50%;background:var(--cream);display:block;margin:0 auto 7px}
     .team-empty{padding:18px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
   </style>
 </head>
@@ -31,7 +30,7 @@
     </nav>
   </header>
   <main>
-    <section class="page-hero"><p class="eyebrow">LEROC — Tennis</p><h1>Équipes adultes</h1><p>Découvrez les équipes adultes du club et leurs joueurs.</p></section>
+    <section class="page-hero"><p class="eyebrow">LEROC — Tennis</p><h1>Équipes adultes</h1><p>Découvrez les équipes adultes du club, leurs joueurs et leurs photos de groupe.</p></section>
     <section class="content-section"><div class="teams-wrap">
       <p id="teams-message" class="team-empty" role="status">Chargement des équipes…</p>
       <div id="teams-content"></div>
@@ -74,7 +73,6 @@
             const people=document.createElement('div');people.className='team-players';
             roster.forEach(player=>{
               const item=document.createElement('div');item.className='player';
-              if(player.show_photo&&player.photo_url){const img=document.createElement('img');img.src=player.photo_url;img.alt='Photo de '+[player.first_name,player.last_name].filter(Boolean).join(' ');item.append(img);}
               const name=document.createElement('span');name.textContent=[player.first_name,player.last_name].filter(Boolean).join(' ');item.append(name);people.append(item);
             });
             body.append(people);
