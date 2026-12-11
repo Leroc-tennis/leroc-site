@@ -53,7 +53,17 @@ with check (public.is_leroc_admin());
 
 drop policy if exists "Adult team players are public" on public.adult_team_players;
 create policy "Adult team players are public" on public.adult_team_players
-for select to anon, authenticated using (true);
+for select to anon, authenticated using (
+  exists (
+    select 1 from public.site_access_settings s
+    where s.section_key = 'competitions-adultes'
+      and (
+        s.access_level = 'public'
+        or (s.access_level = 'members' and auth.uid() is not null and public.is_leroc_approved_member())
+        or (s.access_level = 'admins' and auth.uid() is not null and public.is_leroc_admin())
+      )
+  )
+);
 
 drop policy if exists "Admins manage adult team players" on public.adult_team_players;
 create policy "Admins manage adult team players" on public.adult_team_players
