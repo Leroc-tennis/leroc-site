@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+<title>Gestion des équipes jeunes — LEROC</title><link rel="stylesheet" href="style.css">
+<style>
+.manage-wrap{max-width:1050px;margin:0 auto}.manage-note{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+.manage-team{border:1px solid var(--line);padding:18px;margin:18px 0;border-radius:4px}.manage-team h2{margin:0 0 12px;font:700 21px Manrope,sans-serif}
+.manage-team label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+.manage-team input{width:100%;max-width:520px;padding:10px;border:1px solid var(--line);border-radius:3px;font:inherit}
+.manage-team button{margin:10px 8px 0 0;padding:10px 14px;border:0;border-radius:3px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+.manage-team button.secondary{background:#555}.manage-player{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:end;border-top:1px solid var(--line);padding:12px 0}
+@media(max-width:700px){.manage-player{grid-template-columns:1fr}.manage-player button{justify-self:start}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+<main><section class="page-hero"><p class="eyebrow">Gestion du club</p><h1>Gestion des équipes jeunes</h1><p>Gérez les capitaines, les joueurs, les mentions et les photos de groupe.</p></section>
+<section class="content-section"><div class="manage-wrap"><p id="manage-message" class="manage-note" role="status">Vérification de vos droits…</p><div id="manage-panel" hidden><p class="manage-note">Les photos de groupe sont facultatives. Formats acceptés : JPG, PNG ou WEBP, 5 Mo maximum. Les noms de famille peuvent rester vides.</p><div id="team-list"></div><p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p></div></div></section></main>
+<footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+<script>
+(async function(){
+ const message=document.getElementById('manage-message'),panel=document.getElementById('manage-panel'),list=document.getElementById('team-list');
+ const fail=t=>{message.textContent=t;};
+ if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){fail("Service indisponible.");return;}
+ const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
+ const {data:sessionData}=await client.auth.getSession();
+ if(!sessionData.session){fail("Connectez-vous avec un compte administrateur validé.");return;}
+ const {data:me,error:meError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+ if(meError||!me||me.status!=='approved'||me.role!=='admin'){fail("Accès refusé : cette page est réservée aux administrateurs validés.");return;}
+ panel.hidden=false;message.textContent="Accès administrateur autorisé.";
+ async function upload(file,teamId){
+   if(!file)return null;
+   if(file.size>5*1024*1024)throw new Error('La photo dépasse la limite de 5 Mo.');
+   const name=(file.name||'').toLowerCase();let mime=file.type;
+   if(!['image/jpeg','image/png','image/webp'].includes(mime)){
+     if(name.endsWith('.jpg')||name.endsWith('.jpeg'))mime='image/jpeg';
+     else if(name.endsWith('.png'))mime='image/png';
+     else if(name.endsWith('.webp'))mime='image/webp';
+     else throw new Error('Format non reconnu. Utilisez une photo JPG, PNG ou WEBP.');
+   }
+   const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';
+   const path='jeunes/'+teamId+'/groupe-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+   const {error}=await client.storage.from('leroc-equipes').upload(path,file,{contentType:mime,upsert:false});
+   if(error)throw error;
+   return client.storage.from('leroc-equipes').getPublicUrl(path).data.publicUrl;
+ }
+ async function load(){
+   const {data:teams,error}=await client.from('youth_teams').select('*').order('display_order');
+   if(error){fail("Impossible de charger les équipes. Exécutez d’abord le script supabase-equipes-jeunes.sql dans Supabase.");return;}
+   const {data:players,error:playerError}=await client.from('youth_team_players').select('*').order('display_order');
+   if(playerError){fail("Impossible de charger les joueurs.");return;}
+   list.replaceChildren();
+   teams.forEach(team=>{
+     const card=document.createElement('section');card.className='manage-team';
+     const title=document.createElement('h2');title.textContent=team.name;card.append(title);
+     const captainLabel=document.createElement('label');captainLabel.textContent='Capitaine';card.append(captainLabel);
+     const captain=document.createElement('input');captain.className='captain';captain.value=team.captain||'';captain.placeholder='Nom du capitaine';card.append(captain);
+     const noteLabel=document.createElement('label');noteLabel.textContent='Mention / information';card.append(noteLabel);
+     const note=document.createElement('input');note.className='note';note.value=team.note||'';note.placeholder='Ex. Entente avec Mimizan';card.append(note);
+     const save=document.createElement('button');save.textContent='Enregistrer les informations';card.append(save);
+     save.addEventListener('click',async()=>{
+       const {error}=await client.from('youth_teams').update({captain:captain.value.trim()||null,note:note.value.trim()||null,updated_at:new Date().toISOString()}).eq('id',team.id);
+       if(error){fail('Enregistrement impossible : '+error.message);return;}message.textContent='Informations enregistrées.';
+     });
+     const photoLabel=document.createElement('label');photoLabel.textContent='Photo de groupe (facultative)';card.append(photoLabel);
+     const photo=document.createElement('input');photo.type='file';photo.accept='image/jpeg,image/png,image/webp';card.append(photo);
+     if(team.group_photo_url){const link=document.createElement('a');link.href=team.group_photo_url;link.target='_blank';link.rel='noopener';link.textContent='Voir la photo actuelle';card.append(link);}
+     const photoButton=document.createElement('button');photoButton.className='secondary';photoButton.textContent='Envoyer la photo de groupe';card.append(photoButton);
+     photoButton.addEventListener('click',async()=>{
+       try{if(!photo.files[0]){fail('Choisissez d’abord une photo de groupe.');return;}
+         const url=await upload(photo.files[0],team.id);
+         const {error}=await client.from('youth_teams').update({group_photo_url:url,updated_at:new Date().toISOString()}).eq('id',team.id);
+         if(error)throw error;message.textContent='Photo de groupe enregistrée.';await load();
+       }catch(e){fail('Envoi impossible : '+e.message);}
+     });
+     const playersHeading=document.createElement('h3');playersHeading.textContent='Joueurs';card.append(playersHeading);
+     const playersBox=document.createElement('div');card.append(playersBox);
+     (players||[]).filter(p=>p.team_id===team.id).forEach(player=>{
+       const row=document.createElement('div');row.className='manage-player';
+       const firstWrap=document.createElement('label');firstWrap.textContent='Prénom';
+       const first=document.createElement('input');first.value=player.first_name||'';firstWrap.append(first);
+       const lastWrap=document.createElement('label');lastWrap.textContent='Nom';
+       const last=document.createElement('input');last.value=player.last_name||'';lastWrap.append(last);
+       const savePlayer=document.createElement('button');savePlayer.textContent='Enregistrer';
+       savePlayer.addEventListener('click',async()=>{
+         const {error}=await client.from('youth_team_players').update({first_name:first.value.trim(),last_name:last.value.trim()}).eq('id',player.id);
+         if(error){fail('Modification impossible : '+error.message);return;}message.textContent='Joueur enregistré.';await load();
+       });
+       const remove=document.createElement('button');remove.className='secondary';remove.textContent='Supprimer';
+       remove.addEventListener('click',async()=>{
+         if(!confirm('Supprimer ce joueur de l’équipe ?'))return;
+         const {error}=await client.from('youth_team_players').delete().eq('id',player.id);
+         if(error){fail('Suppression impossible : '+error.message);return;}message.textContent='Joueur supprimé.';await load();
+       });
+       row.append(firstWrap,lastWrap,savePlayer,remove);playersBox.append(row);
+     });
+     const addHeading=document.createElement('h3');addHeading.textContent='Ajouter un joueur';card.append(addHeading);
+     const newFirstLabel=document.createElement('label');newFirstLabel.textContent='Prénom';card.append(newFirstLabel);
+     const newFirst=document.createElement('input');newFirst.placeholder='Prénom';card.append(newFirst);
+     const newLastLabel=document.createElement('label');newLastLabel.textContent='Nom (facultatif)';card.append(newLastLabel);
+     const newLast=document.createElement('input');newLast.placeholder='Nom';card.append(newLast);
+     const add=document.createElement('button');add.textContent='Ajouter le joueur';card.append(add);
+     add.addEventListener('click',async()=>{
+       const firstName=newFirst.value.trim(),lastName=newLast.value.trim();
+       if(!firstName&&!lastName){fail('Indiquez au moins un prénom ou un nom.');return;}
+       const count=(players||[]).filter(p=>p.team_id===team.id).length;
+       const {error}=await client.from('youth_team_players').insert({team_id:team.id,first_name:firstName,last_name:lastName,display_order:count+1});
+       if(error){fail('Ajout impossible : '+error.message);return;}message.textContent='Joueur ajouté.';await load();
+     });
+     list.append(card);
+   });
+ }
+ await load();
+})();
+</script></body></html>
