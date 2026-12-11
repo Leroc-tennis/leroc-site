@@ -33,10 +33,18 @@
  const esc=(s)=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function upload(file,teamId,kind){
    if(!file)return null;
-   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('Choisissez une image JPG, PNG ou WEBP de 5 Mo maximum.');
-   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   if(file.size>5*1024*1024)throw new Error('La photo dépasse la limite de 5 Mo.');
+   const name=(file.name||'').toLowerCase();
+   let mime=file.type;
+   if(!['image/jpeg','image/png','image/webp'].includes(mime)){
+     if(name.endsWith('.jpg')||name.endsWith('.jpeg'))mime='image/jpeg';
+     else if(name.endsWith('.png'))mime='image/png';
+     else if(name.endsWith('.webp'))mime='image/webp';
+     else throw new Error('Format non reconnu. Utilisez une photo JPG, PNG ou WEBP.');
+   }
+   const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';
    const path=teamId+'/'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
-   const {error}=await client.storage.from('leroc-equipes').upload(path,file,{contentType:file.type,upsert:false});
+   const {error}=await client.storage.from('leroc-equipes').upload(path,file,{contentType:mime,upsert:false});
    if(error)throw error;
    return client.storage.from('leroc-equipes').getPublicUrl(path).data.publicUrl;
  }
@@ -59,12 +67,18 @@
        const row=document.createElement('div');row.className='manage-player';
        row.innerHTML='<label>Prénom<input class="first" value="'+esc(player.first_name)+'"></label><label>Nom<input class="last" value="'+esc(player.last_name)+'"></label><label>Photo<input class="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label><input class="show-photo" type="checkbox" '+(player.show_photo?'checked':'')+'> Afficher la photo</label><button class="save-player">Enregistrer</button><button class="remove-player secondary">Supprimer</button>';
        row.querySelector('.save-player').addEventListener('click',async()=>{
-         try{let photo=player.photo_url;const file=row.querySelector('.photo').files[0];if(file)photo=await upload(file,team.id,'joueur');
+         try{
+           const file=row.querySelector('.photo').files[0];
+           message.textContent=file?'Envoi de la photo en cours…':'Enregistrement du joueur en cours…';
+           let photo=player.photo_url;
+           if(file)photo=await upload(file,team.id,'joueur');
            const {error}=await client.from('adult_team_players').update({first_name:row.querySelector('.first').value.trim(),last_name:row.querySelector('.last').value.trim(),photo_url:photo,show_photo:row.querySelector('.show-photo').checked}).eq('id',player.id);
-           if(error)throw error;message.textContent='Joueur enregistré.';await load();
-         }catch(e){fail('Erreur : '+e.message);}
+           if(error)throw error;
+           message.textContent='Joueur et photo enregistrés.';
+           await load();
+         }catch(e){fail('Enregistrement impossible : '+(e.message||'erreur inconnue'));}
        });
-       row.querySelector('.remove-player').addEventListener('click',async()=>{
+              row.querySelector('.remove-player').addEventListener('click',async()=>{
          if(!confirm('Supprimer ce joueur de l’équipe ?'))return;
          const {error}=await client.from('adult_team_players').delete().eq('id',player.id);if(error){fail('Suppression impossible : '+error.message);return;}await load();
        });
