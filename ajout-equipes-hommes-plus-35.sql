@@ -1,11 +1,10 @@
 -- LEROC — Hommes +35 ans : équipe 1 et création de l'équipe 2
--- Script idempotent : les joueurs déjà présents dans l'équipe 1 ne sont pas ajoutés en double.
+-- Script réexécutable : il ne crée pas de doublons et conserve toujours le même ordre.
 
 -- Renommer l'équipe existante en équipe 1 et enregistrer son capitaine.
 update public.adult_teams
 set name = '+35 ans — Équipe 1',
     captain = 'Arnaud Lecourt',
-    display_order = 2,
     updated_at = now()
 where id = 'hommes-plus-35';
 
@@ -15,15 +14,27 @@ values ('hommes-plus-35-equipe-2', 'Hommes', '+35 ans — Équipe 2', 3)
 on conflict (id) do update
 set name = excluded.name,
     category = excluded.category,
-    display_order = excluded.display_order,
     updated_at = now();
 
--- Décaler les autres équipes masculines pour conserver un ordre cohérent.
+-- Fixer l'ordre de toutes les équipes masculines (sans décalage cumulatif).
 update public.adult_teams
-set display_order = display_order + 1,
-    updated_at = now()
-where category = 'Hommes'
-  and id in ('hommes-equipe-1', 'hommes-equipe-2', 'hommes-equipe-3');
+set display_order = case id
+    when 'hommes-plus-60' then 1
+    when 'hommes-plus-35' then 2
+    when 'hommes-plus-35-equipe-2' then 3
+    when 'hommes-equipe-1' then 4
+    when 'hommes-equipe-2' then 5
+    when 'hommes-equipe-3' then 6
+end,
+updated_at = now()
+where id in (
+    'hommes-plus-60',
+    'hommes-plus-35',
+    'hommes-plus-35-equipe-2',
+    'hommes-equipe-1',
+    'hommes-equipe-2',
+    'hommes-equipe-3'
+);
 
 -- Ajouter les joueurs de l'équipe 1 sans doublons.
 insert into public.adult_team_players (team_id, first_name, last_name, display_order)
