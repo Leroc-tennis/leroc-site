@@ -65,7 +65,7 @@
      const playersBox=card.querySelector('.players');
      (players||[]).filter(p=>p.team_id===team.id).forEach(player=>{
        const row=document.createElement('div');row.className='manage-player';
-       row.innerHTML='<label>Prénom<input class="first" value="'+esc(player.first_name)+'"></label><label>Nom<input class="last" value="'+esc(player.last_name)+'"></label><label>Photo<input class="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label><input class="show-photo" type="checkbox" '+(player.show_photo?'checked':'')+'> Afficher la photo</label><button class="save-player">Enregistrer</button><button class="remove-player secondary">Supprimer</button>';
+       row.innerHTML='<label>Prénom<input class="first" value="'+esc(player.first_name)+'"></label><label>Nom<input class="last" value="'+esc(player.last_name)+'"></label><label>Photo<input class="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label><input class="show-photo" type="checkbox" '+(player.show_photo?'checked':'')+'> Afficher la photo</label><button class="save-player">Enregistrer</button>'+(player.photo_url?'<button class="clear-photo secondary">Retirer la photo</button>':'')+'<button class="remove-player secondary">Supprimer le joueur</button>';
        row.querySelector('.save-player').addEventListener('click',async()=>{
          try{
            const file=row.querySelector('.photo').files[0];
@@ -78,7 +78,16 @@
            await load();
          }catch(e){fail('Enregistrement impossible : '+(e.message||'erreur inconnue'));}
        });
-              row.querySelector('.remove-player').addEventListener('click',async()=>{
+              const clearPhotoButton=row.querySelector('.clear-photo');
+       if(clearPhotoButton)clearPhotoButton.addEventListener('click',async()=>{
+         if(!confirm('Retirer uniquement la photo de ce joueur ? Le joueur sera conservé.'))return;
+         message.textContent='Retrait de la photo en cours…';
+         const {error}=await client.from('adult_team_players').update({photo_url:null,show_photo:false}).eq('id',player.id);
+         if(error){fail('Retrait impossible : '+error.message);return;}
+         message.textContent='Photo retirée. Le joueur est conservé.';
+         await load();
+       });
+       row.querySelector('.remove-player').addEventListener('click',async()=>{
          if(!confirm('Supprimer ce joueur de l’équipe ?'))return;
          const {error}=await client.from('adult_team_players').delete().eq('id',player.id);if(error){fail('Suppression impossible : '+error.message);return;}await load();
        });
