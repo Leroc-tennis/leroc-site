@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <title>Équipes adultes — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .teams-wrap{max-width:1100px;margin:0 auto}
+    .team-category{margin:34px 0}
+    .team-category h2{font:700 26px Manrope,sans-serif;border-bottom:2px solid var(--red);padding-bottom:10px}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .team-card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
+    .team-group-photo{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cream);display:block}
+    .team-card-body{padding:18px}
+    .team-card h3{margin:0 0 8px;font:700 20px Manrope,sans-serif}
+    .team-meta{font-size:14px;color:var(--muted);margin:5px 0}
+    .team-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;margin-top:18px}
+    .player{text-align:center;font-size:13px}
+    .player img{width:82px;height:82px;object-fit:cover;border-radius:50%;background:var(--cream);display:block;margin:0 auto 7px}
+    .team-empty{padding:18px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a class="active" href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><p class="eyebrow">LEROC — Tennis</p><h1>Équipes adultes</h1><p>Découvrez les équipes adultes du club et leurs joueurs.</p></section>
+    <section class="content-section"><div class="teams-wrap">
+      <p id="teams-message" class="team-empty" role="status">Chargement des équipes…</p>
+      <div id="teams-content"></div>
+      <p style="margin-top:28px"><a class="text-link" href="competitions.html">← Retour aux compétitions</a></p>
+    </div></section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (async function(){
+      const message=document.getElementById('teams-message');
+      const root=document.getElementById('teams-content');
+      if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){
+        message.textContent="Le service est momentanément indisponible.";return;
+      }
+      const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
+      const {data:teams,error}=await client.from('adult_teams').select('*').order('display_order');
+      if(error){message.textContent="Les équipes ne sont pas encore disponibles. Leur espace sera activé après la configuration de la base de données.";return;}
+      if(!teams||!teams.length){message.textContent="Les équipes seront affichées ici dès que leur présentation aura été renseignée.";return;}
+      message.hidden=true;
+      const {data:players}=await client.from('adult_team_players').select('*').order('display_order');
+      const groups=['Hommes','Femmes','Mixte'];
+      groups.forEach(category=>{
+        const entries=teams.filter(t=>t.category===category);
+        if(!entries.length)return;
+        const section=document.createElement('section');section.className='team-category';
+        const heading=document.createElement('h2');heading.textContent=category;section.append(heading);
+        const grid=document.createElement('div');grid.className='team-grid';
+        entries.forEach(team=>{
+          const card=document.createElement('article');card.className='team-card';
+          if(team.group_photo_url){const img=document.createElement('img');img.className='team-group-photo';img.src=team.group_photo_url;img.alt='Photo de groupe — '+team.name;card.append(img);}
+          const body=document.createElement('div');body.className='team-card-body';
+          const title=document.createElement('h3');title.textContent=team.name;body.append(title);
+          if(team.captain){const p=document.createElement('p');p.className='team-meta';p.textContent='Capitaine : '+team.captain;body.append(p);}
+          if(team.championship){const p=document.createElement('p');p.className='team-meta';p.textContent=team.championship;body.append(p);}
+          const roster=(players||[]).filter(p=>p.team_id===team.id);
+          if(roster.length){
+            const people=document.createElement('div');people.className='team-players';
+            roster.forEach(player=>{
+              const item=document.createElement('div');item.className='player';
+              if(player.show_photo&&player.photo_url){const img=document.createElement('img');img.src=player.photo_url;img.alt='Photo de '+[player.first_name,player.last_name].filter(Boolean).join(' ');item.append(img);}
+              const name=document.createElement('span');name.textContent=[player.first_name,player.last_name].filter(Boolean).join(' ');item.append(name);people.append(item);
+            });
+            body.append(people);
+          }
+          card.append(body);grid.append(card);
+        });
+        section.append(grid);root.append(section);
+      });
+    })();
+  </script>
+</body>
+</html>
