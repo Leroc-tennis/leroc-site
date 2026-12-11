@@ -12,10 +12,11 @@ select 'hommes-equipe-3', v.first_name, v.last_name, v.display_order
 from (values
   ('Guillaume', 'Bataille', 1),
   ('Olivier', 'Bouthier', 2),
-  ('Stephane', 'Lasserre', 3),
-  ('Loïc', 'Agasse', 4),
-  ('Benjamin', 'Fournié', 5),
-  ('Guy', 'Muller', 6)
+  ('Matthieu', 'Biremont', 3),
+  ('Stephane', 'Lasserre', 4),
+  ('Loïc', 'Agasse', 5),
+  ('Benjamin', 'Fournié', 6),
+  ('Guy', 'Muller', 7)
 ) as v(first_name, last_name, display_order)
 where not exists (
   select 1
@@ -29,15 +30,17 @@ update public.adult_team_players
 set display_order = case
   when lower(trim(first_name)) = 'guillaume' and lower(trim(last_name)) = 'bataille' then 1
   when lower(trim(first_name)) = 'olivier' and lower(trim(last_name)) = 'bouthier' then 2
-  when lower(trim(first_name)) = 'stephane' and lower(trim(last_name)) = 'lasserre' then 3
-  when lower(trim(first_name)) = 'loïc' and lower(trim(last_name)) = 'agasse' then 4
-  when lower(trim(first_name)) = 'benjamin' and lower(trim(last_name)) = 'fournié' then 5
-  when lower(trim(first_name)) = 'guy' and lower(trim(last_name)) = 'muller' then 6
+  when lower(trim(first_name)) = 'matthieu' and lower(trim(last_name)) = 'biremont' then 3
+  when lower(trim(first_name)) = 'stephane' and lower(trim(last_name)) = 'lasserre' then 4
+  when lower(trim(first_name)) = 'loïc' and lower(trim(last_name)) = 'agasse' then 5
+  when lower(trim(first_name)) = 'benjamin' and lower(trim(last_name)) = 'fournié' then 6
+  when lower(trim(first_name)) = 'guy' and lower(trim(last_name)) = 'muller' then 7
 end
 where team_id = 'hommes-equipe-3'
   and (
     (lower(trim(first_name)) = 'guillaume' and lower(trim(last_name)) = 'bataille')
     or (lower(trim(first_name)) = 'olivier' and lower(trim(last_name)) = 'bouthier')
+    or (lower(trim(first_name)) = 'matthieu' and lower(trim(last_name)) = 'biremont')
     or (lower(trim(first_name)) = 'stephane' and lower(trim(last_name)) = 'lasserre')
     or (lower(trim(first_name)) = 'loïc' and lower(trim(last_name)) = 'agasse')
     or (lower(trim(first_name)) = 'benjamin' and lower(trim(last_name)) = 'fournié')
