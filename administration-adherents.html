@@ -61,53 +61,19 @@
     (async function () {
       const message = document.getElementById('admin-message');
       const adminPanel = document.getElementById('admin-panel');
-
       if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
-        message.textContent = "Le service d’administration est indisponible pour le moment.";
-        return;
+        message.textContent = "Le service d’administration est indisponible pour le moment."; return;
       }
-
-      const client = window.supabase.createClient(
-        window.LEROC_SUPABASE_URL,
-        window.LEROC_SUPABASE_PUBLISHABLE_KEY
-      );
-
+      const client = window.supabase.createClient(window.LEROC_SUPABASE_URL, window.LEROC_SUPABASE_PUBLISHABLE_KEY);
       const { data: sessionData, error: sessionError } = await client.auth.getSession();
-      if (sessionError || !sessionData.session) {
-        message.textContent = "Vous devez être connecté avec un compte administrateur.";
-        return;
+      if (sessionError || !sessionData.session) { message.textContent = "Vous devez être connecté avec un compte administrateur."; return; }
+      const { data: me, error: meError } = await client.from('profiles').select('status,role').eq('id', sessionData.session.user.id).single();
+      if (meError || !me || me.role !== "admin" || me.status !== "approved") {
+        message.textContent = "Accès refusé : cette page est réservée aux administrateurs validés du LEROC."; return;
       }
-
-      const currentUserId = sessionData.session.user.id;
-      const { data: me, error: meError } = await client
-        .from('profiles')
-        .select('status,role')
-        .eq('id', currentUserId)
-        .single();
-
-      if (meError || !me || me.role !== 'admin' || me.status !== 'approved') {
-        message.textContent = "Accès refusé : cette page est réservée aux administrateurs validés du LEROC.";
-        return;
-      }
-
       adminPanel.hidden = false;
-
-      message.textContent = "Accès administrateur autorisé";
-
-            });
-            actions.append(button);
-          };
-
-          if (profile.status !== 'approved') addAction('Valider', 'approved', true);
-          if (profile.status !== 'rejected') addAction('Refuser', 'rejected', false);
-          if (profile.status !== 'disabled') addAction('Désactiver', 'disabled', false);
-          card.append(info, actions);
-          list.append(card);
-        });
-      }
-
-      await loadProfiles();
+      message.textContent = "Accès administrateur autorisé."; 
     })();
   </script>
-</body>
-</html>
+  </body>
+  </html>
