@@ -70,9 +70,9 @@ for all to authenticated using (public.is_leroc_admin())
 with check (public.is_leroc_admin());
 
 insert into public.youth_teams (id, category, name, captain, note, display_order) values
-  ('jeunes-8-10-orange', '8-10 ans Orange', '8-10 ans Orange', 'Jeff Papin', null, 1),
-  ('jeunes-11-12-vert-garcons', '11/12 ans Vert garçons', '11/12 ans Vert garçons', 'Jeff Papin', null, 2),
-  ('jeunes-11-12-vert-filles', '11/12 ans Vert filles', '11/12 ans Vert filles', 'Christelle', null, 3),
+  ('jeunes-8-10-orange', '8-10 ans Orange', '8-10 ans Orange', null, null, 1),
+  ('jeunes-11-12-vert-garcons', '11/12 ans Vert garçons', '11/12 ans Vert garçons', null, null, 2),
+  ('jeunes-11-12-vert-filles', '11/12 ans Vert filles', '11/12 ans Vert filles', null, null, 3),
   ('jeunes-11-12-dur-garcons', '11/12 ans Dur garçons', '11/12 ans Dur garçons', null, 'Entente avec Mimizan', 4),
   ('jeunes-13-14-garcons', '13/14 ans garçons', '13/14 ans garçons', null, 'Composition à venir', 5),
   ('jeunes-13-14-filles', '13/14 ans filles', '13/14 ans filles', null, 'Composition à venir', 6),
@@ -83,27 +83,6 @@ on conflict (id) do update set
   name = excluded.name,
   display_order = excluded.display_order;
 
-insert into public.youth_team_players (team_id, first_name, last_name, display_order)
-select v.team_id, v.first_name, '', v.display_order
-from (values
-  ('jeunes-8-10-orange', 'Marley', 1),
-  ('jeunes-8-10-orange', 'Raoul', 2),
-  ('jeunes-8-10-orange', 'Julia', 3),
-  ('jeunes-8-10-orange', 'Constant', 4),
-  ('jeunes-8-10-orange', 'Lise', 5),
-  ('jeunes-11-12-vert-garcons', 'Gabriel', 1),
-  ('jeunes-11-12-vert-garcons', 'Lilian', 2),
-  ('jeunes-11-12-vert-garcons', 'Victor', 3),
-  ('jeunes-11-12-vert-filles', 'Noélie', 1),
-  ('jeunes-11-12-vert-filles', 'Louise-Marie', 2),
-  ('jeunes-11-12-dur-garcons', 'Milo', 1),
-  ('jeunes-11-12-dur-garcons', 'Léonardo', 2)
-) as v(team_id, first_name, display_order)
-where not exists (
-  select 1 from public.youth_team_players p
-  where p.team_id = v.team_id
-    and p.first_name = v.first_name
-    and coalesce(p.last_name, '') = ''
-);
+-- Les joueurs et leurs noms seront ajoutés ultérieurement par un administrateur.
 
 -- Les photos de groupe utiliseront le bucket déjà créé "leroc-equipes".
