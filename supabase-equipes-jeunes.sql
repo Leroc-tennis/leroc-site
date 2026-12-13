@@ -81,6 +81,7 @@ insert into public.youth_teams (id, category, name, captain, note, display_order
 on conflict (id) do update set
   category = excluded.category,
   name = excluded.name,
+  captain = excluded.captain,
   display_order = excluded.display_order;
 
 -- Prénoms des joueurs déjà communiqués par le club.
