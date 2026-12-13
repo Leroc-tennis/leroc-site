@@ -59,10 +59,12 @@
       const client = window.supabase.createClient(window.LEROC_SUPABASE_URL, window.LEROC_SUPABASE_PUBLISHABLE_KEY, {
         auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true }
       });
+      const now = new Date();
+      const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
       const { data, error } = await client.from('calendar_events')
         .select('id,title,description,event_date,start_time,end_time,location,category')
         .eq('is_published', true)
-        .gte('event_date', new Date().toLocaleDateString('en-CA'))
+        .gte('event_date', today)
         .order('event_date', { ascending: true })
         .order('start_time', { ascending: true });
       if (error) {
