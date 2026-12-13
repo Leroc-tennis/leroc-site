@@ -78,12 +78,6 @@
           isDownload ? { download: link.dataset.documentFile } : undefined
         ).data.publicUrl;
 
-        if (isDownload) {
-          link.addEventListener('click', event => {
-            event.preventDefault();
-            alert('Pour enregistrer ce document sur votre iPad :\n\n1. Appuyez sur « Consulter » pour ouvrir le PDF.\n2. Dans Safari, appuyez sur le bouton Partager (le carré avec la flèche vers le haut).\n3. Choisissez « Enregistrer dans Fichiers ».\n4. Sélectionnez le dossier souhaité, puis appuyez sur « Enregistrer ».');
-          });
-        }
       });
     })();
   </script>
