@@ -86,8 +86,9 @@
           for (const name of expected) {
             status.textContent = 'Envoi de ' + name + ' (' + (done + 1) + '/' + expected.length + ')…';
             const entry = Object.keys(zip.files).find(path => !zip.files[path].dir && path.split('/').pop() === name);
-            const blob = await zip.files[entry].async('blob');
-            const { error } = await client.storage.from('leroc-equipes').upload('documents/' + name, blob, {
+            const rawBlob = await zip.files[entry].async('uint8array');
+            const pdfBlob = new Blob([rawBlob], { type: 'application/pdf' });
+            const { error } = await client.storage.from('leroc-equipes').upload('documents/' + name, pdfBlob, {
               upsert: true, contentType: 'application/pdf', cacheControl: '3600'
             });
             if (error) throw new Error('Échec pour ' + name + ' : ' + error.message);
