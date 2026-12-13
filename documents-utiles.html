@@ -11,6 +11,11 @@
     .documents-wrap{max-width:980px;margin:0 auto}
     .documents-intro{max-width:760px;color:var(--muted);margin:0 0 28px}
     .documents-list{display:grid;gap:12px}
+    .documents-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;border-bottom:1px solid var(--line)}
+    .documents-tab{appearance:none;border:1px solid var(--line);border-bottom:0;background:#f7f7f7;color:var(--text);padding:12px 16px;font:700 13px Manrope,sans-serif;cursor:pointer;border-radius:4px 4px 0 0}
+    .documents-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+    .documents-tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    .documents-panel[hidden]{display:none}
     .documents-help{margin:0 0 22px;padding:15px 17px;background:var(--cream);border-left:3px solid var(--red);font-size:14px;line-height:1.6;color:var(--text)}
     .documents-help strong{display:block;margin-bottom:5px;color:var(--red)}
     .document-item{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:4px}
@@ -44,25 +49,61 @@
       <div class="documents-wrap">
         <div class="section-heading"><p class="eyebrow">Ressources du club</p><h2>Les documents à consulter</h2></div>
         <p class="documents-intro">Chaque document peut être consulté directement ou téléchargé pour être conservé sur votre appareil.</p>
-        <div class="documents-list">
-          <article class="document-item"><div class="document-copy"><span class="document-number">01 · VIE DU CLUB</span><h3>Charte du parent</h3><p>Engagement des parents envers le club, les joueurs et les encadrants.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="charte-parent.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="charte-parent.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">02 · AUTORISATION</span><h3>Autorisation pour prise de vue</h3><p>Autorisation concernant les photos et vidéos des licenciés.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="autorisation-prise-de-vue.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="autorisation-prise-de-vue.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">03 · VIE DU CLUB</span><h3>Charte du licencié (enfant et adulte)</h3><p>Engagement du licencié et règles de vie au sein du club.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="charte-licencie.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="charte-licencie.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">04 · RÈGLEMENT</span><h3>Règlement intérieur du LEROC</h3><p>Règles de fonctionnement du club, adoptées le 5 novembre 2022.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="reglement-interieur-leroc.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="reglement-interieur-leroc.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">05 · TEN’UP</span><h3>Guide d’utilisation de l’application TEN’UP</h3><p>Guide de prise en main de l’application et de ses principales fonctions.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="guide-application-tenup.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="guide-application-tenup.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">06 · CALENDRIER JEUNES</span><h3>Calendrier des plateaux Galaxie Rouge 6/9 ans — 2026/2027</h3><p>Calendrier départemental des plateaux de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-galaxie-rouge-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-galaxie-rouge-2026-2027.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">07 · CALENDRIER JEUNES</span><h3>Calendrier départemental TMC Orange 7/10 ans — 2026/2027</h3><p>Tournois et rendez-vous Galaxie Orange de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-tmc-orange-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-tmc-orange-2026-2027.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">08 · CALENDRIER JEUNES</span><h3>Calendrier départemental TMC Vert 7/10 ans — 2026/2027</h3><p>Tournois et rendez-vous Galaxie Vert de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-tmc-vert-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-tmc-vert-2026-2027.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">09 · RÈGLES DU JEU</span><h3>Les formats de jeu</h3><p>Présentation des sept formats de jeu — mise à jour septembre 2024.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="formats-de-jeu.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="formats-de-jeu.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">10 · CLASSEMENT</span><h3>Les coefficients des matches</h3><p>Coefficients selon la catégorie d’âge et le format de jeu — septembre 2024.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="coefficients-des-matches.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="coefficients-des-matches.pdf" download>Télécharger</a></div></article>
-          <article class="document-item"><div class="document-copy"><span class="document-number">11 · CLASSEMENT</span><h3>Classement tennis — Barème et normes 2026</h3><p>Barème officiel FFT, mis à jour le 27 juillet 2026.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="classement-bareme-normes-2026.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="classement-bareme-normes-2026.pdf" download>Télécharger</a></div></article>
+        <div class="documents-tabs" role="tablist" aria-label="Catégories de documents">
+          <button class="documents-tab active" type="button" role="tab" id="tab-club" aria-controls="panel-club" aria-selected="true" tabindex="0" data-doc-tab="club">Documents du club</button>
+          <button class="documents-tab" type="button" role="tab" id="tab-tenup" aria-controls="panel-tenup" aria-selected="false" tabindex="-1" data-doc-tab="tenup">Ten’Up et classement</button>
+          <button class="documents-tab" type="button" role="tab" id="tab-calendriers" aria-controls="panel-calendriers" aria-selected="false" tabindex="-1" data-doc-tab="calendriers">Calendriers</button>
         </div>
+        <section class="documents-panel" role="tabpanel" id="panel-club" aria-labelledby="tab-club" data-doc-panel="club">
+          <div class="documents-list">
+            <article class="document-item"><div class="document-copy"><span class="document-number">04 · RÈGLEMENT</span><h3>Règlement intérieur du LEROC</h3><p>Règles de fonctionnement du club, adoptées le 5 novembre 2022.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="reglement-interieur-leroc.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="reglement-interieur-leroc.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">03 · VIE DU CLUB</span><h3>Charte du licencié (enfant et adulte)</h3><p>Engagement du licencié et règles de vie au sein du club.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="charte-licencie.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="charte-licencie.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">01 · VIE DU CLUB</span><h3>Charte du parent</h3><p>Engagement des parents envers le club, les joueurs et les encadrants.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="charte-parent.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="charte-parent.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">02 · AUTORISATION</span><h3>Autorisation pour prise de vue</h3><p>Autorisation concernant les photos et vidéos des licenciés.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="autorisation-prise-de-vue.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="autorisation-prise-de-vue.pdf" download>Télécharger</a></div></article>
+          </div>
+        </section>
+        <section class="documents-panel" role="tabpanel" id="panel-tenup" aria-labelledby="tab-tenup" data-doc-panel="tenup" hidden>
+          <div class="documents-list">
+            <article class="document-item"><div class="document-copy"><span class="document-number">05 · TEN’UP</span><h3>Guide d’utilisation de l’application TEN’UP</h3><p>Guide de prise en main de l’application et de ses principales fonctions.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="guide-application-tenup.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="guide-application-tenup.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">09 · RÈGLES DU JEU</span><h3>Les formats de jeu</h3><p>Présentation des sept formats de jeu — mise à jour septembre 2024.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="formats-de-jeu.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="formats-de-jeu.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">10 · CLASSEMENT</span><h3>Les coefficients des matches</h3><p>Coefficients selon la catégorie d’âge et le format de jeu — septembre 2024.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="coefficients-des-matches.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="coefficients-des-matches.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">11 · CLASSEMENT</span><h3>Classement tennis — Barème et normes 2026</h3><p>Barème officiel FFT, mis à jour le 27 juillet 2026.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="classement-bareme-normes-2026.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="classement-bareme-normes-2026.pdf" download>Télécharger</a></div></article>
+          </div>
+        </section>
+        <section class="documents-panel" role="tabpanel" id="panel-calendriers" aria-labelledby="tab-calendriers" data-doc-panel="calendriers" hidden>
+          <div class="documents-list">
+            <article class="document-item"><div class="document-copy"><span class="document-number">06 · CALENDRIER JEUNES</span><h3>Calendrier des plateaux Galaxie Rouge 6/9 ans — 2026/2027</h3><p>Calendrier départemental des plateaux de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-galaxie-rouge-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-galaxie-rouge-2026-2027.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">07 · CALENDRIER JEUNES</span><h3>Calendrier départemental TMC Orange 7/10 ans — 2026/2027</h3><p>Tournois et rendez-vous Galaxie Orange de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-tmc-orange-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-tmc-orange-2026-2027.pdf" download>Télécharger</a></div></article>
+            <article class="document-item"><div class="document-copy"><span class="document-number">08 · CALENDRIER JEUNES</span><h3>Calendrier départemental TMC Vert 7/10 ans — 2026/2027</h3><p>Tournois et rendez-vous Galaxie Vert de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-tmc-vert-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-tmc-vert-2026-2027.pdf" download>Télécharger</a></div></article>
+          </div>
+        </section>
         <p class="documents-note">Les documents sont mis à disposition à titre pratique. Pensez à vérifier leur date de mise à jour, notamment pour les guides d’utilisation des services numériques.</p>
         <p style="margin-top:1.5rem"><a class="text-link" href="plus.html">← Retour à la rubrique Plus</a></p>
       </div>
     </section>
   </main>
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[data-doc-tab]'));
+      const panels = Array.from(document.querySelectorAll('[data-doc-panel]'));
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const selected = tab.dataset.docTab;
+          tabs.forEach(item => {
+            const active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', String(active));
+            item.tabIndex = active ? 0 : -1;
+          });
+          panels.forEach(panel => {
+            panel.hidden = panel.dataset.docPanel !== selected;
+          });
+        });
+      });
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="access-control.js?v=20261213-docs"></script>
