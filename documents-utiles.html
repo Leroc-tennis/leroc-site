@@ -71,8 +71,38 @@
       document.querySelectorAll('[data-document-file]').forEach(link => {
         const path = 'documents/' + link.dataset.documentFile;
         const isDownload = link.hasAttribute('download');
-        const options = isDownload ? { download: link.dataset.documentFile } : undefined;
-        link.href = client.storage.from('leroc-equipes').getPublicUrl(path, options).data.publicUrl;
+        link.href = client.storage.from('leroc-equipes').getPublicUrl(
+          path,
+          isDownload ? { download: link.dataset.documentFile } : undefined
+        ).data.publicUrl;
+
+        if (isDownload) {
+          link.addEventListener('click', async event => {
+            event.preventDefault();
+            const originalText = link.textContent;
+            link.textContent = 'Préparation…';
+            link.style.pointerEvents = 'none';
+            try {
+              const response = await fetch(link.href);
+              if (!response.ok) throw new Error('Téléchargement impossible (' + response.status + ').');
+              const blob = await response.blob();
+              const fileUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+              const temporaryLink = document.createElement('a');
+              temporaryLink.href = fileUrl;
+              temporaryLink.download = link.dataset.documentFile;
+              temporaryLink.style.display = 'none';
+              document.body.appendChild(temporaryLink);
+              temporaryLink.click();
+              temporaryLink.remove();
+              setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
+            } catch (error) {
+              alert('Le téléchargement n’a pas abouti. Ouvrez le document avec « Consulter », puis utilisez le bouton de partage de Safari et choisissez « Enregistrer dans Fichiers ».');
+            } finally {
+              link.textContent = originalText;
+              link.style.pointerEvents = '';
+            }
+          });
+        }
       });
     })();
   </script>
