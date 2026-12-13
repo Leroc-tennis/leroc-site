@@ -70,7 +70,9 @@
       const client = window.supabase.createClient(window.LEROC_SUPABASE_URL, window.LEROC_SUPABASE_PUBLISHABLE_KEY);
       document.querySelectorAll('[data-document-file]').forEach(link => {
         const path = 'documents/' + link.dataset.documentFile;
-        link.href = client.storage.from('leroc-equipes').getPublicUrl(path).data.publicUrl;
+        const isDownload = link.hasAttribute('download');
+        const options = isDownload ? { download: link.dataset.documentFile } : undefined;
+        link.href = client.storage.from('leroc-equipes').getPublicUrl(path, options).data.publicUrl;
       });
     })();
   </script>
