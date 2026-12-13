@@ -68,7 +68,7 @@
           const title=document.createElement('h3');title.textContent=team.name;body.append(title);
           if(team.captain){const p=document.createElement('p');p.className='team-meta';p.textContent='Capitaine : '+team.captain;body.append(p);}
           if(team.championship){const p=document.createElement('p');p.className='team-meta';p.textContent=team.championship;body.append(p);}
-          const roster=(players||[]).filter(p=>p.team_id===team.id);
+          const roster=(players||[]).filter(p=>p.team_id===team.id && (p.first_name||'').trim() || p.team_id===team.id && (p.last_name||'').trim());
           if(roster.length){
             const people=document.createElement('div');people.className='team-players';
             roster.forEach(player=>{
