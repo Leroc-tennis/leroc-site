@@ -2,7 +2,6 @@
 -- À exécuter une seule fois dans Supabase > SQL Editor.
 -- Les prénoms des joueurs et capitaines sont conservés.
 -- Les équipes, catégories, compositions et photos sont conservées.
--- Les champs de saisie des noms de famille restent disponibles dans l'administration.
 
 update public.adult_teams
 set captain = case
