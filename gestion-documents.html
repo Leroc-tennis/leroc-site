@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <title>Gestion des documents — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .upload-wrap{max-width:850px;margin:0 auto}
+    .upload-panel{padding:24px;border:1px solid var(--line);border-radius:4px;background:#fff}
+    .upload-panel input{display:block;width:100%;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--cream)}
+    .upload-button{border:0;border-radius:4px;background:var(--red);color:#fff;padding:13px 20px;font:700 14px 'DM Sans',sans-serif}
+    .upload-button:disabled{opacity:.5}
+    .upload-status{margin-top:18px;white-space:pre-line;font-size:14px;color:var(--muted)}
+    .upload-help{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><p class="eyebrow">Espace réservé aux administrateurs</p><h1>Gestion des documents</h1><p>Ajoutez les PDF qui seront proposés dans la rubrique Documents utiles.</p></section>
+    <section class="content-section"><div class="upload-wrap">
+      <p id="admin-message" class="upload-help" role="status">Vérification de vos droits…</p>
+      <div id="upload-panel" class="upload-panel" hidden>
+        <h2>Ajouter les 11 documents</h2>
+        <p>Choisissez le fichier ZIP préparé pour le LEROC. Il contient les 11 PDF avec leurs noms déjà reconnus par le site. Les fichiers seront envoyés dans l’espace de stockage du club.</p>
+        <input id="zip-file" type="file" accept=".zip,application/zip">
+        <button id="upload-button" class="upload-button" type="button" disabled>Envoyer les documents</button>
+        <p id="upload-status" class="upload-status" aria-live="polite"></p>
+        <p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p>
+      </div>
+    </div></section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (async function () {
+      const message = document.getElementById('admin-message');
+      const panel = document.getElementById('upload-panel');
+      const input = document.getElementById('zip-file');
+      const button = document.getElementById('upload-button');
+      const status = document.getElementById('upload-status');
+      if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
+        message.textContent = "Le service est indisponible pour le moment."; return;
+      }
+      const client = window.supabase.createClient(window.LEROC_SUPABASE_URL, window.LEROC_SUPABASE_PUBLISHABLE_KEY, {
+        auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true }
+      });
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) { message.textContent = "Connectez-vous avec un compte administrateur validé."; return; }
+      const { data: profile, error: profileError } = await client.from('profiles').select('status,role').eq('id', sessionData.session.user.id).single();
+      if (profileError || !profile || profile.status !== 'approved' || profile.role !== 'admin') {
+        message.textContent = "Accès refusé : cette page est réservée aux administrateurs validés du LEROC."; return;
+      }
+      message.textContent = "Accès administrateur autorisé.";
+      panel.hidden = false;
+      input.addEventListener('change', () => { button.disabled = !input.files || !input.files.length; status.textContent = ''; });
+      const expected = [
+        'charte-parent.pdf','autorisation-prise-de-vue.pdf','charte-licencie.pdf',
+        'reglement-interieur-leroc.pdf','guide-application-tenup.pdf',
+        'calendrier-galaxie-rouge-2026-2027.pdf','calendrier-tmc-orange-2026-2027.pdf',
+        'calendrier-tmc-vert-2026-2027.pdf','formats-de-jeu.pdf',
+        'coefficients-des-matches.pdf','classement-bareme-normes-2026.pdf'
+      ];
+      button.addEventListener('click', async () => {
+        if (!input.files || !input.files[0]) return;
+        button.disabled = true;
+        button.textContent = 'Envoi en cours…';
+        status.textContent = 'Lecture du fichier ZIP…';
+        try {
+          const zip = await JSZip.loadAsync(input.files[0]);
+          const available = Object.keys(zip.files).filter(name => !zip.files[name].dir).map(name => name.split('/').pop());
+          const missing = expected.filter(name => !available.includes(name));
+          if (missing.length) throw new Error('Le ZIP ne contient pas tous les fichiers attendus : ' + missing.join(', '));
+          let done = 0;
+          for (const name of expected) {
+            status.textContent = 'Envoi de ' + name + ' (' + (done + 1) + '/' + expected.length + ')…';
+            const entry = Object.keys(zip.files).find(path => !zip.files[path].dir && path.split('/').pop() === name);
+            const blob = await zip.files[entry].async('blob');
+            const { error } = await client.storage.from('leroc-equipes').upload('documents/' + name, blob, {
+              upsert: true, contentType: 'application/pdf', cacheControl: '3600'
+            });
+            if (error) throw new Error('Échec pour ' + name + ' : ' + error.message);
+            done++;
+          }
+          status.textContent = 'Les 11 documents ont bien été envoyés. La rubrique Documents utiles peut maintenant les afficher.';
+        } catch (error) {
+          status.textContent = 'Erreur : ' + (error && error.message ? error.message : String(error));
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Envoyer les documents';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
