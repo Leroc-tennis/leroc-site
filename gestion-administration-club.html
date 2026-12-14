@@ -165,8 +165,8 @@
    e.preventDefault();const button=field('save-entry');button.disabled=true;
    const type=field('entry-type').value,id=field('entry-id').value;
    const reason=field('contact-reason').value;
-   const reasonTitles={'licences-cotisations':'Licences et cotisations',animations:'Animations','ecole-tennis':'École de tennis',partenariats:'Partenariats','questions-generales':'Questions générales'};
-   const title=type==='contact'?reasonTitles[reason]:field('entry-title').value.trim();
+   const reasonRecord=reasons.find(r=>r.slug===reason);
+   const title=type==='contact'?(reasonRecord?.label||'Motif de contact'):field('entry-title').value.trim();
    const members=field('entry-members').value.split(',').map(s=>s.trim()).filter(Boolean);
    const payload={section_type:type,title,role:(type==='bureau'||type==='commission')?field('entry-role').value.trim()||null:null,
      name:(type==='bureau'||type==='commission')?field('entry-name').value.trim()||null:(type==='conseil'?title:(type==='contact'?field('contact-person').value.trim()||null:null)),
@@ -181,6 +181,7 @@
    if(result.error){message.textContent='Enregistrement impossible : '+result.error.message;return;}
    message.textContent=id?'Modifications enregistrées.':'Entrée ajoutée.';reset();await load();
  });
+ await loadReasons();
  await load();
 })();
 </script></body></html>
