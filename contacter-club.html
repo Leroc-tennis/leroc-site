@@ -70,8 +70,8 @@
       const value=document.createElement('p');const raw=(item.contact_value||'').trim();
       let href='';
       if(item.contact_type==='email') href='mailto:'+raw;
-      else if(item.contact_type==='phone') href='tel:'+raw.replace(/[^+\\d]/g,'');
-      else if(['website','facebook','instagram'].includes(item.contact_type)&&/^https?:\\/\\//i.test(raw)) href=raw;
+      else if(['phone','telephone'].includes(item.contact_type)) href='tel:'+raw.replace(/[^+\\d]/g,'');
+      else if(['website','site','facebook','instagram'].includes(item.contact_type)&&/^https?:\\/\\//i.test(raw)) href=raw;
       if(href){const a=document.createElement('a');a.href=href;a.textContent=raw;if(/^https?:/.test(href))a.target='_blank',a.rel='noopener noreferrer';value.append(a);}
       else value.textContent=raw;
       card.append(kind,heading,value);section.append(card);
