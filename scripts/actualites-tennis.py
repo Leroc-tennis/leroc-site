@@ -18,7 +18,7 @@ HEADERS = {"User-Agent": "LEROC-Tennis-News/1.0 (RSS reader; contact: site LEROC
 
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\\s+", " ", unescape(value)).strip()
+    return re.sub(r"\s+", " ", unescape(value)).strip()
 
 def parse_date(value):
     if not value:
@@ -49,7 +49,7 @@ def find_image(item):
     for field in ("description", "encoded"):
         node = next((child for child in item if local_name(child.tag) == field), None)
         if node is not None:
-            match = re.search(r'<img[^>]+(?:src|data-src)=["\\'](https://[^"\\']+)["\\']', node.text or "", re.I)
+            match = re.search(r"""<img[^>]+(?:src|data-src)=["'](https://[^"']+)["']""", node.text or "", re.I)
             if match:
                 return unescape(match.group(1))
     return None
@@ -89,7 +89,7 @@ payload = {
 }
 Path("data").mkdir(exist_ok=True)
 Path("data/actualites-tennis.json").write_text(
-    json.dumps(payload, ensure_ascii=False, indent=2) + "\\n",
+    json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
     encoding="utf-8",
 )
 print(f"{len(articles)} articles enregistrés.")
