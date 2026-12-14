@@ -19,6 +19,16 @@
 .directory-toolbar select{padding:10px;border:1px solid var(--line);border-radius:3px;background:#fff;font:inherit}
 .directory-back{display:inline-block;margin-top:20px;color:var(--red);font-weight:700}
 .field-hint{font-size:12px;color:var(--muted);margin:4px 0}
+.reason-manager{border:1px solid var(--line);border-radius:4px;padding:18px;background:#fff;margin:18px 0 24px}
+.reason-manager h2{margin:0 0 8px;font:700 21px Manrope,sans-serif}
+.reason-create{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:end}
+.reason-create label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+.reason-create input{width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:inherit}
+.reason-create button,.reason-item button{padding:9px 12px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.reason-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:11px 0}
+.reason-item small{display:block;color:var(--muted)}
+.reason-item .secondary{background:#555}
+@media(max-width:600px){.reason-create{grid-template-columns:1fr}.reason-item{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.form-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -36,7 +46,7 @@
 <div id="members-wrap"><label for="entry-members">Membres</label><textarea id="entry-members" maxlength="2000" placeholder="Séparez les noms par des virgules"></textarea><p class="field-hint">Pour une commission, indiquez les membres séparés par des virgules.</p></div>
 <div id="contact-wrap" hidden>
 <div class="form-grid">
-<div><label for="contact-reason">Motif de contact *</label><select id="contact-reason"><option value="licences-cotisations">Licences et cotisations</option><option value="animations">Animations</option><option value="ecole-tennis">École de tennis</option><option value="partenariats">Partenariats</option><option value="questions-generales">Questions générales</option></select></div>
+<div><label for="contact-reason">Motif de contact *</label><select id="contact-reason" required></select></div>
 <div><label for="contact-person">Interlocuteur</label><input id="contact-person" maxlength="160" placeholder="Nom de la personne à contacter"></div>
 <div><label for="contact-type">Type de contact</label><select id="contact-type"><option value="email">Adresse e-mail</option><option value="telephone">Téléphone</option><option value="adresse">Adresse postale</option><option value="site">Site internet</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="autre">Autre lien ou information</option></select></div>
 <div><label for="contact-value">Coordonnée / lien</label><input id="contact-value" maxlength="500" placeholder="Adresse e-mail, numéro, URL…"></div>
@@ -67,6 +77,40 @@
  const labels={bureau:'Bureau',commission:'Commission',conseil:'Conseil d’administration',contact:'Contact'};
  const contactLabels={email:'E-mail',telephone:'Téléphone',adresse:'Adresse',site:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre'};
  const setVisible=(id,visible)=>field(id).hidden=!visible;
+ function fillReasonSelect(selected=''){
+   const select=field('contact-reason');select.replaceChildren();
+   const active=reasons.filter(r=>r.is_active);
+   const options=active.length?active:reasons;
+   options.forEach(r=>{const option=document.createElement('option');option.value=r.slug;option.textContent=r.label;select.append(option);});
+   if(selected&& !options.some(r=>r.slug===selected)){const old=reasons.find(r=>r.slug===selected);if(old){const option=document.createElement('option');option.value=old.slug;option.textContent=old.label+' (désactivé)';select.append(option);}}
+   if(selected)select.value=selected;
+ }
+ async function loadReasons(){
+   const {data,error}=await client.from('club_contact_reasons').select('*').order('display_order',{ascending:true}).order('label',{ascending:true});
+   if(error){field('reason-message').textContent='Impossible de charger les motifs. Exécutez le fichier supabase-gestion-motifs-contacts.sql dans Supabase.';return;}
+   reasons=data||[];fillReasonSelect();renderReasons();
+ }
+ function renderReasons(){
+   const box=field('reason-list');box.replaceChildren();
+   if(!reasons.length){box.textContent='Aucun motif enregistré.';return;}
+   reasons.forEach(r=>{
+     const row=document.createElement('div');row.className='reason-item';
+     const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=r.label;info.append(strong);
+     const small=document.createElement('small');small.textContent='Ordre : '+r.display_order+(r.is_active?' · Actif':' · Désactivé');info.append(small);
+     const actions=document.createElement('div');actions.className='directory-actions';
+     const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Modifier';edit.addEventListener('click',()=>{editingReasonId=r.id;field('reason-label').value=r.label;field('reason-order').value=r.display_order;field('reason-save').textContent='Enregistrer';field('reason-message').textContent='Modification de « '+r.label+' ».';});
+     const toggle=document.createElement('button');toggle.type='button';toggle.className=r.is_active?'secondary':'';toggle.textContent=r.is_active?'Désactiver':'Réactiver';toggle.addEventListener('click',async()=>{const {error}=await client.from('club_contact_reasons').update({is_active:!r.is_active,updated_at:new Date().toISOString()}).eq('id',r.id);if(error){field('reason-message').textContent='Modification impossible : '+error.message;return;}field('reason-message').textContent=r.is_active?'Motif désactivé.':'Motif réactivé.';await loadReasons();});
+     actions.append(edit,toggle);row.append(info,actions);box.append(row);
+   });
+ }
+ field('reason-form').addEventListener('submit',async e=>{
+   e.preventDefault();const label=field('reason-label').value.trim();if(!label)return;
+   const slug=editingReasonId?(reasons.find(r=>r.id===editingReasonId)?.slug||''):(label.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now());
+   const payload={label,display_order:Number(field('reason-order').value)||0,updated_at:new Date().toISOString()};
+   const result=editingReasonId?await client.from('club_contact_reasons').update(payload).eq('id',editingReasonId):await client.from('club_contact_reasons').insert({...payload,slug,is_active:true});
+   if(result.error){field('reason-message').textContent='Enregistrement impossible : '+result.error.message;return;}
+   editingReasonId='';field('reason-label').value='';field('reason-order').value=String((Math.max(0,...reasons.map(r=>Number(r.display_order)||0))+1));field('reason-save').textContent='Ajouter';field('reason-message').textContent='Motif enregistré.';await loadReasons();
+ });
  function updateFields(){
    const type=field('entry-type').value;
    field('title-label').textContent=type==='bureau'?'Intitulé du poste *':type==='commission'?'Nom de la commission *':'Nom du membre *';
@@ -104,7 +148,7 @@
      const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{
        field('entry-id').value=item.id;field('entry-slug').value=item.slug;field('entry-type').value=item.section_type;field('entry-title').value=item.title;
        field('entry-role').value=item.role||'';field('entry-name').value=item.name||'';field('entry-members').value=(item.members||[]).join(', ');
-       field('contact-reason').value=item.contact_reason||'questions-generales';field('contact-person').value=item.name||'';field('contact-type').value=item.contact_type||'email';field('contact-value').value=item.contact_value||'';field('entry-order').value=item.display_order??0;
+       fillReasonSelect(item.contact_reason||'');field('contact-person').value=item.name||'';field('contact-type').value=item.contact_type||'email';field('contact-value').value=item.contact_value||'';field('entry-order').value=item.display_order??0;
        field('entry-active').checked=!!item.is_active;field('form-heading').textContent='Modifier une entrée';field('save-entry').textContent='Enregistrer les modifications';field('cancel-edit').hidden=false;updateFields();
        form.scrollIntoView({behavior:'smooth',block:'start'});
      });
