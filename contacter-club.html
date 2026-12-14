@@ -65,7 +65,8 @@
       const sectionTitle=document.createElement('h2');sectionTitle.textContent=reasons[key]||'Questions générales';section.append(sectionTitle);
       items.forEach(item=>{
       const card=document.createElement('article');card.className='contact-card';
-      const kind=document.createElement('p');kind.className='kind';kind.textContent=item.name?'Votre interlocuteur':'Contact';
+      const kind=document.createElement('p');kind.className='kind';kind.textContent=labels[item.contact_type]||'Contact';
+      const heading=document.createElement('h3');heading.textContent=item.name||'Coordonnée du club';
       const value=document.createElement('p');const raw=(item.contact_value||'').trim();
       let href='';
       if(item.contact_type==='email') href='mailto:'+raw;
