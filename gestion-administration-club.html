@@ -37,6 +37,17 @@
 <section class="content-section"><div class="directory-admin">
 <p id="admin-message" class="admin-note" role="status" aria-live="polite">Vérification de vos droits…</p>
 <div id="admin-panel" hidden>
+<section class="reason-manager">
+<h2>Motifs de contact</h2>
+<p class="field-hint">Ajoutez, renommez, désactivez ou réactivez les motifs proposés dans le formulaire de contact.</p>
+<form id="reason-form" class="reason-create">
+<div><label for="reason-label">Nouveau motif ou nom à modifier</label><input id="reason-label" maxlength="100" placeholder="Ex. Réservation des courts" required></div>
+<div><label for="reason-order">Ordre</label><input id="reason-order" type="number" step="1" value="10"></div>
+<button type="submit" id="reason-save">Ajouter</button>
+</form>
+<p id="reason-message" class="field-hint" role="status" aria-live="polite"></p>
+<div id="reason-list"></div>
+</section>
 <form id="directory-form" class="directory-form">
 <h2 id="form-heading">Ajouter une entrée</h2><input type="hidden" id="entry-id"><input type="hidden" id="entry-slug">
 <label for="entry-type">Rubrique</label><select id="entry-type"><option value="bureau">Bureau</option><option value="commission">Commission</option><option value="conseil">Conseil d’administration</option><option value="contact">Contact du club</option></select>
