@@ -11,11 +11,11 @@
 .order-brand{font-weight:800;color:var(--red);font-size:24px;letter-spacing:1px}
 .order-intro{margin:18px 0}.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:20px 0}
 .order-fields label{display:block;font-weight:700;font-size:13px}.order-fields input{display:block;width:100%;border:0;border-bottom:1px solid #777;padding:8px 2px;font:inherit;background:transparent}
-.product-order-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.product-order-card{border:1px solid #bbb;border-radius:8px;padding:13px;break-inside:avoid}.product-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid #ddd}.product-order-name{font-weight:800}.product-order-price{font-weight:700;white-space:nowrap}.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.size-choice{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#f7f7f7;border-radius:5px;padding:7px;font-size:13px}.size-choice label{font-weight:700}.size-choice input{width:48px;min-width:0;padding:6px 3px;border:1px solid #ccc;border-radius:3px;background:#fff;font:inherit;text-align:center}.product-subtotal{text-align:right;font-size:13px;font-weight:700;margin-top:10px}.order-total{text-align:right;font-size:20px;font-weight:800;margin:18px 0}
+.order-table-wrap{width:100%;overflow-x:auto;margin:18px 0}.order-table{width:100%;min-width:760px;border-collapse:collapse}.order-table th,.order-table td{border:1px solid #bbb;padding:7px 6px;text-align:left;vertical-align:middle}.order-table th{background:#f3f3f3;font-size:12px}.order-table select,.order-table input{width:100%;min-width:0;padding:7px 5px;border:1px solid #ccc;border-radius:3px;background:#fff;font:inherit;font-size:13px}.order-table .qty{width:62px}.order-table .line-price,.order-table .line-total{text-align:right;white-space:nowrap;font-size:13px}.order-table .remove-line{border:0;background:transparent;color:#a00;font-size:18px;cursor:pointer;padding:3px 6px}.add-line{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:3px;padding:9px 13px;font-weight:700;cursor:pointer}.order-total{text-align:right;font-size:20px;font-weight:800;margin:18px 0}
 .order-bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}.order-note{border:1px solid #bbb;padding:12px;min-height:80px}.order-sign{border-bottom:1px solid #777;min-height:65px;padding-top:8px}
 .order-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.order-actions button{border:0;border-radius:3px;background:var(--red);color:white;padding:12px 18px;font-weight:700;cursor:pointer}.order-actions a{align-self:center}
 #order-message{padding:14px;background:var(--cream);border-left:3px solid var(--red)}
-@media(max-width:620px){.order-paper{padding:16px}.order-head{display:block}.order-brand{margin-top:12px}.order-fields,.order-bottom{grid-template-columns:1fr}.product-order-list{grid-template-columns:1fr}.size-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.order-paper{padding:16px}.order-head{display:block}.order-brand{margin-top:12px}.order-fields,.order-bottom{grid-template-columns:1fr}.order-table-wrap{overflow-x:auto}}
 @media print{
  @page{size:A4;margin:13mm}
  body{background:#fff!important;color:#111!important;font-size:11pt}
@@ -23,11 +23,12 @@
  main,.content-section{padding:0!important;margin:0!important}
  .order-wrap{max-width:none}.order-paper{border:0;padding:0;margin:0}
  .order-head{padding-bottom:12px}.order-head h1{font-size:22pt}
- .order-fields input,.size-choice input{border:0;border-bottom:1px solid #777;border-radius:0;padding:2px;background:transparent;appearance:none}
- .product-order-list{grid-template-columns:1fr 1fr;gap:8px}
- .product-order-card{padding:9px;border-radius:0}
- .size-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- .size-choice{background:transparent;padding:3px 2px}
+ .order-fields input,.order-table select,.order-table input{border:0;border-bottom:1px solid #777;border-radius:0;padding:2px;background:transparent;appearance:none}
+ .order-table-wrap{overflow:visible}
+ .order-table{min-width:0;table-layout:fixed;font-size:8pt}
+ .order-table th,.order-table td{padding:4px 3px;font-size:8pt;overflow-wrap:anywhere}
+ .order-table th:nth-child(1){width:13%}.order-table th:nth-child(2){width:23%}.order-table th:nth-child(3){width:13%}.order-table th:nth-child(4){width:13%}.order-table th:nth-child(5){width:8%}.order-table th:nth-child(6){width:10%}.order-table th:nth-child(7){width:12%}.order-table th:nth-child(8){width:8%}
+ .order-table .remove-cell,.add-line-row{display:none!important}
  .order-total{font-size:15pt}
 }
 </style></head>
@@ -48,7 +49,7 @@
 <label>Téléphone<input type="tel" autocomplete="tel"></label>
 <label>Adresse e-mail<input type="email" autocomplete="email"></label>
 </div>
-<div id="order-lines" class="product-order-list"></div>
+<div class="order-table-wrap"><table class="order-table"><thead><tr><th>Catégorie</th><th>Article</th><th>Couleur</th><th>Taille</th><th>Qté</th><th>Prix</th><th>Total</th><th class="remove-cell"></th></tr></thead><tbody id="order-lines"></tbody></table></div><div class="no-print"><button type="button" class="add-line" id="add-order-line">+ Ajouter une ligne</button></div>
 <div class="order-total">Total de la commande : <span id="order-total">0,00 €</span></div>
 <div class="order-bottom"><div><strong>Mode de règlement</strong><div class="order-note">☐ Chèque　 ☐ Espèces　 ☐ Autre : __________________</div><p style="font-size:12px;color:#555">Modalités de remise et de règlement à confirmer auprès d’un responsable du club.</p></div><div><strong>Date et signature</strong><div class="order-sign">Date : ____________________<br><br>Signature :</div></div></div>
 </div>
@@ -63,32 +64,63 @@
  const message=document.getElementById('order-message'),content=document.getElementById('order-content'),lines=document.getElementById('order-lines'),total=document.getElementById('order-total');
  if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){message.textContent='La boutique est momentanément indisponible.';return;}
  const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
- const {data,error}=await client.from('shop_products').select('id,name,price,sizes,color').eq('is_published',true).order('display_order',{ascending:true}).order('created_at',{ascending:false});
+ const {data,error}=await client.from('shop_products').select('id,name,price,sizes,color,category').eq('is_published',true).order('display_order',{ascending:true}).order('created_at',{ascending:false});
  if(error){message.textContent='Impossible de charger les articles. Réessayez ultérieurement.';return;}
  if(!data||!data.length){message.textContent='Aucun article n’est actuellement publié dans la boutique.';return;}
  message.hidden=true;content.hidden=false;
  const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
- data.forEach(product=>{
-   const card=document.createElement('section');card.className='product-order-card';card.dataset.price=String(Number(product.price)||0);
-   const head=document.createElement('div');head.className='product-order-head';
-   const name=document.createElement('div');name.className='product-order-name';name.textContent=product.name+(product.color?' — '+product.color:'');head.append(name);
-   const price=document.createElement('div');price.className='product-order-price';price.textContent=euro(product.price);head.append(price);card.append(head);
-   const sizeGrid=document.createElement('div');sizeGrid.className='size-grid';
-   const sizes=String(product.sizes||'').split(/[,;\/]+/).map(s=>s.trim()).filter(Boolean);
-   const opts=sizes.length?sizes:['Article'];
-   opts.forEach(s=>{
-     const choice=document.createElement('div');choice.className='size-choice';
-     const label=document.createElement('label');label.textContent=s;choice.append(label);
-     const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value='0';qty.setAttribute('aria-label','Quantité pour '+product.name+' taille '+s);choice.append(qty);
-     qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';if(qty.value!==''&&Number(qty.value)>0)qty.value=String(Math.floor(Number(qty.value)));updateTotal();});
-     sizeGrid.append(choice);
+ const categories=[...new Set(data.map(p=>(p.category||'Autres').trim()||'Autres'))];
+ function makeSelect(items,placeholder){
+   const select=document.createElement('select');select.append(new Option(placeholder,''));
+   items.forEach(item=>select.append(new Option(item,item)));
+   return select;
+ }
+ function addLine(){
+   const tr=document.createElement('tr');
+   const categoryCell=document.createElement('td'),articleCell=document.createElement('td'),colorCell=document.createElement('td'),sizeCell=document.createElement('td'),qtyCell=document.createElement('td'),priceCell=document.createElement('td'),lineTotalCell=document.createElement('td'),removeCell=document.createElement('td');
+   const category=makeSelect(categories,'Catégorie');category.setAttribute('aria-label','Catégorie');
+   const article=makeSelect([],'Article');article.setAttribute('aria-label','Article');
+   const color=makeSelect([],'Couleur');color.setAttribute('aria-label','Couleur');
+   const size=makeSelect([],'Taille');size.setAttribute('aria-label','Taille');
+   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value='1';qty.className='qty';qty.setAttribute('aria-label','Quantité');
+   const price=document.createElement('span');price.className='line-price';price.textContent='—';
+   const lineTotal=document.createElement('span');lineTotal.className='line-total';lineTotal.textContent=euro(0);
+   const remove=document.createElement('button');remove.type='button';remove.className='remove-line';remove.textContent='×';remove.setAttribute('aria-label','Supprimer cette ligne');remove.addEventListener('click',()=>{tr.remove();updateTotal();});
+   categoryCell.append(category);articleCell.append(article);colorCell.append(color);sizeCell.append(size);qtyCell.append(qty);priceCell.append(price);lineTotalCell.append(lineTotal);removeCell.className='remove-cell';removeCell.append(remove);
+   tr.append(categoryCell,articleCell,colorCell,sizeCell,qtyCell,priceCell,lineTotalCell,removeCell);
+   tr._product=null;
+   function resetSelect(select,placeholder,items){select.replaceChildren(new Option(placeholder,''));items.forEach(item=>select.append(new Option(item,item)));}
+   category.addEventListener('change',()=>{
+     const matching=data.filter(p=>((p.category||'Autres').trim()||'Autres')===category.value);
+     resetSelect(article,'Article',matching.map(p=>p.name+' — '+p.id));
+     resetSelect(color,'Couleur',[]);resetSelect(size,'Taille',[]);
+     tr._product=null;price.textContent='—';lineTotal.textContent=euro(0);updateTotal();
    });
-   card.append(sizeGrid);
-   const subtotal=document.createElement('div');subtotal.className='product-subtotal';subtotal.textContent='Sous-total : '+euro(0);card.append(subtotal);
-   card._subtotal=subtotal;
-   lines.append(card);
- });
- function updateTotal(){let sum=0;lines.querySelectorAll('.product-order-card').forEach(card=>{let sub=0;card.querySelectorAll('.size-choice input').forEach(input=>{const q=Math.max(0,Math.floor(Number(input.value)||0));sub+=q*Number(card.dataset.price);});sum+=sub;card._subtotal.textContent='Sous-total : '+euro(sub);});total.textContent=euro(sum);}
+   article.addEventListener('change',()=>{
+     tr._product=data.find(p=>p.id===article.value.split(' — ').slice(-1)[0])||null;
+     const p=tr._product;
+     if(!p)return;
+     const colors=String(p.color||'Non précisée').split(/[,;\/]+/).map(x=>x.trim()).filter(Boolean);
+     const sizes=String(p.sizes||'').split(/[,;\/]+/).map(x=>x.trim()).filter(Boolean);
+     resetSelect(color,'Couleur',colors.length?colors:['Non précisée']);
+     resetSelect(size,'Taille',sizes.length?sizes:['Non précisée']);
+     price.textContent=euro(p.price);updateTotal();
+   });
+   qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';if(qty.value!==''&&Number(qty.value)>0)qty.value=String(Math.floor(Number(qty.value)));updateTotal();});
+   lines.append(tr);
+ }
+ function updateTotal(){
+   let sum=0;
+   lines.querySelectorAll('tr').forEach(tr=>{
+     const p=tr._product;
+     const q=Math.max(0,Math.floor(Number(tr.querySelector('.qty').value)||0));
+     const line=p?q*Number(p.price):0;
+     tr.querySelector('.line-total').textContent=euro(line);sum+=line;
+   });
+   total.textContent=euro(sum);
+ }
+ document.getElementById('add-order-line').addEventListener('click',addLine);
  document.getElementById('print-order').addEventListener('click',()=>window.print());
+ addLine();
 })();
 </script></body></html>
