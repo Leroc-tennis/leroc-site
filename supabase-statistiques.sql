@@ -64,8 +64,8 @@ begin
       from public.profiles where id = v_user_id
     ), 'visitor') into v_type;
 
-    -- Conserver une trace quotidienne des administrateurs pour l'activité des comptes,
-    -- sans multiplier leurs connexions dans la journée.
+    -- Pour les administrateurs, conserver une seule visite quotidienne.
+    -- La page technique est neutre : elle ne sera pas utilisée pour les horaires/pages populaires.
     if v_type = 'admin' then
       if exists (
         select 1 from public.site_analytics_page_views
@@ -74,6 +74,7 @@ begin
       ) then
         return;
       end if;
+      v_path := '/admin-visit';
     end if;
   end if;
 
