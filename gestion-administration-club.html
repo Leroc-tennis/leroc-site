@@ -36,6 +36,8 @@
 <div id="members-wrap"><label for="entry-members">Membres</label><textarea id="entry-members" maxlength="2000" placeholder="Séparez les noms par des virgules"></textarea><p class="field-hint">Pour une commission, indiquez les membres séparés par des virgules.</p></div>
 <div id="contact-wrap" hidden>
 <div class="form-grid">
+<div><label for="contact-reason">Motif de contact *</label><select id="contact-reason"><option value="licences-cotisations">Licences et cotisations</option><option value="animations">Animations</option><option value="ecole-tennis">École de tennis</option><option value="partenariats">Partenariats</option><option value="questions-generales">Questions générales</option></select></div>
+<div><label for="contact-person">Interlocuteur</label><input id="contact-person" maxlength="160" placeholder="Nom de la personne à contacter"></div>
 <div><label for="contact-type">Type de contact</label><select id="contact-type"><option value="email">Adresse e-mail</option><option value="telephone">Téléphone</option><option value="adresse">Adresse postale</option><option value="site">Site internet</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="autre">Autre lien ou information</option></select></div>
 <div><label for="contact-value">Coordonnée / lien</label><input id="contact-value" maxlength="500" placeholder="Adresse e-mail, numéro, URL…"></div>
 </div></div>
@@ -94,13 +96,13 @@
      const heading=document.createElement('h3');heading.textContent=item.title;card.append(heading);
      if(item.section_type==='bureau'){addLine(card,'Titulaire',item.name);}
      if(item.section_type==='commission'){addLine(card,item.role||'Responsable(s)',item.name);if(item.members?.length)addLine(card,'Membres',item.members.join(', '));}
-     if(item.section_type==='contact'){addLine(card,contactLabels[item.contact_type]||'Coordonnée',item.contact_value);}
+     if(item.section_type==='contact'){addLine(card,'Motif',({ 'licences-cotisations':'Licences et cotisations',animations:'Animations','ecole-tennis':'École de tennis',partenariats:'Partenariats','questions-generales':'Questions générales'}[item.contact_reason]||'Questions générales'));addLine(card,'Interlocuteur',item.name);addLine(card,contactLabels[item.contact_type]||'Coordonnée',item.contact_value);}
      if(!item.is_active)addLine(card,'Visibilité','Masqué sur le site');
      const actions=document.createElement('div');actions.className='directory-actions';
      const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{
        field('entry-id').value=item.id;field('entry-slug').value=item.slug;field('entry-type').value=item.section_type;field('entry-title').value=item.title;
        field('entry-role').value=item.role||'';field('entry-name').value=item.name||'';field('entry-members').value=(item.members||[]).join(', ');
-       field('contact-type').value=item.contact_type||'email';field('contact-value').value=item.contact_value||'';field('entry-order').value=item.display_order??0;
+       field('contact-reason').value=item.contact_reason||'questions-generales';field('contact-person').value=item.name||'';field('contact-type').value=item.contact_type||'email';field('contact-value').value=item.contact_value||'';field('entry-order').value=item.display_order??0;
        field('entry-active').checked=!!item.is_active;field('form-heading').textContent='Modifier une entrée';field('save-entry').textContent='Enregistrer les modifications';field('cancel-edit').hidden=false;updateFields();
        form.scrollIntoView({behavior:'smooth',block:'start'});
      });
@@ -118,7 +120,8 @@
    const type=field('entry-type').value,title=field('entry-title').value.trim(),id=field('entry-id').value;
    const members=field('entry-members').value.split(',').map(s=>s.trim()).filter(Boolean);
    const payload={section_type:type,title,role:(type==='bureau'||type==='commission')?field('entry-role').value.trim()||null:null,
-     name:(type==='bureau'||type==='commission')?field('entry-name').value.trim()||null:(type==='conseil'?title:null),
+     name:(type==='bureau'||type==='commission')?field('entry-name').value.trim()||null:(type==='conseil'?title:(type==='contact'?field('contact-person').value.trim()||null:null)),
+     contact_reason:type==='contact'?field('contact-reason').value:null,
      members:type==='commission'?members:[],contact_type:type==='contact'?field('contact-type').value:null,
      contact_value:type==='contact'?field('contact-value').value.trim()||null:null,
      display_order:Number(field('entry-order').value)||0,is_active:field('entry-active').checked,updated_at:new Date().toISOString()};
