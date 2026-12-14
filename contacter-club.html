@@ -50,6 +50,7 @@
   <script>
   (async function(){
     const grid=document.getElementById('contact-grid');
+    try {
     const client=window.supabase&&window.LEROC_SUPABASE_URL&&window.LEROC_SUPABASE_PUBLISHABLE_KEY?window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}}):null;
     if(!client){grid.textContent='Les coordonnées sont momentanément indisponibles.';return;}
     const {data,error}=await client.from('club_directory_entries').select('title,name,contact_reason,contact_type,contact_value,display_order').eq('section_type','contact').eq('is_active',true).order('display_order',{ascending:true});
@@ -70,14 +71,18 @@
       const value=document.createElement('p');const raw=(item.contact_value||'').trim();
       let href='';
       if(item.contact_type==='email') href='mailto:'+raw;
-      else if(['phone','telephone'].includes(item.contact_type)) href='tel:'+raw.replace(/[^+\\d]/g,'');
-      else if(['website','site','facebook','instagram'].includes(item.contact_type)&&/^https?:\\/\\//i.test(raw)) href=raw;
+      else if(['phone','telephone'].includes(item.contact_type)) href='tel:'+raw.replace(/[^+\d]/g,'');
+      else if(['website','site','facebook','instagram'].includes(item.contact_type)&&(raw.startsWith('https://')||raw.startsWith('http://'))) href=raw;
       if(href){const a=document.createElement('a');a.href=href;a.textContent=raw;if(/^https?:/.test(href))a.target='_blank',a.rel='noopener noreferrer';value.append(a);}
       else value.textContent=raw;
       card.append(kind,heading,value);section.append(card);
       });
       grid.append(section);
     });
+    } catch (e) {
+      console.error('Erreur affichage contacts LEROC:', e);
+      grid.textContent='Une erreur empêche le chargement des coordonnées. Merci de réessayer dans quelques instants.';
+    }
   })();
   </script>
 </body>
