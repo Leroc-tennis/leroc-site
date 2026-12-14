@@ -14,6 +14,7 @@
     "conseil-administration.html": "administration-club",
     "contacter-club.html": "administration-club",
     "documents-reglementaires.html": "administration-club",
+    "enseignants-dirigeants.html": "administration-club",
     "competitions.html": "competitions",
     "actualites.html": "actualites",
     "partenaires.html": "partenaires",
