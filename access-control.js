@@ -11,6 +11,7 @@
     "administration-club.html": "administration-club",
     "bureau.html": "administration-club",
     "commissions.html": "administration-club",
+    "conseil-administration.html": "administration-club",
     "competitions.html": "competitions",
     "actualites.html": "actualites",
     "partenaires.html": "partenaires",
