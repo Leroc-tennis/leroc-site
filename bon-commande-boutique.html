@@ -11,11 +11,11 @@
 .order-brand{font-weight:800;color:var(--red);font-size:24px;letter-spacing:1px}
 .order-intro{margin:18px 0}.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:20px 0}
 .order-fields label{display:block;font-weight:700;font-size:13px}.order-fields input{display:block;width:100%;border:0;border-bottom:1px solid #777;padding:8px 2px;font:inherit;background:transparent}
-.order-table{width:100%;border-collapse:collapse;margin:18px 0}.order-table th,.order-table td{border:1px solid #bbb;padding:9px 8px;text-align:left;vertical-align:middle}.order-table th{background:#f4f4f4;font-size:13px}.order-table input,.order-table select{max-width:100%;width:100%;padding:7px;border:1px solid #ccc;border-radius:3px;background:#fff;font:inherit}.order-table .qty{width:75px}.order-table .price,.order-table .total{text-align:right;white-space:nowrap}.order-total{text-align:right;font-size:20px;font-weight:800;margin:18px 0}
+.product-order-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.product-order-card{border:1px solid #bbb;border-radius:8px;padding:13px;break-inside:avoid}.product-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid #ddd}.product-order-name{font-weight:800}.product-order-price{font-weight:700;white-space:nowrap}.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.size-choice{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#f7f7f7;border-radius:5px;padding:7px;font-size:13px}.size-choice label{font-weight:700}.size-choice input{width:48px;min-width:0;padding:6px 3px;border:1px solid #ccc;border-radius:3px;background:#fff;font:inherit;text-align:center}.product-subtotal{text-align:right;font-size:13px;font-weight:700;margin-top:10px}.order-total{text-align:right;font-size:20px;font-weight:800;margin:18px 0}
 .order-bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}.order-note{border:1px solid #bbb;padding:12px;min-height:80px}.order-sign{border-bottom:1px solid #777;min-height:65px;padding-top:8px}
 .order-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.order-actions button{border:0;border-radius:3px;background:var(--red);color:white;padding:12px 18px;font-weight:700;cursor:pointer}.order-actions a{align-self:center}
 #order-message{padding:14px;background:var(--cream);border-left:3px solid var(--red)}
-@media(max-width:620px){.order-paper{padding:16px}.order-head{display:block}.order-brand{margin-top:12px}.order-fields,.order-bottom{grid-template-columns:1fr}.order-table{font-size:12px}.order-table th,.order-table td{padding:6px 4px}}
+@media(max-width:620px){.order-paper{padding:16px}.order-head{display:block}.order-brand{margin-top:12px}.order-fields,.order-bottom{grid-template-columns:1fr}.product-order-list{grid-template-columns:1fr}.size-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print{
  @page{size:A4;margin:13mm}
  body{background:#fff!important;color:#111!important;font-size:11pt}
@@ -23,9 +23,11 @@
  main,.content-section{padding:0!important;margin:0!important}
  .order-wrap{max-width:none}.order-paper{border:0;padding:0;margin:0}
  .order-head{padding-bottom:12px}.order-head h1{font-size:22pt}
- .order-fields input,.order-table input,.order-table select{border:0;border-bottom:1px solid #777;border-radius:0;padding:3px 0;background:transparent;appearance:none}
- .order-table th{background:#eee!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .order-table tr{break-inside:avoid}
+ .order-fields input,.size-choice input{border:0;border-bottom:1px solid #777;border-radius:0;padding:2px;background:transparent;appearance:none}
+ .product-order-list{grid-template-columns:1fr 1fr;gap:8px}
+ .product-order-card{padding:9px;border-radius:0}
+ .size-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .size-choice{background:transparent;padding:3px 2px}
  .order-total{font-size:15pt}
 }
 </style></head>
@@ -46,7 +48,7 @@
 <label>Téléphone<input type="tel" autocomplete="tel"></label>
 <label>Adresse e-mail<input type="email" autocomplete="email"></label>
 </div>
-<table class="order-table"><thead><tr><th>Article</th><th>Prix unitaire</th><th>Taille</th><th>Quantité</th><th>Total</th></tr></thead><tbody id="order-lines"></tbody></table>
+<div id="order-lines" class="product-order-list"></div>
 <div class="order-total">Total de la commande : <span id="order-total">0,00 €</span></div>
 <div class="order-bottom"><div><strong>Mode de règlement</strong><div class="order-note">☐ Chèque　 ☐ Espèces　 ☐ Autre : __________________</div><p style="font-size:12px;color:#555">Modalités de remise et de règlement à confirmer auprès d’un responsable du club.</p></div><div><strong>Date et signature</strong><div class="order-sign">Date : ____________________<br><br>Signature :</div></div></div>
 </div>
@@ -67,20 +69,26 @@
  message.hidden=true;content.hidden=false;
  const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
  data.forEach(product=>{
+   const card=document.createElement('section');card.className='product-order-card';card.dataset.price=String(Number(product.price)||0);
+   const head=document.createElement('div');head.className='product-order-head';
+   const name=document.createElement('div');name.className='product-order-name';name.textContent=product.name+(product.color?' — '+product.color:'');head.append(name);
+   const price=document.createElement('div');price.className='product-order-price';price.textContent=euro(product.price);head.append(price);card.append(head);
+   const sizeGrid=document.createElement('div');sizeGrid.className='size-grid';
    const sizes=String(product.sizes||'').split(/[,;\/]+/).map(s=>s.trim()).filter(Boolean);
-   const opts=sizes.length?sizes:['Non précisée'];
-   opts.forEach((s,index)=>{
-     const tr=document.createElement('tr');tr.dataset.price=String(Number(product.price)||0);
-     const name=document.createElement('td');name.textContent=index===0?product.name+(product.color?' — '+product.color:''):'↳ '+product.name+' (suite)';tr.append(name);
-     const price=document.createElement('td');price.className='price';price.textContent=euro(product.price);tr.append(price);
-     const sizeCell=document.createElement('td');sizeCell.textContent=s;tr.append(sizeCell);
-     const qtyCell=document.createElement('td');const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value='0';qty.className='qty';qty.setAttribute('aria-label','Quantité pour '+product.name+' taille '+s);qtyCell.append(qty);tr.append(qtyCell);
-     const lineTotal=document.createElement('td');lineTotal.className='total';lineTotal.textContent=euro(0);tr.append(lineTotal);
-     qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';const q=Math.max(0,Math.floor(Number(qty.value)||0));lineTotal.textContent=euro(q*Number(tr.dataset.price));updateTotal();});
-     lines.append(tr);
+   const opts=sizes.length?sizes:['Article'];
+   opts.forEach(s=>{
+     const choice=document.createElement('div');choice.className='size-choice';
+     const label=document.createElement('label');label.textContent=s;choice.append(label);
+     const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value='0';qty.setAttribute('aria-label','Quantité pour '+product.name+' taille '+s);choice.append(qty);
+     qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';if(qty.value!==''&&Number(qty.value)>0)qty.value=String(Math.floor(Number(qty.value)));updateTotal();});
+     sizeGrid.append(choice);
    });
+   card.append(sizeGrid);
+   const subtotal=document.createElement('div');subtotal.className='product-subtotal';subtotal.textContent='Sous-total : '+euro(0);card.append(subtotal);
+   card._subtotal=subtotal;
+   lines.append(card);
  });
- function updateTotal(){let sum=0;lines.querySelectorAll('tr').forEach(tr=>{const q=Math.max(0,Math.floor(Number(tr.querySelector('.qty').value)||0));sum+=q*Number(tr.dataset.price);});total.textContent=euro(sum);}
+ function updateTotal(){let sum=0;lines.querySelectorAll('.product-order-card').forEach(card=>{let sub=0;card.querySelectorAll('.size-choice input').forEach(input=>{const q=Math.max(0,Math.floor(Number(input.value)||0));sub+=q*Number(card.dataset.price);});sum+=sub;card._subtotal.textContent='Sous-total : '+euro(sub);});total.textContent=euro(sum);}
  document.getElementById('print-order').addEventListener('click',()=>window.print());
 })();
 </script></body></html>
