@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+<title>Gestion de la boutique — LEROC</title><link rel="stylesheet" href="style.css">
+<style>
+.shop-admin{max-width:1000px;margin:0 auto}.admin-note{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+.product-form,.product-card{border:1px solid var(--line);border-radius:4px;padding:20px;background:#fff;margin:18px 0}
+.product-form h2,.product-card h3{margin:0 0 14px;font:700 21px Manrope,sans-serif}
+.product-form label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.product-form input,.product-form textarea,.product-form select{width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:inherit;background:#fff}
+.product-form textarea{min-height:90px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.product-form button,.product-card button{padding:10px 14px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;margin:12px 8px 0 0}
+.product-form button.secondary,.product-card button.secondary{background:#555}
+.product-form button:disabled{opacity:.5;cursor:wait}.product-card{display:grid;grid-template-columns:150px 1fr;gap:18px}
+.product-card img{width:100%;height:150px;object-fit:cover;border-radius:3px;background:var(--cream)}
+.product-card p{margin:5px 0;color:var(--muted)}.product-status{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--red)}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.product-card{grid-template-columns:1fr}.product-card img{max-width:220px}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+<main><section class="page-hero"><p class="eyebrow">Espace réservé aux administrateurs</p><h1>Gestion de la boutique</h1><p>Ajoutez les articles du LEROC et choisissez ceux qui sont visibles dans la boutique.</p></section>
+<section class="content-section"><div class="shop-admin">
+<p id="admin-message" class="admin-note" role="status" aria-live="polite">Vérification de vos droits…</p>
+<div id="admin-panel" hidden>
+<form id="product-form" class="product-form">
+<h2 id="form-heading">Ajouter un article</h2><input type="hidden" id="product-id">
+<label for="product-name">Nom de l’article *</label><input id="product-name" maxlength="150" required placeholder="Ex. Polo LEROC">
+<div class="form-grid">
+<div><label for="product-price">Prix (€) *</label><input id="product-price" type="number" min="0" step="0.01" required value="0"></div>
+<div><label for="product-category">Catégorie</label><select id="product-category"><option value="">Choisir (facultatif)</option><option>Vêtements</option><option>Accessoires</option><option>Équipements</option><option>Autre</option></select></div>
+<div><label for="product-sizes">Tailles disponibles</label><input id="product-sizes" maxlength="120" placeholder="Ex. XS, S, M, L, XL"></div>
+<div><label for="product-color">Couleur(s)</label><input id="product-color" maxlength="120" placeholder="Ex. Rouge et blanc"></div>
+<div><label for="product-stock">Quantité disponible (facultatif)</label><input id="product-stock" type="number" min="0" step="1" placeholder="Laisser vide si non suivi"></div>
+<div><label for="product-order">Ordre d’affichage</label><input id="product-order" type="number" step="1" value="0"></div>
+</div>
+<label for="product-description">Description</label><textarea id="product-description" maxlength="2000" placeholder="Détails de l’article…"></textarea>
+<label for="product-photo">Photo de l’article (JPG, PNG ou WEBP — 5 Mo maximum)</label><input id="product-photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p id="current-photo"></p>
+<label><input id="product-published" type="checkbox" style="width:auto;margin-right:8px">Publier cet article dans la boutique</label>
+<div><button type="submit" id="save-product">Enregistrer l’article</button><button type="button" class="secondary" id="cancel-edit" hidden>Annuler la modification</button></div>
+</form>
+<h2>Articles enregistrés</h2><div id="product-list"></div>
+<p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p>
+</div></div></section></main>
+<footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+<script>
+(async function(){
+ const field=id=>document.getElementById(id),message=field('admin-message'),panel=field('admin-panel'),form=field('product-form'),list=field('product-list');
+ const fail=t=>{message.textContent=t;};
+ if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){fail('Service indisponible pour le moment.');return;}
+ const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+ const {data:sessionData,error:sessionError}=await client.auth.getSession();
+ if(sessionError||!sessionData.session){fail('Connectez-vous avec un compte administrateur validé.');return;}
+ const {data:profile,error:profileError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+ if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){fail('Accès refusé : cette page est réservée aux administrateurs validés du LEROC.');return;}
+ panel.hidden=false;message.textContent='Accès administrateur autorisé.';
+ let currentProducts=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function reset(){form.reset();field('product-id').value='';field('form-heading').textContent='Ajouter un article';field('save-product').textContent='Enregistrer l’article';field('product-published').checked=false;field('product-order').value='0';field('current-photo').textContent='';field('cancel-edit').hidden=true;}
+ field('cancel-edit').addEventListener('click',reset);
+ async function uploadPhoto(file){
+   if(!file)return null;
+   if(file.size>5*1024*1024)throw new Error('La photo dépasse la limite de 5 Mo.');
+   let mime=file.type;const name=(file.name||'').toLowerCase();
+   if(!['image/jpeg','image/png','image/webp'].includes(mime)){
+     if(name.endsWith('.jpg')||name.endsWith('.jpeg'))mime='image/jpeg';else if(name.endsWith('.png'))mime='image/png';else if(name.endsWith('.webp'))mime='image/webp';else throw new Error('Format non reconnu. Utilisez JPG, PNG ou WEBP.');
+   }
+   const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';
+   const path='boutique/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+   const {error}=await client.storage.from('leroc-equipes').upload(path,file,{contentType:mime,upsert:false});
+   if(error)throw error;
+   return client.storage.from('leroc-equipes').getPublicUrl(path).data.publicUrl;
+ }
+ async function load(){
+   const {data,error}=await client.from('shop_products').select('*').order('display_order',{ascending:true}).order('created_at',{ascending:false});
+   if(error){list.textContent='Impossible de charger les articles. Vérifiez que le script SQL de la boutique a bien été exécuté dans Supabase.';return;}
+   currentProducts=data||[];list.replaceChildren();
+   if(!currentProducts.length){const p=document.createElement('p');p.className='admin-note';p.textContent='Aucun article enregistré pour le moment.';list.append(p);return;}
+   currentProducts.forEach(product=>{
+     const card=document.createElement('article');card.className='product-card';
+     if(product.photo_url){const img=document.createElement('img');img.src=product.photo_url;img.alt=product.name;card.append(img);}else{const blank=document.createElement('div');blank.className='admin-note';blank.textContent='Pas de photo';card.append(blank);}
+     const details=document.createElement('div');details.innerHTML='<h3>'+esc(product.name)+'</h3><p><strong>'+Number(product.price).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+'</strong></p>'+
+       (product.category?'<p>'+esc(product.category)+'</p>':'')+(product.sizes?'<p>Tailles : '+esc(product.sizes)+'</p>':'')+(product.color?'<p>Couleur : '+esc(product.color)+'</p>':'')+
+       '<p class="product-status">'+(product.is_published?'Publié dans la boutique':'Non publié')+'</p>';
+     const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{
+       field('product-id').value=product.id;field('product-name').value=product.name;field('product-price').value=product.price;
+       field('product-category').value=product.category||'';field('product-sizes').value=product.sizes||'';field('product-color').value=product.color||'';
+       field('product-stock').value=product.stock??'';field('product-order').value=product.display_order??0;field('product-description').value=product.description||'';
+       field('product-published').checked=!!product.is_published;field('current-photo').textContent=product.photo_url?'Une photo est déjà enregistrée. Choisissez un nouveau fichier uniquement pour la remplacer.':'Aucune photo enregistrée.';
+       field('form-heading').textContent='Modifier un article';field('save-product').textContent='Enregistrer les modifications';field('cancel-edit').hidden=false;
+       form.scrollIntoView({behavior:'smooth',block:'start'});
+     });
+     const del=document.createElement('button');del.className='secondary';del.textContent='Supprimer';del.addEventListener('click',async()=>{
+       if(!confirm('Supprimer définitivement cet article ?'))return;
+       const {error}=await client.from('shop_products').delete().eq('id',product.id);
+       if(error){fail('Suppression impossible : '+error.message);return;}message.textContent='Article supprimé.';await load();
+     });
+     details.append(edit,del);card.append(details);list.append(card);
+   });
+ }
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();const button=field('save-product');button.disabled=true;
+   try{
+     const id=field('product-id').value,old=currentProducts.find(p=>p.id===id);
+     let photoUrl=old?.photo_url||null;const file=field('product-photo').files[0];
+     if(file)photoUrl=await uploadPhoto(file);
+     const stockValue=field('product-stock').value;
+     const payload={name:field('product-name').value.trim(),price:Number(field('product-price').value),category:field('product-category').value||null,
+       sizes:field('product-sizes').value.trim()||null,color:field('product-color').value.trim()||null,stock:stockValue===''?null:Number(stockValue),
+       display_order:Number(field('product-order').value)||0,description:field('product-description').value.trim()||null,photo_url:photoUrl,
+       is_published:field('product-published').checked,updated_at:new Date().toISOString()};
+     if(!payload.name||!Number.isFinite(payload.price)||payload.price<0)throw new Error('Indiquez un nom et un prix valides.');
+     if(payload.stock!==null&&(!Number.isInteger(payload.stock)||payload.stock<0))throw new Error('La quantité doit être un nombre entier positif ou laissée vide.');
+     const result=id?await client.from('shop_products').update(payload).eq('id',id):await client.from('shop_products').insert(payload);
+     if(result.error)throw result.error;
+     message.textContent=id?'Modifications enregistrées.':'Article ajouté.';
+     reset();await load();
+   }catch(error){fail('Enregistrement impossible : '+(error.message||String(error)));}
+   finally{button.disabled=false;}
+ });
+ await load();
+})();
+</script></body></html>
