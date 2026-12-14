@@ -53,7 +53,10 @@
     try {
     const client=window.supabase&&window.LEROC_SUPABASE_URL&&window.LEROC_SUPABASE_PUBLISHABLE_KEY?window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}}):null;
     if(!client){grid.textContent='Les coordonnées sont momentanément indisponibles.';return;}
-    const [{data,error},{data:reasonData,error:reasonError}]=await Promise.all([\n      client.from('club_directory_entries').select('title,name,contact_reason,contact_type,contact_value,display_order').eq('section_type','contact').eq('is_active',true).order('display_order',{ascending:true}),\n      client.from('club_contact_reasons').select('slug,label')\n    ]);
+    const [{data,error},{data:reasonData,error:reasonError}]=await Promise.all([
+      client.from('club_directory_entries').select('title,name,contact_reason,contact_type,contact_value,display_order').eq('section_type','contact').eq('is_active',true).order('display_order',{ascending:true}),
+      client.from('club_contact_reasons').select('slug,label')
+    ]);
     if(error){grid.textContent='Les coordonnées seront disponibles après la configuration de la gestion des contacts.';return;}
     grid.replaceChildren();
     if(!data||!data.length){const empty=document.createElement('p');empty.className='contact-empty';empty.textContent='Les coordonnées du club seront publiées prochainement.';grid.append(empty);return;}
