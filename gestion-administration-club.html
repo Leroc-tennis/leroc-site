@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+<title>Gestion de l’administration du club — LEROC</title><link rel="stylesheet" href="style.css">
+<style>
+.directory-admin{max-width:1050px;margin:0 auto}.admin-note{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+.directory-form,.directory-card{border:1px solid var(--line);border-radius:4px;padding:20px;background:#fff;margin:18px 0}
+.directory-form h2,.directory-card h3{margin:0 0 14px;font:700 21px Manrope,sans-serif}
+.directory-form label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.directory-form input,.directory-form textarea,.directory-form select{width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:inherit;background:#fff}
+.directory-form textarea{min-height:90px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-actions,.directory-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.directory-form button,.directory-card button{padding:10px 14px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.directory-form button.secondary,.directory-card button.secondary{background:#555}
+.directory-form button:disabled{opacity:.5;cursor:wait}.directory-card p{margin:6px 0;color:var(--muted)}
+.directory-card .directory-type{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--red);font-weight:700}
+.directory-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+.directory-toolbar select{padding:10px;border:1px solid var(--line);border-radius:3px;background:#fff;font:inherit}
+.directory-back{display:inline-block;margin-top:20px;color:var(--red);font-weight:700}
+.field-hint{font-size:12px;color:var(--muted);margin:4px 0}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+<main><section class="page-hero"><p class="eyebrow">Espace réservé aux administrateurs</p><h1>Gestion de l’administration du club</h1><p>Mettez à jour le bureau, les commissions, le conseil d’administration et les contacts du LEROC.</p></section>
+<section class="content-section"><div class="directory-admin">
+<p id="admin-message" class="admin-note" role="status" aria-live="polite">Vérification de vos droits…</p>
+<div id="admin-panel" hidden>
+<form id="directory-form" class="directory-form">
+<h2 id="form-heading">Ajouter une entrée</h2><input type="hidden" id="entry-id"><input type="hidden" id="entry-slug">
+<label for="entry-type">Rubrique</label><select id="entry-type"><option value="bureau">Bureau</option><option value="commission">Commission</option><option value="conseil">Conseil d’administration</option><option value="contact">Contact du club</option></select>
+<label for="entry-title" id="title-label">Intitulé du poste *</label><input id="entry-title" maxlength="160" required>
+<div id="role-wrap"><label for="entry-role" id="role-label">Fonction / précision</label><input id="entry-role" maxlength="120" placeholder="Ex. Pilotée par"></div>
+<div id="name-wrap"><label for="entry-name" id="name-label">Titulaire / responsable(s)</label><input id="entry-name" maxlength="250"></div>
+<div id="members-wrap"><label for="entry-members">Membres</label><textarea id="entry-members" maxlength="2000" placeholder="Séparez les noms par des virgules"></textarea><p class="field-hint">Pour une commission, indiquez les membres séparés par des virgules.</p></div>
+<div id="contact-wrap" hidden>
+<div class="form-grid">
+<div><label for="contact-type">Type de contact</label><select id="contact-type"><option value="email">Adresse e-mail</option><option value="telephone">Téléphone</option><option value="adresse">Adresse postale</option><option value="site">Site internet</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="autre">Autre lien ou information</option></select></div>
+<div><label for="contact-value">Coordonnée / lien</label><input id="contact-value" maxlength="500" placeholder="Adresse e-mail, numéro, URL…"></div>
+</div></div>
+<div class="form-grid">
+<div><label for="entry-order">Ordre d’affichage</label><input id="entry-order" type="number" step="1" value="0"></div>
+<div style="display:flex;align-items:end;padding-bottom:10px"><label style="display:flex;align-items:center;gap:8px;margin:0"><input id="entry-active" type="checkbox" checked style="width:auto">Afficher sur le site</label></div>
+</div>
+<div class="form-actions"><button type="submit" id="save-entry">Enregistrer</button><button type="button" class="secondary" id="cancel-edit" hidden>Annuler la modification</button></div>
+</form>
+<div class="directory-toolbar"><h2 style="margin:0;font:700 21px Manrope,sans-serif">Entrées enregistrées</h2><select id="filter-type" aria-label="Filtrer les entrées"><option value="all">Toutes les rubriques</option><option value="bureau">Bureau</option><option value="commission">Commissions</option><option value="conseil">Conseil d’administration</option><option value="contact">Contacts</option></select></div>
+<div id="entry-list"></div>
+<a class="directory-back" href="administration-adherents.html">← Retour à l’administration</a>
+</div></div></section></main>
+<footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+<script>
+(async function(){
+ const field=id=>document.getElementById(id),message=field('admin-message'),panel=field('admin-panel'),form=field('directory-form'),list=field('entry-list');
+ const client=window.supabase&&window.LEROC_SUPABASE_URL&&window.LEROC_SUPABASE_PUBLISHABLE_KEY?window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}}):null;
+ if(!client){message.textContent='Service indisponible pour le moment.';return;}
+ const {data:sessionData,error:sessionError}=await client.auth.getSession();
+ if(sessionError||!sessionData.session){message.textContent='Connectez-vous avec un compte administrateur validé.';return;}
+ const {data:profile,error:profileError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+ if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){message.textContent='Accès refusé : cette page est réservée aux administrateurs validés du LEROC.';return;}
+ panel.hidden=false;message.textContent='Accès administrateur autorisé.';
+ let entries=[];
+ const labels={bureau:'Bureau',commission:'Commission',conseil:'Conseil d’administration',contact:'Contact'};
+ const contactLabels={email:'E-mail',telephone:'Téléphone',adresse:'Adresse',site:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre'};
+ const setVisible=(id,visible)=>field(id).hidden=!visible;
+ function updateFields(){
+   const type=field('entry-type').value;
+   field('title-label').textContent=type==='bureau'?'Intitulé du poste *':type==='commission'?'Nom de la commission *':type==='conseil'?'Nom du membre *':'Intitulé du contact *';
+   setVisible('role-wrap',type==='bureau'||type==='commission');
+   setVisible('name-wrap',type==='bureau'||type==='commission');
+   setVisible('members-wrap',type==='commission');
+   setVisible('contact-wrap',type==='contact');
+   field('role-label').textContent=type==='bureau'?'Fonction': 'Libellé des responsables';
+   field('name-label').textContent=type==='bureau'?'Titulaire':'Responsable(s) de la commission';
+ }
+ field('entry-type').addEventListener('change',updateFields);updateFields();
+ function reset(){form.reset();field('entry-id').value='';field('entry-slug').value='';field('entry-type').value='bureau';field('entry-order').value='0';field('entry-active').checked=true;field('form-heading').textContent='Ajouter une entrée';field('save-entry').textContent='Enregistrer';field('cancel-edit').hidden=true;updateFields();}
+ field('cancel-edit').addEventListener('click',reset);
+ function text(el,value){el.textContent=value||'';}
+ function addLine(card,label,value){if(!value)return;const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=label+' : ';p.append(strong,document.createTextNode(value));card.append(p);}
+ async function load(){
+   const {data,error}=await client.from('club_directory_entries').select('*').order('section_type').order('display_order',{ascending:true}).order('title',{ascending:true});
+   if(error){list.textContent='Impossible de charger les données. Vérifiez que le fichier supabase-administration-club.sql a bien été exécuté dans Supabase.';return;}
+   entries=data||[];render();
+ }
+ function render(){
+   list.replaceChildren();const filter=field('filter-type').value;const visible=entries.filter(item=>filter==='all'||item.section_type===filter);
+   if(!visible.length){const p=document.createElement('p');p.className='admin-note';p.textContent='Aucune entrée dans cette rubrique pour le moment.';list.append(p);return;}
+   visible.forEach(item=>{
+     const card=document.createElement('article');card.className='directory-card';
+     const type=document.createElement('p');type.className='directory-type';type.textContent=labels[item.section_type]||item.section_type;card.append(type);
+     const heading=document.createElement('h3');heading.textContent=item.title;card.append(heading);
+     if(item.section_type==='bureau'){addLine(card,'Titulaire',item.name);}
+     if(item.section_type==='commission'){addLine(card,item.role||'Responsable(s)',item.name);if(item.members?.length)addLine(card,'Membres',item.members.join(', '));}
+     if(item.section_type==='contact'){addLine(card,contactLabels[item.contact_type]||'Coordonnée',item.contact_value);}
+     if(!item.is_active)addLine(card,'Visibilité','Masqué sur le site');
+     const actions=document.createElement('div');actions.className='directory-actions';
+     const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{
+       field('entry-id').value=item.id;field('entry-slug').value=item.slug;field('entry-type').value=item.section_type;field('entry-title').value=item.title;
+       field('entry-role').value=item.role||'';field('entry-name').value=item.name||'';field('entry-members').value=(item.members||[]).join(', ');
+       field('contact-type').value=item.contact_type||'email';field('contact-value').value=item.contact_value||'';field('entry-order').value=item.display_order??0;
+       field('entry-active').checked=!!item.is_active;field('form-heading').textContent='Modifier une entrée';field('save-entry').textContent='Enregistrer les modifications';field('cancel-edit').hidden=false;updateFields();
+       form.scrollIntoView({behavior:'smooth',block:'start'});
+     });
+     const del=document.createElement('button');del.className='secondary';del.textContent='Supprimer';del.addEventListener('click',async()=>{
+       if(!confirm('Supprimer définitivement « '+item.title+' » ?'))return;
+       const {error}=await client.from('club_directory_entries').delete().eq('id',item.id);
+       if(error){message.textContent='Suppression impossible : '+error.message;return;}message.textContent='Entrée supprimée.';await load();
+     });
+     actions.append(edit,del);card.append(actions);list.append(card);
+   });
+ }
+ field('filter-type').addEventListener('change',render);
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();const button=field('save-entry');button.disabled=true;
+   const type=field('entry-type').value,title=field('entry-title').value.trim(),id=field('entry-id').value;
+   const members=field('entry-members').value.split(',').map(s=>s.trim()).filter(Boolean);
+   const payload={section_type:type,title,role:(type==='bureau'||type==='commission')?field('entry-role').value.trim()||null:null,
+     name:(type==='bureau'||type==='commission')?field('entry-name').value.trim()||null:(type==='conseil'?title:null),
+     members:type==='commission'?members:[],contact_type:type==='contact'?field('contact-type').value:null,
+     contact_value:type==='contact'?field('contact-value').value.trim()||null:null,
+     display_order:Number(field('entry-order').value)||0,is_active:field('entry-active').checked,updated_at:new Date().toISOString()};
+   if(!title){message.textContent='Le titre est obligatoire.';button.disabled=false;return;}
+   const slug=id?field('entry-slug').value:(type+'-'+title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now());
+   const result=id?await client.from('club_directory_entries').update(payload).eq('id',id):await client.from('club_directory_entries').insert({...payload,slug});
+   button.disabled=false;
+   if(result.error){message.textContent='Enregistrement impossible : '+result.error.message;return;}
+   message.textContent=id?'Modifications enregistrées.':'Entrée ajoutée.';reset();await load();
+ });
+ await load();
+})();
+</script></body></html>
