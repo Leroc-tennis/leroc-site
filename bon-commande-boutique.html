@@ -67,18 +67,18 @@
  message.hidden=true;content.hidden=false;
  const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
  data.forEach(product=>{
-   const tr=document.createElement('tr');tr.dataset.price=String(Number(product.price)||0);
-   const name=document.createElement('td');name.textContent=product.name+(product.color?' — '+product.color:'');tr.append(name);
-   const price=document.createElement('td');price.className='price';price.textContent=euro(product.price);tr.append(price);
-   const sizeCell=document.createElement('td');
-   const size=document.createElement('select');size.setAttribute('aria-label','Taille pour '+product.name);
    const sizes=String(product.sizes||'').split(/[,;\/]+/).map(s=>s.trim()).filter(Boolean);
-   const opts=sizes.length?sizes:['Non précisée'];opts.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;size.append(o);});
-   sizeCell.append(size);tr.append(sizeCell);
-   const qtyCell=document.createElement('td');const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value='0';qty.className='qty';qty.setAttribute('aria-label','Quantité pour '+product.name);qtyCell.append(qty);tr.append(qtyCell);
-   const lineTotal=document.createElement('td');lineTotal.className='total';lineTotal.textContent=euro(0);tr.append(lineTotal);
-   qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';const q=Math.max(0,Math.floor(Number(qty.value)||0));lineTotal.textContent=euro(q*Number(tr.dataset.price));updateTotal();});
-   lines.append(tr);
+   const opts=sizes.length?sizes:['Non précisée'];
+   opts.forEach((s,index)=>{
+     const tr=document.createElement('tr');tr.dataset.price=String(Number(product.price)||0);
+     const name=document.createElement('td');name.textContent=index===0?product.name+(product.color?' — '+product.color:''):'↳ '+product.name+' (suite)';tr.append(name);
+     const price=document.createElement('td');price.className='price';price.textContent=euro(product.price);tr.append(price);
+     const sizeCell=document.createElement('td');sizeCell.textContent=s;tr.append(sizeCell);
+     const qtyCell=document.createElement('td');const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value='0';qty.className='qty';qty.setAttribute('aria-label','Quantité pour '+product.name+' taille '+s);qtyCell.append(qty);tr.append(qtyCell);
+     const lineTotal=document.createElement('td');lineTotal.className='total';lineTotal.textContent=euro(0);tr.append(lineTotal);
+     qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';const q=Math.max(0,Math.floor(Number(qty.value)||0));lineTotal.textContent=euro(q*Number(tr.dataset.price));updateTotal();});
+     lines.append(tr);
+   });
  });
  function updateTotal(){let sum=0;lines.querySelectorAll('tr').forEach(tr=>{const q=Math.max(0,Math.floor(Number(tr.querySelector('.qty').value)||0));sum+=q*Number(tr.dataset.price);});total.textContent=euro(sum);}
  document.getElementById('print-order').addEventListener('click',()=>window.print());
