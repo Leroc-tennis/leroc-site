@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Découvrez les commissions du LEROC et les bénévoles qui les font vivre.">
+  <title>Les commissions — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .commissions-wrap{max-width:1050px;margin:0 auto}
+    .commissions-intro{max-width:760px;color:var(--muted);font-size:16px}
+    .commissions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+    .commission-card{padding:22px 24px;border:1px solid var(--line);border-top:3px solid var(--red);background:#fff;border-radius:4px}
+    .commission-card h2{font:700 19px Manrope,sans-serif;margin:0 0 16px}
+    .commission-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--red);margin:0 0 5px}
+    .commission-lead{font-weight:700;margin:0 0 14px}
+    .commission-members{margin:0;color:var(--muted);line-height:1.7}
+    .commission-note{margin-top:24px;padding:14px 18px;background:var(--cream);color:var(--muted);font-size:13px}
+    .commission-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    @media(max-width:600px){.commissions-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a class="active" href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Administration du club</p>
+      <h1>Les commissions</h1>
+      <p>Des bénévoles engagés dans les différentes activités et projets du LEROC.</p>
+    </section>
+    <section class="content-section">
+      <div class="commissions-wrap">
+        <p class="commissions-intro">Les commissions contribuent à organiser la vie sportive et associative du club. Chacune s'appuie sur l'engagement de ses pilotes et de ses membres.</p>
+        <div class="commissions-grid">
+          <article class="commission-card">
+            <h2>École de tennis</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Jeff</p>
+            <p class="commission-label">Membres</p><p class="commission-members">Eliot, Isabelle D., Laetitia L., Laetitia D. et Mathilde.</p>
+          </article>
+          <article class="commission-card">
+            <h2>Compétitions adultes</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Thierry</p>
+            <p class="commission-label">Membres</p><p class="commission-members">Isabelle D. et Guy.</p>
+          </article>
+          <article class="commission-card">
+            <h2>Animation</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Ludovic</p>
+            <p class="commission-label">Membres</p><p class="commission-members">Eliot, Candice et Jeff.</p>
+          </article>
+          <article class="commission-card">
+            <h2>Tournoi</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Laetitia L. et Cynthia</p>
+            <p class="commission-label">Membres</p><p class="commission-members">Christelle, Laetitia D., Mathilde, Élodie, Benjamin, Arnaud, Gérard et Maïté.</p>
+          </article>
+          <article class="commission-card">
+            <h2>Installations</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Thierry</p>
+            <p class="commission-label">Membres</p><p class="commission-members">Fabrice et Gérard.</p>
+          </article>
+          <article class="commission-card">
+            <h2>Communication</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Mathilde</p>
+            <p class="commission-label">Membres</p><p class="commission-members">Thierry, Élodie, Gérard et Florence.</p>
+          </article>
+          <article class="commission-card">
+            <h2>Ados</h2>
+            <p class="commission-label">Pilotée par</p><p class="commission-lead">Jeff et Eliot</p>
+          </article>
+        </div>
+        <p class="commission-note">La composition des commissions pourra être actualisée en fonction de l'organisation et des besoins du club.</p>
+        <div class="commission-nav">
+          <a class="text-link" href="bureau.html">← Le bureau</a>
+          <a class="text-link" href="le-club.html">Retour à la rubrique Le club</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="access-control.js?v=20261214-commissions"></script>
+  <script src="script.js"></script>
+</body>
+</html>
