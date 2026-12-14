@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Découvrez les membres du bureau du LEROC.">
+  <title>Le bureau — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .bureau-wrap{max-width:1050px;margin:0 auto}
+    .bureau-intro{max-width:720px;color:var(--muted);font-size:16px}
+    .bureau-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+    .bureau-card{padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff;border-radius:4px}
+    .bureau-card h2{font:700 18px Manrope,sans-serif;margin:0 0 6px}
+    .bureau-card p{margin:0;color:var(--muted)}
+    .bureau-card .role{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--red);margin-bottom:8px}
+    .bureau-note{margin-top:24px;padding:14px 18px;background:var(--cream);color:var(--muted);font-size:13px}
+    @media(max-width:600px){.bureau-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a class="active" href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Administration du club</p>
+      <h1>Le bureau</h1>
+      <p>Les responsables qui assurent le fonctionnement et la vie associative du LEROC.</p>
+    </section>
+    <section class="content-section">
+      <div class="bureau-wrap">
+        <p class="bureau-intro">Voici la composition actuelle du bureau du Lesperon Raquette Onesse Club.</p>
+        <div class="bureau-grid">
+          <article class="bureau-card"><p class="role">Président</p><h2>Thierry Ducout</h2></article>
+          <article class="bureau-card"><p class="role">Vice-président</p><h2>À désigner prochainement</h2></article>
+          <article class="bureau-card"><p class="role">Secrétaire</p><h2>Mathilde Papin</h2></article>
+          <article class="bureau-card"><p class="role">Secrétaire adjointe</p><h2>Isabelle Ducout</h2></article>
+          <article class="bureau-card"><p class="role">Trésorière</p><h2>Cynthia Roosen</h2></article>
+          <article class="bureau-card"><p class="role">Trésorière adjointe</p><h2>Florence Zarfdjan</h2></article>
+        </div>
+        <p class="bureau-note">La composition de cette page pourra être actualisée en fonction des évolutions du bureau.</p>
+        <p style="margin-top:28px"><a class="text-link" href="le-club.html">← Retour à la rubrique Le club</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="access-control.js?v=20261214-bureau"></script>
+  <script src="script.js"></script>
+</body>
+</html>
