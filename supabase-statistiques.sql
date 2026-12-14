@@ -51,12 +51,14 @@ declare
   v_path text := left(regexp_replace(coalesce(p_page_path,'/'), '[^a-zA-Z0-9_./-]', '', 'g'), 180);
 begin
   if v_user_id is not null then
-    select case
-      when status = 'approved' and role = 'admin' then 'admin'
-      when status = 'approved' then 'member'
-      else 'visitor'
-    end into v_type
-    from public.profiles where id = v_user_id;
+    select coalesce((
+      select case
+        when status = 'approved' and role = 'admin' then 'admin'
+        when status = 'approved' then 'member'
+        else 'visitor'
+      end
+      from public.profiles where id = v_user_id
+    ), 'visitor') into v_type;
 
     if v_type = 'admin' then
       select visit_id into v_visit_id
