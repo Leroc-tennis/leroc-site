@@ -64,9 +64,16 @@ begin
       from public.profiles where id = v_user_id
     ), 'visitor') into v_type;
 
-    -- Les administrateurs consultent le site pour le gérer : leurs pages ne sont pas comptabilisées.
+    -- Conserver une trace quotidienne des administrateurs pour l'activité des comptes,
+    -- sans multiplier leurs connexions dans la journée.
     if v_type = 'admin' then
-      return;
+      if exists (
+        select 1 from public.site_analytics_page_views
+        where user_id = v_user_id and visitor_type = 'admin'
+          and visit_date = timezone('Europe/Paris', now())::date
+      ) then
+        return;
+      end if;
     end if;
   end if;
 
