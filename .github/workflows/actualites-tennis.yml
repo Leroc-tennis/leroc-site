@@ -1,6 +1,10 @@
 name: Actualités tennis en français
 
 on:
+  push:
+    paths:
+      - ".github/workflows/actualites-tennis.yml"
+      - "scripts/actualites-tennis.py"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
