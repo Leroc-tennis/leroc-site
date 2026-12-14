@@ -74,7 +74,7 @@
         if (!Array.isArray(data.articles) || !data.articles.length) throw new Error("Aucun article disponible pour le moment.");
         list.innerHTML = data.articles.map(article => {
           const url = /^https:\/\//.test(article.url || "") ? article.url : "#";
-          const imageUrl = /^https:\\/\\//.test(article.image_url || "") ? article.image_url : "";
+          const imageUrl = /^https:\/\/.test(article.image_url || "") ? article.image_url : "";
           return '<article class="tennis-news-item">' +
             '<div class="tennis-news-image-wrap" aria-label="Illustration tennis">' +
               '<span class="tennis-news-image-fallback">ACTUALITÉS TENNIS</span>' +
