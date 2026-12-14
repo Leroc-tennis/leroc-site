@@ -1,0 +1,33 @@
+name: Actualités tennis en français
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Préparer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Récupérer les flux RSS francophones
+        run: python scripts/actualites-tennis.py
+      - name: Publier les nouvelles actualités
+        run: |
+          if git diff --quiet -- data/actualites-tennis.json; then
+            echo "Aucune nouvelle actualité."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/actualites-tennis.json
+          git commit -m "chore: actualiser les actualités tennis"
+          git push
