@@ -36,14 +36,7 @@
     <section class="content-section">
       <div class="bureau-wrap">
         <p class="bureau-intro">Voici la composition actuelle du bureau du Lesperon Raquette Onesse Club.</p>
-        <div class="bureau-grid">
-          <article class="bureau-card"><p class="role">Président</p><h2>Thierry Ducout</h2></article>
-          <article class="bureau-card"><p class="role">Vice-président</p><h2>À désigner prochainement</h2></article>
-          <article class="bureau-card"><p class="role">Secrétaire</p><h2>Mathilde Papin</h2></article>
-          <article class="bureau-card"><p class="role">Secrétaire adjointe</p><h2>Isabelle Ducout</h2></article>
-          <article class="bureau-card"><p class="role">Trésorière</p><h2>Cynthia Roosen</h2></article>
-          <article class="bureau-card"><p class="role">Trésorière adjointe</p><h2>Florence Zarfdjan</h2></article>
-        </div>
+        <div class="bureau-grid" id="bureau-grid"><p class="bureau-note">Chargement de la composition du bureau…</p></div>
         <p class="bureau-note">La composition de cette page pourra être actualisée en fonction des évolutions du bureau.</p>
         <p style="margin-top:28px"><a class="text-link" href="administration-club.html">← Retour à l’administration du club</a></p>
       </div>
@@ -54,5 +47,17 @@
   <script src="supabase-config.js"></script>
   <script src="access-control.js?v=20261214-bureau"></script>
   <script src="script.js"></script>
+<script>
+(async function(){
+ const grid=document.getElementById('bureau-grid');
+ const client=window.supabase&&window.LEROC_SUPABASE_URL&&window.LEROC_SUPABASE_PUBLISHABLE_KEY?window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}}):null;
+ if(!client){grid.textContent='Les informations du bureau sont momentanément indisponibles.';return;}
+ const {data,error}=await client.from('club_directory_entries').select('title,role,name,display_order').eq('section_type','bureau').eq('is_active',true).order('display_order',{ascending:true});
+ if(error){grid.textContent='Les informations du bureau seront disponibles après la mise en place de sa gestion dans Supabase.';return;}
+ grid.replaceChildren();
+ if(!data||!data.length){grid.textContent='La composition du bureau sera prochainement publiée.';return;}
+ data.forEach(item=>{const card=document.createElement('article');card.className='bureau-card';const role=document.createElement('p');role.className='role';role.textContent=item.role||item.title;const name=document.createElement('h2');name.textContent=item.name||'À désigner prochainement';card.append(role,name);grid.append(card);});
+})();
+</script>
 </body>
 </html>
