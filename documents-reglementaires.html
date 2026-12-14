@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Documents officiels et réglementaires de l'association LEROC.">
+  <title>Documents réglementaires — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .regulatory-wrap{max-width:980px;margin:0 auto}
+    .regulatory-intro{max-width:780px;color:var(--muted);line-height:1.7;margin-bottom:28px}
+    .regulatory-list{display:grid;gap:14px}
+    .regulatory-item{padding:21px 23px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px}
+    .regulatory-item h2{font:700 19px Manrope,sans-serif;margin:0 0 7px}
+    .regulatory-item p{margin:0;color:var(--muted);line-height:1.6}
+    .regulatory-status{display:inline-block;margin-top:12px;padding:5px 9px;background:var(--cream);color:var(--muted);font-size:12px;font-weight:700;border-radius:3px}
+    .regulatory-note{margin-top:24px;padding:16px 18px;background:var(--cream);border-left:3px solid var(--red);line-height:1.65}
+    @media(max-width:640px){.regulatory-item{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a class="active" href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Administration du club</p>
+      <h1>Documents réglementaires</h1>
+      <p>Les documents officiels qui définissent le fonctionnement et les décisions de l'association.</p>
+    </section>
+    <section class="content-section">
+      <div class="regulatory-wrap">
+        <p class="regulatory-intro">Cette rubrique rassemble les textes et documents de référence du LEROC. Elle sera complétée au fur et à mesure de leur mise à disposition.</p>
+        <div class="regulatory-list">
+          <article class="regulatory-item">
+            <h2>Statuts de l’association</h2>
+            <p>Le texte fondateur qui précise l’objet, l’organisation et les règles de fonctionnement de l’association.</p>
+            <span class="regulatory-status">Document à ajouter</span>
+          </article>
+          <article class="regulatory-item">
+            <h2>Règlement intérieur</h2>
+            <p>Les règles de fonctionnement et de vie au sein du club.</p>
+            <a class="text-link" href="documents-club.html">Consulter le règlement intérieur dans Documents utiles →</a>
+          </article>
+          <article class="regulatory-item">
+            <h2>Procès-verbaux des assemblées générales</h2>
+            <p>Les comptes rendus des assemblées générales et les décisions soumises aux membres.</p>
+            <span class="regulatory-status">Documents à ajouter</span>
+          </article>
+          <article class="regulatory-item">
+            <h2>Comptes rendus du conseil d’administration</h2>
+            <p>Les comptes rendus et décisions du conseil d’administration, lorsqu’ils peuvent être communiqués.</p>
+            <span class="regulatory-status">Documents à ajouter</span>
+          </article>
+          <article class="regulatory-item">
+            <h2>Documents officiels de l’association</h2>
+            <p>Les déclarations et autres pièces administratives utiles à la vie de l’association.</p>
+            <span class="regulatory-status">Documents à ajouter</span>
+          </article>
+        </div>
+        <p class="regulatory-note">Les documents seront publiés ici lorsqu’ils auront été transmis et validés par les responsables du club.</p>
+        <p style="margin-top:1.5rem"><a class="text-link" href="administration-club.html">← Retour à l’administration du club</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="access-control.js?v=20261214-reglement"></script>
+  <script src="script.js"></script>
+</body>
+</html>
