@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+<meta name="description" content="Statistiques de fréquentation du site LEROC.">
+<title>Statistiques du site — LEROC</title><link rel="stylesheet" href="style.css">
+<style>
+.stats-wrap{max-width:1120px;margin:0 auto}.stats-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.stats-card,.stats-panel{border:1px solid var(--line);border-radius:4px;padding:18px;background:#fff}
+.stats-card small{display:block;color:var(--muted);font-size:12px}.stats-card strong{display:block;font:800 27px Manrope,sans-serif;margin-top:6px}
+.stats-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.stats-panel h2{font:700 19px Manrope,sans-serif;margin:0 0 14px}
+.stats-bars{display:grid;gap:10px}.stats-bar-row{display:grid;grid-template-columns:minmax(90px,130px) 1fr 42px;gap:8px;align-items:center;font-size:13px}
+.stats-bar-track{height:12px;background:#f0eeee;border-radius:2px;overflow:hidden}.stats-bar-fill{height:100%;background:var(--red);min-width:0}
+.stats-table{width:100%;border-collapse:collapse;font-size:13px}.stats-table td,.stats-table th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}.stats-table th{color:var(--muted);font-size:12px}
+.stats-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}.stats-actions button{border:0;border-radius:4px;background:var(--red);color:#fff;padding:12px 16px;font-weight:700;cursor:pointer}.stats-actions button.danger{background:#7c1d27}.stats-actions button:disabled{opacity:.55}
+.stats-foot{font-size:12px;color:var(--muted)}@media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-panels{grid-template-columns:1fr}}@media(max-width:420px){.stats-grid{gap:8px}.stats-card{padding:12px}.stats-card strong{font-size:22px}.stats-bar-row{grid-template-columns:85px 1fr 30px}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+<main><section class="page-hero"><p class="eyebrow">Espace réservé aux administrateurs</p><h1>Statistiques du site</h1><p>Suivez la fréquentation du site et l’activité des comptes LEROC.</p></section>
+<section class="content-section"><div class="stats-wrap">
+<p id="stats-message" class="stats-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
+<div id="stats-content" hidden>
+<p id="stats-period" class="stats-foot"></p>
+<div class="stats-grid">
+<div class="stats-card"><small>Visites aujourd’hui</small><strong id="visits-today">—</strong></div>
+<div class="stats-card"><small>Visites cette semaine</small><strong id="visits-week">—</strong></div>
+<div class="stats-card"><small>Visites ce mois</small><strong id="visits-month">—</strong></div>
+<div class="stats-card"><small>Mois précédent</small><strong id="visits-previous">—</strong></div>
+<div class="stats-card"><small>Visiteurs non connectés</small><strong id="visitors-anon">—</strong></div>
+<div class="stats-card"><small>Visites adhérents</small><strong id="visitors-members">—</strong></div>
+<div class="stats-card"><small>Comptes adhérents validés</small><strong id="members-approved">—</strong></div>
+<div class="stats-card"><small>Demandes en attente</small><strong id="members-pending">—</strong></div>
+</div>
+<div class="stats-panels">
+<section class="stats-panel"><h2>Fréquentation des 7 derniers jours</h2><div id="daily-chart" class="stats-bars"></div></section>
+<section class="stats-panel"><h2>Heures les plus fréquentées</h2><div id="hour-chart" class="stats-bars"></div></section>
+<section class="stats-panel"><h2>Pages les plus consultées</h2><div id="page-chart" class="stats-bars"></div></section>
+<section class="stats-panel"><h2>Activité des adhérents</h2><table class="stats-table"><tbody id="member-stats"></tbody></table></section>
+</div>
+<p class="stats-foot">Les visites sont regroupées par session : une nouvelle visite est comptée après 30 minutes d’inactivité. Les administrateurs ne comptent qu’une fois par jour. Aucun nom, e-mail ou adresse IP n’est enregistré dans les statistiques de fréquentation.</p>
+<div class="stats-actions"><button type="button" id="refresh-stats">Actualiser les statistiques</button><button type="button" class="danger" id="reset-stats">Réinitialiser les statistiques</button><span id="reset-status" class="stats-foot" aria-live="polite"></span></div>
+<a class="text-link" href="administration-adherents.html">← Retour à l’administration</a>
+</div></div></section></main>
+<footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+<script>
+(async function(){
+ const message=document.getElementById('stats-message'),content=document.getElementById('stats-content');
+ if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){message.textContent='Le service de statistiques est indisponible.';return;}
+ const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+ const {data:sessionData,error:sessionError}=await client.auth.getSession();
+ if(sessionError||!sessionData.session){message.textContent='Connectez-vous avec un compte administrateur validé.';return;}
+ const {data:me,error:meError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+ if(meError||!me||me.status!=='approved'||me.role!=='admin'){message.textContent='Accès refusé : cette page est réservée aux administrateurs validés du LEROC.';return;}
+ content.hidden=false;message.textContent='Accès administrateur autorisé.';
+ const euroDate=d=>new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'2-digit'}).format(d);
+ const startOfDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const startOfWeek=d=>{const x=startOfDay(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;};
+ const monthStart=d=>new Date(d.getFullYear(),d.getMonth(),1);
+ const setText=(id,value)=>document.getElementById(id).textContent=String(value);
+ function bars(targetId,items){
+  const root=document.getElementById(targetId);root.replaceChildren();
+  const max=Math.max(1,...items.map(x=>x.value));
+  items.forEach(item=>{const row=document.createElement('div');row.className='stats-bar-row';const label=document.createElement('span');label.textContent=item.label;const track=document.createElement('div');track.className='stats-bar-track';const fill=document.createElement('div');fill.className='stats-bar-fill';fill.style.width=(item.value/max*100)+'%';track.append(fill);const value=document.createElement('strong');value.textContent=String(item.value);row.append(label,track,value);root.append(row);});
+  if(!items.length)root.textContent='Aucune donnée pour le moment.';
+ }
+ async function load(){
+  message.textContent='Mise à jour des statistiques…';
+  const [{data:views,error:viewError},{data:settings,error:settingsError},{data:profiles,error:profileError}]=await Promise.all([
+   client.from('site_analytics_page_views').select('visit_id,user_id,visitor_type,page_path,visit_date,viewed_at').order('viewed_at',{ascending:false}).limit(10000),
+   client.from('site_analytics_settings').select('reset_at').eq('id',true).single(),
+   client.from('profiles').select('status,role,created_at')
+  ]);
+  if(viewError||settingsError||profileError){message.textContent='Impossible de charger les statistiques. Vérifiez que le script SQL des statistiques a bien été exécuté dans Supabase.';return;}
+  const now=new Date(),today=startOfDay(now),week=startOfWeek(now),month=monthStart(now),previous=new Date(now.getFullYear(),now.getMonth()-1,1);
+  const dateOf=v=>new Date(v.viewed_at);
+  const countVisits=arr=>new Set(arr.map(v=>v.visit_id)).size;
+  const inRange=(v,a,b)=>dateOf(v)>=a&&dateOf(v)<b;
+  const visitsToday=views.filter(v=>inRange(v,today,new Date(today.getTime()+86400000)));
+  const visitsWeek=views.filter(v=>dateOf(v)>=week);
+  const visitsMonth=views.filter(v=>dateOf(v)>=month);
+  const visitsPrevious=views.filter(v=>dateOf(v)>=previous&&dateOf(v)<month);
+  setText('visits-today',countVisits(visitsToday));setText('visits-week',countVisits(visitsWeek));setText('visits-month',countVisits(visitsMonth));setText('visits-previous',countVisits(visitsPrevious));
+  setText('visitors-anon',countVisits(visitsMonth.filter(v=>v.visitor_type==='visitor')));setText('visitors-members',countVisits(visitsMonth.filter(v=>v.visitor_type==='member')));
+  const approved=profiles.filter(p=>p.status==='approved'&&p.role!=='admin'),pending=profiles.filter(p=>p.status==='pending');
+  setText('members-approved',approved.length);setText('members-pending',pending.length);
+  const last7=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const end=new Date(d.getTime()+86400000);last7.push({label:new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit'}).format(d),value:countVisits(views.filter(v=>inRange(v,d,end)))});}
+  bars('daily-chart',last7);
+  const hours=Array.from({length:24},(_,h)=>({label:String(h).padStart(2,'0')+' h',value:views.filter(v=>dateOf(v)>=week&&dateOf(v).getHours()===h).length})).sort((a,b)=>b.value-a.value).slice(0,6);
+  bars('hour-chart',hours);
+  const pages=new Map();views.forEach(v=>pages.set(v.page_path,(pages.get(v.page_path)||0)+1));
+  bars('page-chart',[...pages.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([label,value])=>({label:label.replace('.html',''),value})));
+  const thirty=new Date(now.getTime()-30*86400000);
+  const activeIds=new Set(views.filter(v=>v.visitor_type==='member'&&v.user_id&&dateOf(v)>=thirty).map(v=>v.user_id));
+  const newMembers=approved.filter(p=>new Date(p.created_at)>=thirty).length;
+  document.getElementById('member-stats').innerHTML='';
+  [['Comptes validés',approved.length],['Nouveaux comptes (30 jours)',newMembers],['Adhérents actifs (30 jours)',activeIds.size],['Demandes en attente',pending.length]].forEach(([label,value])=>{const tr=document.createElement('tr');const th=document.createElement('th');th.textContent=label;const td=document.createElement('td');td.textContent=String(value);tr.append(th,td);document.getElementById('member-stats').append(tr);});
+  setText('stats-period','Statistiques depuis la dernière réinitialisation : '+new Date(settings.reset_at).toLocaleString('fr-FR'));
+  message.textContent='Statistiques actualisées.';
+ }
+ document.getElementById('refresh-stats').addEventListener('click',load);
+ document.getElementById('reset-stats').addEventListener('click',async()=>{
+  if(!window.confirm('Réinitialiser toutes les statistiques de fréquentation ? Cette action ne supprimera aucun compte adhérent.'))return;
+  const button=document.getElementById('reset-stats');button.disabled=true;
+  const {error}=await client.rpc('reset_leroc_site_analytics');button.disabled=false;
+  document.getElementById('reset-status').textContent=error?'La réinitialisation a échoué.':'Statistiques réinitialisées.';
+  if(!error)await load();
+ });
+ await load();
+})();
+</script></body></html>
