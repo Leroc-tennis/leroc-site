@@ -89,15 +89,15 @@
    categoryCell.append(category);articleCell.append(article);colorCell.append(color);sizeCell.append(size);qtyCell.append(qty);priceCell.append(price);lineTotalCell.append(lineTotal);removeCell.className='remove-cell';removeCell.append(remove);
    tr.append(categoryCell,articleCell,colorCell,sizeCell,qtyCell,priceCell,lineTotalCell,removeCell);
    tr._product=null;
-   function resetSelect(select,placeholder,items){select.replaceChildren(new Option(placeholder,''));items.forEach(item=>select.append(new Option(item,item)));}
+   function resetSelect(select,placeholder,items){select.replaceChildren(new Option(placeholder,''));items.forEach(item=>select.append(new Option(typeof item==='string'?item:item.label,typeof item==='string'?item:item.value)));}
    category.addEventListener('change',()=>{
      const matching=data.filter(p=>((p.category||'Autres').trim()||'Autres')===category.value);
-     resetSelect(article,'Article',matching.map(p=>p.name+' — '+p.id));
+     resetSelect(article,'Article',matching.map(p=>({label:p.name,value:p.id})));
      resetSelect(color,'Couleur',[]);resetSelect(size,'Taille',[]);
      tr._product=null;price.textContent='—';lineTotal.textContent=euro(0);updateTotal();
    });
    article.addEventListener('change',()=>{
-     tr._product=data.find(p=>p.id===article.value.split(' — ').slice(-1)[0])||null;
+     tr._product=data.find(p=>p.id===article.value)||null;
      const p=tr._product;
      if(!p)return;
      const colors=String(p.color||'Non précisée').split(/[,;\/]+/).map(x=>x.trim()).filter(Boolean);
