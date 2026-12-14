@@ -111,7 +111,17 @@
      const actions=document.createElement('div');actions.className='directory-actions';
      const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Modifier';edit.addEventListener('click',()=>{editingReasonId=r.id;field('reason-label').value=r.label;field('reason-order').value=r.display_order;field('reason-save').textContent='Enregistrer';field('reason-message').textContent='Modification de « '+r.label+' ».';});
      const toggle=document.createElement('button');toggle.type='button';toggle.className=r.is_active?'secondary':'';toggle.textContent=r.is_active?'Désactiver':'Réactiver';toggle.addEventListener('click',async()=>{const {error}=await client.from('club_contact_reasons').update({is_active:!r.is_active,updated_at:new Date().toISOString()}).eq('id',r.id);if(error){field('reason-message').textContent='Modification impossible : '+error.message;return;}field('reason-message').textContent=r.is_active?'Motif désactivé.':'Motif réactivé.';await loadReasons();});
-     actions.append(edit,toggle);row.append(info,actions);box.append(row);
+     const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Supprimer';remove.addEventListener('click',async()=>{
+       if(!confirm('Supprimer définitivement le motif « '+r.label+' » ?'))return;
+       const {data:used,error:checkError}=await client.from('club_directory_entries').select('id').eq('section_type','contact').eq('contact_reason',r.slug).limit(1);
+       if(checkError){field('reason-message').textContent='Vérification impossible : '+checkError.message;return;}
+       if(used&&used.length){field('reason-message').textContent='Ce motif est utilisé par un contact. Désactive-le plutôt que de le supprimer.';return;}
+       const {error}=await client.from('club_contact_reasons').delete().eq('id',r.id);
+       if(error){field('reason-message').textContent='Suppression impossible : '+error.message;return;}
+       if(editingReasonId===r.id){editingReasonId='';field('reason-label').value='';field('reason-save').textContent='Ajouter';}
+       field('reason-message').textContent='Motif « '+r.label+' » supprimé.';await loadReasons();
+     });
+     actions.append(edit,toggle,remove);row.append(info,actions);box.append(row);
    });
  }
  field('reason-form').addEventListener('submit',async e=>{
