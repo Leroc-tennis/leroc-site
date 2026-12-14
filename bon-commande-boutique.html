@@ -105,6 +105,8 @@
      resetSelect(color,'Couleur',colors.length?colors:['Non précisée']);
      resetSelect(size,'Taille',sizes.length?sizes:['Non précisée']);
      price.textContent=euro(p.price);updateTotal();
+     // Dès qu'un article est choisi sur la dernière ligne, préparer automatiquement la suivante.
+     if(tr===lines.lastElementChild) addLine();
    });
    qty.addEventListener('input',()=>{if(qty.value!==''&&Number(qty.value)<0)qty.value='0';if(qty.value!==''&&Number(qty.value)>0)qty.value=String(Math.floor(Number(qty.value)));updateTotal();});
    lines.append(tr);
