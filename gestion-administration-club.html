@@ -50,7 +50,7 @@
 </section>
 <form id="directory-form" class="directory-form">
 <h2 id="form-heading">Ajouter une entrée</h2><input type="hidden" id="entry-id"><input type="hidden" id="entry-slug">
-<label for="entry-type">Rubrique</label><select id="entry-type"><option value="bureau">Bureau</option><option value="commission">Commission</option><option value="conseil">Conseil d’administration</option><option value="contact">Contact du club</option></select>
+<label for="entry-type">Rubrique</label><select id="entry-type"><option value="bureau">Bureau</option><option value="commission">Commission</option><option value="conseil">Conseil d’administration</option><option value="enseignant">Enseignants et bénévoles</option><option value="contact">Contact du club</option></select>
 <div id="title-wrap"><label for="entry-title" id="title-label">Intitulé du poste *</label><input id="entry-title" maxlength="160" required></div>
 <div id="role-wrap"><label for="entry-role" id="role-label">Fonction / précision</label><input id="entry-role" maxlength="120" placeholder="Ex. Pilotée par"></div>
 <div id="name-wrap"><label for="entry-name" id="name-label">Titulaire / responsable(s)</label><input id="entry-name" maxlength="250"></div>
@@ -68,7 +68,7 @@
 </div>
 <div class="form-actions"><button type="submit" id="save-entry">Enregistrer</button><button type="button" class="secondary" id="cancel-edit" hidden>Annuler la modification</button></div>
 </form>
-<div class="directory-toolbar"><h2 style="margin:0;font:700 21px Manrope,sans-serif">Entrées enregistrées</h2><select id="filter-type" aria-label="Filtrer les entrées"><option value="all">Toutes les rubriques</option><option value="bureau">Bureau</option><option value="commission">Commissions</option><option value="conseil">Conseil d’administration</option><option value="contact">Contacts</option></select></div>
+<div class="directory-toolbar"><h2 style="margin:0;font:700 21px Manrope,sans-serif">Entrées enregistrées</h2><select id="filter-type" aria-label="Filtrer les entrées"><option value="all">Toutes les rubriques</option><option value="bureau">Bureau</option><option value="commission">Commissions</option><option value="conseil">Conseil d’administration</option><option value="enseignant">Enseignants et bénévoles</option><option value="contact">Contacts</option></select></div>
 <div id="entry-list"></div>
 <a class="directory-back" href="administration-adherents.html">← Retour à l’administration</a>
 </div></div></section></main>
@@ -85,7 +85,7 @@
  if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){message.textContent='Accès refusé : cette page est réservée aux administrateurs validés du LEROC.';return;}
  panel.hidden=false;message.textContent='Accès administrateur autorisé.';
  let entries=[];let reasons=[];let editingReasonId='';
- const labels={bureau:'Bureau',commission:'Commission',conseil:'Conseil d’administration',contact:'Contact'};
+ const labels={bureau:'Bureau',commission:'Commission',conseil:'Conseil d’administration',enseignant:'Enseignant / bénévole',contact:'Contact'};
  const contactLabels={email:'E-mail',telephone:'Téléphone',adresse:'Adresse',site:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre'};
  const setVisible=(id,visible)=>field(id).hidden=!visible;
  function fillReasonSelect(selected=''){
@@ -134,15 +134,15 @@
  });
  function updateFields(){
    const type=field('entry-type').value;
-   field('title-label').textContent=type==='bureau'?'Intitulé du poste *':type==='commission'?'Nom de la commission *':'Nom du membre *';
+   field('title-label').textContent=type==='bureau'?'Intitulé du poste *':type==='commission'?'Nom de la commission *':type==='enseignant'?'Diplôme / qualification / rôle *':'Nom du membre *';
    setVisible('title-wrap',type!=='contact');
    field('entry-title').required=type!=='contact';
    setVisible('role-wrap',type==='bureau'||type==='commission');
-   setVisible('name-wrap',type==='bureau'||type==='commission');
+   setVisible('name-wrap',type==='bureau'||type==='commission'||type==='enseignant');
    setVisible('members-wrap',type==='commission');
    setVisible('contact-wrap',type==='contact');
    field('role-label').textContent=type==='bureau'?'Fonction': 'Libellé des responsables';
-   field('name-label').textContent=type==='bureau'?'Titulaire':'Responsable(s) de la commission';
+   field('name-label').textContent=type==='enseignant'?'Nom et prénom':type==='bureau'?'Titulaire':'Responsable(s) de la commission';
  }
  field('entry-type').addEventListener('change',updateFields);updateFields();
  function reset(){form.reset();field('entry-id').value='';field('entry-slug').value='';field('entry-type').value='bureau';field('entry-order').value='0';field('entry-active').checked=true;field('form-heading').textContent='Ajouter une entrée';field('save-entry').textContent='Enregistrer';field('cancel-edit').hidden=true;updateFields();}
@@ -162,6 +162,7 @@
      const type=document.createElement('p');type.className='directory-type';type.textContent=labels[item.section_type]||item.section_type;card.append(type);
      const heading=document.createElement('h3');heading.textContent=item.title;card.append(heading);
      if(item.section_type==='bureau'){addLine(card,'Titulaire',item.name);}
+     if(item.section_type==='enseignant'){addLine(card,'Nom et prénom',item.name);}
      if(item.section_type==='commission'){addLine(card,item.role||'Responsable(s)',item.name);if(item.members?.length)addLine(card,'Membres',item.members.join(', '));}
      if(item.section_type==='contact'){addLine(card,'Motif',reasons.find(r=>r.slug===item.contact_reason)?.label||item.contact_reason||'Motif non défini');addLine(card,'Interlocuteur',item.name);addLine(card,contactLabels[item.contact_type]||'Coordonnée',item.contact_value);}
      if(!item.is_active)addLine(card,'Visibilité','Masqué sur le site');
@@ -190,7 +191,7 @@
    const title=type==='contact'?(reasonRecord?.label||'Motif de contact'):field('entry-title').value.trim();
    const members=field('entry-members').value.split(',').map(s=>s.trim()).filter(Boolean);
    const payload={section_type:type,title,role:(type==='bureau'||type==='commission')?field('entry-role').value.trim()||null:null,
-     name:(type==='bureau'||type==='commission')?field('entry-name').value.trim()||null:(type==='conseil'?title:(type==='contact'?field('contact-person').value.trim()||null:null)),
+     name:(type==='bureau'||type==='commission'||type==='enseignant')?field('entry-name').value.trim()||null:(type==='conseil'?title:(type==='contact'?field('contact-person').value.trim()||null:null)),
      contact_reason:type==='contact'?field('contact-reason').value:null,
      members:type==='commission'?members:[],contact_type:type==='contact'?field('contact-type').value:null,
      contact_value:type==='contact'?field('contact-value').value.trim()||null:null,
