@@ -9,6 +9,7 @@
     "presentation.html": "presentation",
     "installations.html": "installations",
     "bureau.html": "administration-club",
+    "commissions.html": "administration-club",
     "competitions.html": "competitions",
     "actualites.html": "actualites",
     "partenaires.html": "partenaires",
