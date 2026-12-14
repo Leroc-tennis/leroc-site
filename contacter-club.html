@@ -13,7 +13,7 @@
     .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
     .contact-card{padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff;border-radius:4px}
     .contact-card .kind{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--red);margin:0 0 8px}
-    .contact-card h2{font:700 18px Manrope,sans-serif;margin:0 0 8px}
+    .contact-reason{grid-column:1/-1;margin-top:8px}.contact-reason>h2{font:700 22px Manrope,sans-serif;margin:0 0 12px}.contact-card h3{font:700 18px Manrope,sans-serif;margin:0 0 8px}
     .contact-card p{margin:0;color:var(--muted);overflow-wrap:anywhere}
     .contact-card a{color:var(--red);font-weight:600;text-decoration:none}
     .contact-empty{margin-top:24px;padding:18px;background:var(--cream);color:var(--muted)}
@@ -52,15 +52,20 @@
     const grid=document.getElementById('contact-grid');
     const client=window.supabase&&window.LEROC_SUPABASE_URL&&window.LEROC_SUPABASE_PUBLISHABLE_KEY?window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}}):null;
     if(!client){grid.textContent='Les coordonnées sont momentanément indisponibles.';return;}
-    const {data,error}=await client.from('club_directory_entries').select('title,contact_type,contact_value,display_order').eq('section_type','contact').eq('is_active',true).order('display_order',{ascending:true});
+    const {data,error}=await client.from('club_directory_entries').select('title,name,contact_reason,contact_type,contact_value,display_order').eq('section_type','contact').eq('is_active',true).order('display_order',{ascending:true});
     if(error){grid.textContent='Les coordonnées seront disponibles après la configuration de la gestion des contacts.';return;}
     grid.replaceChildren();
     if(!data||!data.length){const empty=document.createElement('p');empty.className='contact-empty';empty.textContent='Les coordonnées du club seront publiées prochainement.';grid.append(empty);return;}
-    const labels={email:'E-mail',phone:'Téléphone',address:'Adresse',website:'Site internet',facebook:'Facebook',instagram:'Instagram',other:'Autre'};
-    data.forEach(item=>{
+    const labels={email:'E-mail',telephone:'Téléphone',phone:'Téléphone',adresse:'Adresse',address:'Adresse',site:'Site internet',website:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre',other:'Autre'};
+    const reasons={'licences-cotisations':'Licences et cotisations',animations:'Animations','ecole-tennis':'École de tennis',partenariats:'Partenariats','questions-generales':'Questions générales'};
+    const groups=new Map();
+    data.forEach(item=>{const key=item.contact_reason||'questions-generales';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);});
+    groups.forEach((items,key)=>{
+      const section=document.createElement('section');section.className='contact-reason';
+      const sectionTitle=document.createElement('h2');sectionTitle.textContent=reasons[key]||'Questions générales';section.append(sectionTitle);
+      items.forEach(item=>{
       const card=document.createElement('article');card.className='contact-card';
-      const kind=document.createElement('p');kind.className='kind';kind.textContent=labels[item.contact_type]||'Contact';
-      const heading=document.createElement('h2');heading.textContent=item.title||labels[item.contact_type]||'Contact';
+      const kind=document.createElement('p');kind.className='kind';kind.textContent=item.name?'Votre interlocuteur':'Contact';
       const value=document.createElement('p');const raw=(item.contact_value||'').trim();
       let href='';
       if(item.contact_type==='email') href='mailto:'+raw;
@@ -68,7 +73,9 @@
       else if(['website','facebook','instagram'].includes(item.contact_type)&&/^https?:\\/\\//i.test(raw)) href=raw;
       if(href){const a=document.createElement('a');a.href=href;a.textContent=raw;if(/^https?:/.test(href))a.target='_blank',a.rel='noopener noreferrer';value.append(a);}
       else value.textContent=raw;
-      card.append(kind,heading,value);grid.append(card);
+      card.append(kind,heading,value);section.append(card);
+      });
+      grid.append(section);
     });
   })();
   </script>
