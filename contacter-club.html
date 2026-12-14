@@ -58,12 +58,12 @@
     grid.replaceChildren();
     if(!data||!data.length){const empty=document.createElement('p');empty.className='contact-empty';empty.textContent='Les coordonnées du club seront publiées prochainement.';grid.append(empty);return;}
     const labels={email:'E-mail',telephone:'Téléphone',phone:'Téléphone',adresse:'Adresse',address:'Adresse',site:'Site internet',website:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre',other:'Autre'};
-    const reasons={'licences-cotisations':'Licences et cotisations',animations:'Animations','ecole-tennis':'École de tennis',partenariats:'Partenariats','questions-generales':'Questions générales'};
+    const reasons=Object.fromEntries((reasonError?[]:(reasonData||[])).map(reason=>[reason.slug,reason.label]));
     const groups=new Map();
     data.forEach(item=>{const key=item.contact_reason||'questions-generales';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);});
     groups.forEach((items,key)=>{
       const section=document.createElement('section');section.className='contact-reason';
-      const sectionTitle=document.createElement('h2');sectionTitle.textContent=reasons[key]||'Questions générales';section.append(sectionTitle);
+      const sectionTitle=document.createElement('h2');sectionTitle.textContent=reasons[key]||key.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());section.append(sectionTitle);
       items.forEach(item=>{
       const card=document.createElement('article');card.className='contact-card';
       const kind=document.createElement('p');kind.className='kind';kind.textContent=labels[item.contact_type]||'Contact';
