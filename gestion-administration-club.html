@@ -73,7 +73,7 @@
  const {data:profile,error:profileError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
  if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){message.textContent='Accès refusé : cette page est réservée aux administrateurs validés du LEROC.';return;}
  panel.hidden=false;message.textContent='Accès administrateur autorisé.';
- let entries=[];
+ let entries=[];let reasons=[];let editingReasonId='';
  const labels={bureau:'Bureau',commission:'Commission',conseil:'Conseil d’administration',contact:'Contact'};
  const contactLabels={email:'E-mail',telephone:'Téléphone',adresse:'Adresse',site:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre'};
  const setVisible=(id,visible)=>field(id).hidden=!visible;
@@ -142,7 +142,7 @@
      const heading=document.createElement('h3');heading.textContent=item.title;card.append(heading);
      if(item.section_type==='bureau'){addLine(card,'Titulaire',item.name);}
      if(item.section_type==='commission'){addLine(card,item.role||'Responsable(s)',item.name);if(item.members?.length)addLine(card,'Membres',item.members.join(', '));}
-     if(item.section_type==='contact'){addLine(card,'Motif',({ 'licences-cotisations':'Licences et cotisations',animations:'Animations','ecole-tennis':'École de tennis',partenariats:'Partenariats','questions-generales':'Questions générales'}[item.contact_reason]||'Questions générales'));addLine(card,'Interlocuteur',item.name);addLine(card,contactLabels[item.contact_type]||'Coordonnée',item.contact_value);}
+     if(item.section_type==='contact'){addLine(card,'Motif',reasons.find(r=>r.slug===item.contact_reason)?.label||item.contact_reason||'Motif non défini');addLine(card,'Interlocuteur',item.name);addLine(card,contactLabels[item.contact_type]||'Coordonnée',item.contact_value);}
      if(!item.is_active)addLine(card,'Visibilité','Masqué sur le site');
      const actions=document.createElement('div');actions.className='directory-actions';
      const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{
