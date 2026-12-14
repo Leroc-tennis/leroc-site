@@ -1,39 +1,45 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b5122b">
-  <meta name="description" content="La boutique du LEROC — Lesperon Raquette Onesse Club.">
-  <title>Boutique — LEROC</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Découvrez les vêtements et articles aux couleurs du LEROC.">
+  <title>Boutique — LEROC</title><link rel="stylesheet" href="style.css">
+  <style>
+    .shop-wrap{max-width:1100px;margin:0 auto}.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+    .shop-item{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}.shop-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream)}
+    .shop-item-body{padding:18px}.shop-item h2{margin:0 0 8px;font:700 21px Manrope,sans-serif}.shop-price{font-size:20px;font-weight:700;color:var(--red);margin:8px 0}
+    .shop-item p{margin:7px 0;color:var(--muted)}.shop-empty{padding:24px;border:1px dashed var(--line);background:#fff}
+    @media(max-width:800px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.shop-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a>
-    </nav>
-  </header>
-  <main>
-    <section class="page-hero"><p class="eyebrow">Les couleurs du club</p><h1>Boutique LEROC</h1><p>Les vêtements et articles aux couleurs du club seront présentés ici dès qu'ils seront disponibles.</p></section>
-    <section class="content-section club-intro">
-      <div class="section-heading"><p class="eyebrow">Boutique du club</p><h2>La boutique se prépare</h2></div>
-      <p class="intro">La boutique du LEROC est en préparation. Aucun vêtement ni article n'est proposé à la vente pour le moment.</p>
-      <div class="club-page-card">
-        <span class="number">LEROC</span>
-        <h3>Bientôt, les couleurs du LEROC à porter !</h3>
-        <p>Dès que les articles seront disponibles, vous retrouverez ici leur présentation, les tailles proposées, les tarifs et les modalités de commande.</p>
-        <span class="locked-label">Articles bientôt disponibles</span>
-      </div>
-      <p style="margin-top:28px"><a class="text-link" href="plus.html">← Retour à la rubrique Plus</a></p>
-    </section>
-  </main>
+  <header class="site-header"><a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+  <main><section class="page-hero"><p class="eyebrow">Les couleurs du club</p><h1>Boutique LEROC</h1><p>Retrouvez les vêtements et articles aux couleurs du club.</p></section>
+  <section class="content-section"><div class="shop-wrap"><div class="section-heading"><p class="eyebrow">Boutique du club</p><h2>Nos articles</h2></div><p id="shop-message" class="shop-empty" role="status" aria-live="polite">Chargement des articles…</p><div id="shop-grid" class="shop-grid"></div><p style="margin-top:28px"><a class="text-link" href="plus.html">← Retour à la rubrique Plus</a></p></div></section></main>
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="access-control.js?v=20261214-boutique"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+  <script>
+  (async function(){
+    const message=document.getElementById('shop-message'),grid=document.getElementById('shop-grid');
+    if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){message.textContent='La boutique est momentanément indisponible.';return;}
+    const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
+    const {data,error}=await client.from('shop_products').select('id,name,description,price,sizes,color,photo_url,category').eq('is_published',true).order('display_order',{ascending:true}).order('created_at',{ascending:false});
+    if(error){message.textContent='La boutique sera disponible après la configuration de son catalogue.';return;}
+    grid.replaceChildren();
+    if(!data||!data.length){message.textContent='La boutique se prépare. Les articles du LEROC seront présentés ici dès leur mise en vente.';return;}
+    message.hidden=true;
+    data.forEach(product=>{
+      const article=document.createElement('article');article.className='shop-item';
+      if(product.photo_url){const img=document.createElement('img');img.src=product.photo_url;img.alt=product.name;img.loading='lazy';article.append(img);}
+      const body=document.createElement('div');body.className='shop-item-body';
+      const title=document.createElement('h2');title.textContent=product.name;body.append(title);
+      const price=document.createElement('div');price.className='shop-price';price.textContent=Number(product.price).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});body.append(price);
+      if(product.category){const p=document.createElement('p');p.textContent=product.category;body.append(p);}
+      if(product.description){const p=document.createElement('p');p.textContent=product.description;body.append(p);}
+      if(product.sizes){const p=document.createElement('p');p.textContent='Tailles : '+product.sizes;body.append(p);}
+      if(product.color){const p=document.createElement('p');p.textContent='Couleur : '+product.color;body.append(p);}
+      article.append(body);grid.append(article);
+    });
+  })();
+  </script>
+</body></html>
