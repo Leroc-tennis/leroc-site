@@ -217,3 +217,37 @@ if (signupForm && loginForm) {
     });
   }
 }
+
+
+// Statistiques de fréquentation LEROC — comptage anonyme, sans adresse IP.
+(function () {
+  if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) return;
+  try {
+    const client = window.supabase.createClient(
+      window.LEROC_SUPABASE_URL,
+      window.LEROC_SUPABASE_PUBLISHABLE_KEY,
+      { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
+    );
+    const storageKey = 'leroc_analytics_visit';
+    const now = Date.now();
+    let visit = null;
+    try { visit = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch (_) {}
+    if (!visit || !visit.id || !visit.lastSeen || now - visit.lastSeen > 30 * 60 * 1000) {
+      const id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0;
+            return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+          });
+      visit = { id, lastSeen: now };
+    } else {
+      visit.lastSeen = now;
+    }
+    sessionStorage.setItem(storageKey, JSON.stringify(visit));
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    client.rpc('record_leroc_page_view', { p_visit_id: visit.id, p_page_path: path })
+      .then(({ error }) => { if (error) console.warn('Statistiques LEROC non enregistrées.'); });
+  } catch (error) {
+    console.warn('Suivi statistique LEROC indisponible.');
+  }
+})();
