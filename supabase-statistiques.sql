@@ -38,6 +38,10 @@ create policy "Admins read analytics settings"
 on public.site_analytics_settings for select to authenticated
 using (public.is_leroc_admin());
 
+-- Les consultations des administrateurs ne doivent pas alimenter les statistiques de fréquentation.
+-- Nettoyage des anciennes lignes administrateur enregistrées pendant les tests.
+delete from public.site_analytics_page_views where visitor_type = 'admin';
+
 create or replace function public.record_leroc_page_view(p_visit_id uuid, p_page_path text)
 returns void
 language plpgsql
@@ -60,13 +64,9 @@ begin
       from public.profiles where id = v_user_id
     ), 'visitor') into v_type;
 
+    -- Les administrateurs consultent le site pour le gérer : leurs pages ne sont pas comptabilisées.
     if v_type = 'admin' then
-      select visit_id into v_visit_id
-      from public.site_analytics_page_views
-      where user_id = v_user_id and visitor_type = 'admin'
-        and visit_date = timezone('Europe/Paris', now())::date
-      order by viewed_at asc limit 1;
-      if v_visit_id is null then v_visit_id := p_visit_id; end if;
+      return;
     end if;
   end if;
 
