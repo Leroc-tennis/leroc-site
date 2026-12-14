@@ -34,32 +34,7 @@
     <section class="content-section">
       <div class="ca-wrap">
         <p class="ca-intro">Retrouvez les membres du conseil d’administration du club.</p>
-        <div class="ca-grid">
-          <article class="ca-card">Arnaud</article>
-          <article class="ca-card">Benjamin</article>
-          <article class="ca-card">Bernard</article>
-          <article class="ca-card">Candice</article>
-          <article class="ca-card">Cynthia</article>
-          <article class="ca-card">Christelle</article>
-          <article class="ca-card">Elliot</article>
-          <article class="ca-card">Élodie</article>
-          <article class="ca-card">Fabrice</article>
-          <article class="ca-card">Florence</article>
-          <article class="ca-card">Gérard</article>
-          <article class="ca-card">Guy</article>
-          <article class="ca-card">Isabelle D</article>
-          <article class="ca-card">Jeff</article>
-          <article class="ca-card">Laetitia D</article>
-          <article class="ca-card">Laetitia L</article>
-          <article class="ca-card">Laure</article>
-          <article class="ca-card">Ludovic</article>
-          <article class="ca-card">Maïté</article>
-          <article class="ca-card">Mathieu</article>
-          <article class="ca-card">Mathilde</article>
-          <article class="ca-card">Margaux S</article>
-          <article class="ca-card">Thierry</article>
-          <article class="ca-card">Sylvain</article>
-        </div>
+        <div class="ca-grid" id="ca-grid"><p>Chargement des membres…</p></div>
         <p class="ca-back"><a class="text-link" href="administration-club.html">← Retour à l’administration du club</a></p>
       </div>
     </section>
@@ -69,5 +44,17 @@
   <script src="supabase-config.js"></script>
   <script src="access-control.js?v=20261214-conseil"></script>
   <script src="script.js"></script>
+<script>
+(async function(){
+ const grid=document.getElementById('ca-grid');
+ const client=window.supabase&&window.LEROC_SUPABASE_URL&&window.LEROC_SUPABASE_PUBLISHABLE_KEY?window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}}):null;
+ if(!client){grid.textContent='La liste du conseil d’administration est momentanément indisponible.';return;}
+ const {data,error}=await client.from('club_directory_entries').select('title,display_order').eq('section_type','conseil').eq('is_active',true).order('display_order',{ascending:true});
+ if(error){grid.textContent='La liste sera affichée après la mise en place de sa gestion dans Supabase.';return;}
+ grid.replaceChildren();
+ if(!data||!data.length){grid.textContent='La liste des membres sera prochainement publiée.';return;}
+ data.forEach(item=>{const card=document.createElement('article');card.className='ca-card';card.textContent=item.title;grid.append(card);});
+})();
+</script>
 </body>
 </html>
