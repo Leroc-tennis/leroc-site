@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-15T01:48:49.169721+00:00",
+  "updated_at": "2026-12-15T08:03:03.133418+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Steve Darcis revanchard après une année 2026 décevante : \"on possède trois joueurs capables de battre tout le monde\"",
+      "summary": "Au moment du tirage au sort, on se disait que la Belgique avait ses chances face à l’Autriche. Sur papier, les joueurs...",
+      "url": "https://www.rtbf.be/article/steve-darcis-revanchard-apres-une-annee-2026-decevante-on-possede-trois-joueurs-capables-de-battre-tout-le-monde-11830101",
+      "source": "RTBF",
+      "published_at": "2026-12-15T06:00:00+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/9/f/1/3bda56e8b2fcb6724dd03f23b42a6195.jpg"
+    },
     {
       "title": "Zizou Bergs veut \"devenir un meilleur joueur\" en 2027 et \"les résultats suivront\"",
       "summary": "Zizou Bergs, 27 ans, a vécu une année 2026 faite de hauts et de bas avec notamment un premier titre sur le circuit à...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-11-29T22:09:51+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/e/1/8/98bfd13ae8b2d2a15771345278734ed0.jpg"
-    },
-    {
-      "title": "Coupe Davis 2027 : la Belgique hérite de Monaco au premier tour, \"ça ne va pas être de la tarte\"",
-      "summary": "La Belgique, qui était tête de série N.4, comme sa place au classement mondial, se déplacera d’abord à Monaco, 28e...",
-      "url": "https://www.rtbf.be/article/coupe-davis-2027-la-belgique-herite-de-monaco-au-premier-tour-ca-ne-va-pas-etre-de-la-tarte-11822869",
-      "source": "RTBF",
-      "published_at": "2026-11-29T12:29:31+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/c/6/2/aabdfe7b1e9402f29973c5800521b04e.jpg"
     }
   ]
 }
