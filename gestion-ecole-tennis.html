@@ -99,7 +99,8 @@
     if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){message.textContent="Accès refusé : cette page est réservée aux administrateurs validés du LEROC.";return;}
     const {data:row,error}=await client.from('school_page_content').select('content').eq('id','main').maybeSingle();
     if(error){message.textContent="La table de gestion n’est pas encore installée dans Supabase. Exécutez le fichier SQL indiqué dans le projet, puis rechargez cette page.";return;}
-    const content=row&&row.content?row.content:{};
+    const content=row&&row.content?{...row.content}:{};
+    ['calendar_red_url','calendar_orange_url','calendar_green_url'].forEach((key,i)=>{if(!content[key]){const names=['calendrier-galaxie-rouge-2026-2027.pdf','calendrier-tmc-orange-2026-2027.pdf','calendrier-tmc-vert-2026-2027.pdf'];content[key]=client.storage.from('leroc-equipes').getPublicUrl('documents/'+names[i]).data.publicUrl;}});
     Object.entries(content).forEach(([key,value])=>{const field=form.elements.namedItem(key);if(field&&typeof value==='string')field.value=value;});
     form.hidden=false;message.textContent="Accès administrateur autorisé.";
     form.addEventListener('submit',async event=>{
