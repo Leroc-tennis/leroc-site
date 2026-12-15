@@ -118,6 +118,24 @@
       });
     })();
   </script>
+  <script>
+  (async function(){
+    if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY)return;
+    const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
+    const {data:row,error}=await client.from('school_page_content').select('content').eq('id','main').maybeSingle();
+    if(error||!row||!row.content)return;
+    const d=row.content, one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+    const setText=(el,key)=>{if(el&&typeof d[key]==='string'&&d[key].trim())el.textContent=d[key];};
+    const setLink=(el,urlKey,labelKey)=>{if(!el)return;if(d[urlKey])el.href=d[urlKey];if(labelKey)setText(el,labelKey);};
+    setText(one('.galaxie-intro'),'intro');
+    const sections=all('.galaxie-section');
+    if(sections[0]){setText(sections[0].querySelectorAll('p')[0],'campaign_text');setLink(sections[0].querySelectorAll('a')[0],'campaign_url','campaign_label');if(d.article_url)sections[0].querySelectorAll('a')[1].href=d.article_url;}
+    if(sections[1]){setText(sections[1].querySelector('p'),'levels_intro');const keys=['level_white','level_purple','level_red','level_orange','level_green'];sections[1].querySelectorAll('.galaxie-level p').forEach((el,i)=>setText(el,keys[i]));setText(sections[1].querySelector('.galaxie-note'),'progress_note');}
+    if(sections[2]){setText(sections[2].querySelector('p'),'meetings_intro');const items=sections[2].querySelectorAll('li');const keys=['meeting_club','meeting_events','meeting_tournaments'];items.forEach((li,i)=>{const strong=li.querySelector('strong');const key=keys[i];if(d[key]){li.textContent='';if(strong)li.appendChild(strong);li.append(document.createTextNode(' '+d[key]));}});setText(sections[2].querySelectorAll('p')[1],'meetings_note');}
+    if(sections[3]){const p=sections[3].querySelectorAll('p');setText(p[0],'parents_intro');sections[3].querySelectorAll('li').forEach((li,i)=>setText(li,['parent_tip_1','parent_tip_2','parent_tip_3'][i]));setText(p[1],'parents_pdf_intro');setLink(p[2]&&p[2].querySelector('a'),'parents_pdf_url','parents_pdf_label');}
+    if(sections[4]){const p=sections[4].querySelectorAll('p');setText(p[0],'family_intro');const links=sections[4].querySelectorAll('.galaxie-links a');if(d.league_url)links[0].href=d.league_url;if(d.committee_url)links[1].href=d.committee_url;setText(p[1],'calendar_intro');const docs=sections[4].querySelectorAll('.galaxie-documents a');['calendar_red_url','calendar_orange_url','calendar_green_url'].forEach((key,i)=>{if(d[key])docs[i].href=d[key];});}
+  })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
