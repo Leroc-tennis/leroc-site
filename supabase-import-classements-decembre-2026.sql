@@ -18,7 +18,7 @@ create temporary table leroc_ranking_import (
 
 insert into leroc_ranking_import values
   (1, 'Christelle', null, 1986, 'femme', 'Adultes', '30'),
-  (2, 'Loïc', null, 1987, 'homme', Adultes, '30/3'),
+  (2, 'Loïc', null, 1987, 'homme', 'Adultes', '30/3'),
   (3, 'Noélie', null, 2018, 'femme', 'Jeunes', '40'),
   (4, 'Antoine', null, 1996, 'homme', 'Adultes', '15/4'),
   (5, 'Clément', null, 1994, 'homme', 'Adultes', '30/4'),
