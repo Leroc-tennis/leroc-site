@@ -22,6 +22,11 @@
     .galaxie-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
     .galaxie-links a{color:var(--red);font-weight:700}
     .galaxie-back{margin-top:34px}
+    .galaxie-campaign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0 34px;align-items:start}
+    .galaxie-campaign figure{margin:0}
+    .galaxie-campaign img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+    .galaxie-campaign figcaption{font-size:13px;line-height:1.5;color:var(--muted);margin-top:9px}
+    @media(max-width:640px){.galaxie-campaign{grid-template-columns:1fr;max-width:430px;margin:24px auto 32px}}
   </style>
 </head>
 <body>
@@ -36,6 +41,22 @@
     <section class="page-hero"><p class="eyebrow">LEROC — École de tennis</p><h1>Comprendre Galaxie Tennis</h1><p>Un apprentissage progressif pour découvrir le jeu, prendre confiance et se faire plaisir.</p></section>
     <section class="content-section"><div class="galaxie-wrap">
       <p class="galaxie-intro">Galaxie Tennis est le programme de la Fédération Française de Tennis destiné aux jeunes enfants. Le principe est simple : adapter progressivement le terrain, la balle et le matériel aux capacités de l’enfant pour lui permettre de jouer et de réussir dès ses premières séances.</p>
+
+      <div class="galaxie-section">
+        <h2>L’univers officiel Galaxie Tennis</h2>
+        <p>Pour découvrir l’univers imaginé par la Fédération Française de Tennis pour la campagne 2026-2027, voici les deux visuels officiels : les personnages de Galaxie Tennis et leur version super-héros.</p>
+        <div class="galaxie-campaign">
+          <figure>
+            <img src="https://monkitcomm.fft.fr/campagne-rentree/galaxie-tennis-civil/pics/FFT_Galaxie-tennis_civil_1080x1350.jpg" alt="Visuel officiel FFT Galaxie Tennis, les personnages en civil, campagne 2026-2027" loading="lazy">
+            <figcaption>Campagne officielle FFT — Galaxie Tennis, version « en civil ».</figcaption>
+          </figure>
+          <figure>
+            <img src="https://monkitcomm.fft.fr/campagne-rentree/galaxie-tennis-super-heros/pics/FFT_Galaxie-tennis_super-heros_1080x1350.jpg" alt="Visuel officiel FFT Galaxie Tennis, les personnages en super-héros, campagne 2026-2027" loading="lazy">
+            <figcaption>Campagne officielle FFT — Galaxie Tennis, version « super-héros ».</figcaption>
+          </figure>
+        </div>
+        <p><a class="text-link" href="https://monkitcomm.fft.fr/campagne-rentree/" target="_blank" rel="noopener noreferrer">Retrouver la campagne officielle sur le site de la FFT ↗</a></p>
+      </div>
 
       <div class="galaxie-section">
         <h2>Cinq couleurs pour progresser</h2>
