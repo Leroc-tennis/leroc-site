@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <title>Gestion de l’École de tennis — LEROC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .manage-wrap{max-width:900px;margin:0 auto}
+    .manage-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+    .manage-panel{background:#fff;border:1px solid var(--line);padding:22px;border-radius:4px}
+    .manage-group{padding:18px 0;border-bottom:1px solid var(--line)}
+    .manage-group h2{font:700 20px Manrope,sans-serif;margin:0 0 14px}
+    .field{display:block;margin:13px 0}
+    .field span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+    .field input,.field textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff}
+    .field textarea{min-height:90px;resize:vertical;line-height:1.5}
+    .manage-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+    .save-button{background:var(--red);color:#fff;border:0;border-radius:4px;padding:13px 20px;font:700 15px 'DM Sans',sans-serif;cursor:pointer}
+    .save-button:disabled{opacity:.55;cursor:wait}
+    .help{font-size:13px;color:var(--muted);line-height:1.6}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><p class="eyebrow">Espace réservé aux administrateurs</p><h1>Gestion de l’École de tennis</h1><p>Modifiez les textes, les liens et les documents affichés dans Plus → École de tennis.</p></section>
+    <section class="content-section"><div class="manage-wrap">
+      <p id="admin-message" class="manage-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
+      <form id="school-form" class="manage-panel" hidden>
+        <p class="help">Les champs préremplis correspondent au contenu actuellement publié. Les changements seront visibles sur la page École de tennis après l’enregistrement.</p>
+        <div class="manage-group"><h2>Présentation</h2>
+          <label class="field"><span>Texte d’introduction</span><textarea name="intro" required></textarea></label>
+          <label class="field"><span>Présentation de la campagne FFT</span><textarea name="campaign_text"></textarea></label>
+          <label class="field"><span>Lien de la campagne FFT</span><input name="campaign_url" type="url"></label>
+          <label class="field"><span>Texte du lien de la campagne</span><input name="campaign_label"></label>
+          <label class="field"><span>Lien de l’article FFT</span><input name="article_url" type="url"></label>
+        </div>
+        <div class="manage-group"><h2>Les cinq couleurs</h2>
+          <label class="field"><span>Introduction des niveaux</span><textarea name="levels_intro"></textarea></label>
+          <label class="field"><span>Blanc</span><textarea name="level_white"></textarea></label>
+          <label class="field"><span>Violet</span><textarea name="level_purple"></textarea></label>
+          <label class="field"><span>Rouge</span><textarea name="level_red"></textarea></label>
+          <label class="field"><span>Orange</span><textarea name="level_orange"></textarea></label>
+          <label class="field"><span>Vert</span><textarea name="level_green"></textarea></label>
+          <label class="field"><span>Explication sur la progression</span><textarea name="progress_note"></textarea></label>
+        </div>
+        <div class="manage-group"><h2>Les rencontres</h2>
+          <label class="field"><span>Présentation des rencontres</span><textarea name="meetings_intro"></textarea></label>
+          <label class="field"><span>Jeux et matchs au club</span><textarea name="meeting_club"></textarea></label>
+          <label class="field"><span>Plateaux pédagogiques</span><textarea name="meeting_events"></textarea></label>
+          <label class="field"><span>Rencontres et tournois</span><textarea name="meeting_tournaments"></textarea></label>
+          <label class="field"><span>Précisions sur l’organisation</span><textarea name="meetings_note"></textarea></label>
+        </div>
+        <div class="manage-group"><h2>Le rôle des parents</h2>
+          <label class="field"><span>Texte principal</span><textarea name="parents_intro"></textarea></label>
+          <label class="field"><span>Conseil 1</span><input name="parent_tip_1"></label>
+          <label class="field"><span>Conseil 2</span><input name="parent_tip_2"></label>
+          <label class="field"><span>Conseil 3</span><input name="parent_tip_3"></label>
+          <label class="field"><span>Phrase avant le PDF</span><textarea name="parents_pdf_intro"></textarea></label>
+          <label class="field"><span>Adresse du PDF FFT</span><input name="parents_pdf_url" type="url"></label>
+          <label class="field"><span>Texte du lien PDF</span><input name="parents_pdf_label"></label>
+        </div>
+        <div class="manage-group"><h2>Informations pour les familles</h2>
+          <label class="field"><span>Texte de présentation</span><textarea name="family_intro"></textarea></label>
+          <label class="field"><span>Lien Ligue Nouvelle-Aquitaine</span><input name="league_url" type="url"></label>
+          <label class="field"><span>Lien Comité des Landes</span><input name="committee_url" type="url"></label>
+          <label class="field"><span>Texte d’introduction des calendriers</span><textarea name="calendar_intro"></textarea></label>
+          <label class="field"><span>Calendrier Galaxie Rouge — PDF</span><input name="calendar_red_url" type="url"></label>
+          <label class="field"><span>Calendrier TMC Orange — PDF</span><input name="calendar_orange_url" type="url"></label>
+          <label class="field"><span>Calendrier TMC Vert — PDF</span><input name="calendar_green_url" type="url"></label>
+        </div>
+        <div class="manage-actions"><button class="save-button" id="save-button" type="submit">Enregistrer les modifications</button><a class="text-link" href="galaxie-tennis.html">Voir la page publique ↗</a></div>
+        <p id="save-status" class="manage-notice" role="status" aria-live="polite"></p>
+        <p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p>
+      </form>
+    </div></section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+  (async function(){
+    const message=document.getElementById('admin-message'),form=document.getElementById('school-form');
+    const save=document.getElementById('save-button'),status=document.getElementById('save-status');
+    if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){message.textContent="Le service d’administration est indisponible.";return;}
+    const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+    const {data:sessionData,error:sessionError}=await client.auth.getSession();
+    if(sessionError||!sessionData.session){message.textContent="Connectez-vous avec un compte administrateur validé.";return;}
+    const {data:profile,error:profileError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+    if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){message.textContent="Accès refusé : cette page est réservée aux administrateurs validés du LEROC.";return;}
+    const {data:row,error}=await client.from('school_page_content').select('content').eq('id','main').maybeSingle();
+    if(error){message.textContent="La table de gestion n’est pas encore installée dans Supabase. Exécutez le fichier SQL indiqué dans le projet, puis rechargez cette page.";return;}
+    const content=row&&row.content?row.content:{};
+    Object.entries(content).forEach(([key,value])=>{const field=form.elements.namedItem(key);if(field&&typeof value==='string')field.value=value;});
+    form.hidden=false;message.textContent="Accès administrateur autorisé.";
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();save.disabled=true;save.textContent="Enregistrement…";status.textContent="";
+      const next={};
+      Array.from(form.elements).forEach(field=>{if(field.name)next[field.name]=field.value.trim();});
+      const {error:saveError}=await client.from('school_page_content').upsert({id:'main',content:next,updated_at:new Date().toISOString()},{onConflict:'id'});
+      save.disabled=false;save.textContent="Enregistrer les modifications";
+      status.textContent=saveError?"Enregistrement impossible : "+saveError.message:"Modifications enregistrées. La page publique sera actualisée avec ce contenu.";
+    });
+  })();
+  </script>
+</body>
+</html>
