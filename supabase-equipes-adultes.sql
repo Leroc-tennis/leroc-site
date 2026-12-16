@@ -109,3 +109,80 @@ with check (bucket_id = 'leroc-equipes' and public.is_leroc_admin());
 drop policy if exists "Admins delete LEROC team photos" on storage.objects;
 create policy "Admins delete LEROC team photos" on storage.objects
 for delete to authenticated using (bucket_id = 'leroc-equipes' and public.is_leroc_admin());
+
+
+-- Fiches indépendantes par équipe et par période : composition, capitaine,
+-- division et photo peuvent différer d'une saison à l'autre.
+create table if not exists public.adult_team_season_entries (
+  team_id text not null references public.adult_teams(id) on delete cascade,
+  season text not null check (season in ('Automne','Hiver','Printemps')),
+  captain text,
+  championship text,
+  group_photo_url text,
+  updated_at timestamptz not null default now(),
+  primary key (team_id, season)
+);
+
+create table if not exists public.adult_team_season_players (
+  id uuid primary key default gen_random_uuid(),
+  team_id text not null,
+  season text not null check (season in ('Automne','Hiver','Printemps')),
+  first_name text not null default '',
+  last_name text not null default '',
+  display_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  constraint adult_team_season_players_entry_fk
+    foreign key (team_id, season)
+    references public.adult_team_season_entries(team_id, season)
+    on delete cascade
+);
+
+alter table public.adult_team_season_entries enable row level security;
+alter table public.adult_team_season_players enable row level security;
+grant select on public.adult_team_season_entries, public.adult_team_season_players to anon, authenticated;
+grant insert, update, delete on public.adult_team_season_entries, public.adult_team_season_players to authenticated;
+
+drop policy if exists "Adult season entries are public" on public.adult_team_season_entries;
+create policy "Adult season entries are public" on public.adult_team_season_entries
+for select to anon, authenticated using (
+  exists (select 1 from public.site_access_settings s where s.section_key='competitions-adultes'
+    and (s.access_level='public'
+      or (s.access_level='members' and auth.uid() is not null and public.is_leroc_approved_member())
+      or (s.access_level='admins' and auth.uid() is not null and public.is_leroc_admin())))
+);
+drop policy if exists "Admins manage adult season entries" on public.adult_team_season_entries;
+create policy "Admins manage adult season entries" on public.adult_team_season_entries
+for all to authenticated using (public.is_leroc_admin()) with check (public.is_leroc_admin());
+
+drop policy if exists "Adult season players are public" on public.adult_team_season_players;
+create policy "Adult season players are public" on public.adult_team_season_players
+for select to anon, authenticated using (
+  exists (select 1 from public.site_access_settings s where s.section_key='competitions-adultes'
+    and (s.access_level='public'
+      or (s.access_level='members' and auth.uid() is not null and public.is_leroc_approved_member())
+      or (s.access_level='admins' and auth.uid() is not null and public.is_leroc_admin())))
+);
+drop policy if exists "Admins manage adult season players" on public.adult_team_season_players;
+create policy "Admins manage adult season players" on public.adult_team_season_players
+for all to authenticated using (public.is_leroc_admin()) with check (public.is_leroc_admin());
+
+-- Initialise les trois fiches pour chaque équipe existante en reprenant
+-- les informations déjà enregistrées, sans supprimer les anciennes données.
+insert into public.adult_team_season_entries (team_id, season, captain, championship, group_photo_url)
+select t.id, s.season, t.captain, t.championship, t.group_photo_url
+from public.adult_teams t
+cross join (values ('Automne'),('Hiver'),('Printemps')) as s(season)
+on conflict (team_id, season) do nothing;
+
+-- Reprend la composition existante dans les trois périodes pour fournir
+-- une base de départ modifiable indépendamment.
+insert into public.adult_team_season_players (team_id, season, first_name, last_name, display_order)
+select p.team_id, s.season, p.first_name, p.last_name, p.display_order
+from public.adult_team_players p
+cross join (values ('Automne'),('Hiver'),('Printemps')) as s(season)
+where not exists (
+  select 1 from public.adult_team_season_players x
+  where x.team_id=p.team_id and x.season=s.season
+    and x.first_name=p.first_name and x.last_name=p.last_name
+    and x.display_order=p.display_order
+);
