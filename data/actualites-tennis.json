@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-16T01:22:06.590219+00:00",
+  "updated_at": "2026-12-16T07:02:36.497348+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "\"Mon meilleur niveau toutes les semaines\" : en 2027, Raphaël Collignon veut de la régularité",
+      "summary": "À bientôt 25 ans, Raphaël Collignon tire un bilan positif de sa 6e saison sur le circuit professionnel. \"J'ai vraiment eu...",
+      "url": "https://www.rtbf.be/article/mon-meilleur-niveau-toutes-les-semaines-en-2027-raphael-collignon-veut-de-la-regularite-11830258",
+      "source": "RTBF",
+      "published_at": "2026-12-16T06:00:00+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/b/5/5/b02fe91cc66784a92a52ad87a6664639.jpg"
+    },
     {
       "title": "Steve Darcis revanchard après une année 2026 décevante : \"on possède trois joueurs capables de battre tout le monde\"",
       "summary": "Au moment du tirage au sort, on se disait que la Belgique avait ses chances face à l’Autriche. Sur papier, les joueurs...",
@@ -117,14 +125,6 @@
       "source": "Franceinfo",
       "published_at": "2026-11-29T22:19:04+00:00",
       "image_url": "https://www.franceinfo.fr/pictures/qetWaxANwJoQK2WpicGCuHUC57E/0x0:6000x3375/432x243/filters:format(jpg)/2026/11/29/6b0ca12c458cf797404309.jpg"
-    },
-    {
-      "title": "Coupe Davis : l’Italie bat l’Espagne et soulève son 4e Saladier d’argent consécutif",
-      "summary": "Lorenzo Musetti, 27e mondial, a donné l’avantage à l’Italie en battant Rafael Jodar (ATP 10) 6-7 (4/7), 6-2, 6-2 en...",
-      "url": "https://www.rtbf.be/article/coupe-davis-l-italie-bat-l-espagne-et-souleve-son-4e-saladier-d-argent-consecutif-11823089",
-      "source": "RTBF",
-      "published_at": "2026-11-29T22:09:51+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/e/1/8/98bfd13ae8b2d2a15771345278734ed0.jpg"
     }
   ]
 }
