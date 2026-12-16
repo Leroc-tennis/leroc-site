@@ -119,6 +119,7 @@ create table if not exists public.adult_team_season_entries (
   captain text,
   championship text,
   group_photo_url text,
+  is_active boolean not null default true,
   updated_at timestamptz not null default now(),
   primary key (team_id, season)
 );
@@ -137,6 +138,7 @@ create table if not exists public.adult_team_season_players (
     on delete cascade
 );
 
+alter table public.adult_team_season_entries add column if not exists is_active boolean not null default true;
 alter table public.adult_team_season_entries enable row level security;
 alter table public.adult_team_season_players enable row level security;
 grant select on public.adult_team_season_entries, public.adult_team_season_players to anon, authenticated;
