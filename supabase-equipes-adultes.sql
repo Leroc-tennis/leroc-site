@@ -8,10 +8,14 @@ create table if not exists public.adult_teams (
   name text not null,
   captain text,
   championship text,
+  seasons text[] not null default array['Automne','Hiver','Printemps']::text[],
   group_photo_url text,
   display_order integer not null default 0,
   updated_at timestamptz not null default now()
 );
+
+alter table public.adult_teams
+  add column if not exists seasons text[] not null default array['Automne','Hiver','Printemps']::text[];
 
 create table if not exists public.adult_team_players (
   id uuid primary key default gen_random_uuid(),
