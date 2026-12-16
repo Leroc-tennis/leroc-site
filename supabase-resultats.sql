@@ -12,6 +12,7 @@ create table if not exists public.competition_results (
   home_score integer not null default 0 check (home_score >= 0),
   away_score integer not null default 0 check (away_score >= 0),
   details text,
+  match_details jsonb not null default '{"singles":[],"doubles":{}}'::jsonb,
   is_published boolean not null default true,
   display_order integer not null default 0,
   created_at timestamptz not null default now(),
@@ -40,3 +41,6 @@ drop policy if exists "Admins manage competition results" on public.competition_
 create policy "Admins manage competition results" on public.competition_results
 for all to authenticated using (public.is_leroc_admin())
 with check (public.is_leroc_admin());
+
+-- Migration idempotente pour les bases où la table existe déjà.
+alter table public.competition_results add column if not exists match_details jsonb not null default '{"singles":[],"doubles":{}}'::jsonb;
