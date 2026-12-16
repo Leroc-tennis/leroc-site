@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
+<title>Gestion des actualités — LEROC</title><link rel="stylesheet" href="style.css">
+<style>
+.news-admin{max-width:1000px;margin:0 auto}.admin-note{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+.news-form,.news-card{border:1px solid var(--line);border-radius:4px;padding:20px;background:#fff;margin:18px 0}
+.news-form h2,.news-card h3{margin:0 0 14px;font:700 21px Manrope,sans-serif}
+.news-form label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.news-form input,.news-form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:3px;font:inherit;background:#fff}
+.news-form textarea{min-height:100px;resize:vertical}.news-form button,.news-card button{padding:10px 14px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;margin:12px 8px 0 0}
+.news-form button.secondary,.news-card button.secondary{background:#555}.news-form button:disabled{opacity:.5;cursor:wait}
+.news-card{display:grid;grid-template-columns:150px 1fr;gap:18px}.news-card img{width:100%;height:150px;object-fit:cover;border-radius:3px;background:var(--cream)}
+.news-card p{margin:6px 0;color:var(--muted)}.news-status{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--red)}
+@media(max-width:600px){.news-card{grid-template-columns:1fr}.news-card img{max-width:260px}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav"><a href="index.html">Accueil</a><a href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a class="active" href="plus.html">Plus</a></nav></header>
+<main><section class="page-hero"><p class="eyebrow">Espace réservé aux administrateurs</p><h1>Gestion des actualités</h1><p>Publiez les affiches des soirées, animations et événements du LEROC.</p></section>
+<section class="content-section"><div class="news-admin">
+<p id="admin-message" class="admin-note" role="status" aria-live="polite">Vérification de vos droits…</p>
+<div id="admin-panel" hidden>
+<form id="news-form" class="news-form">
+<h2 id="form-heading">Ajouter une actualité</h2><input type="hidden" id="news-id">
+<label for="news-title">Titre de l’événement *</label><input id="news-title" maxlength="160" required placeholder="Ex. Soirée du club">
+<label for="news-date">Date de l’événement *</label><input id="news-date" type="date" required>
+<label for="news-description">Informations complémentaires</label><textarea id="news-description" maxlength="2500" placeholder="Horaires, lieu, modalités d’inscription…"></textarea>
+<label for="news-photo">Affiche (JPG, PNG ou WEBP — 5 Mo maximum) *</label><input id="news-photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p id="current-photo" class="admin-note">Ajoutez l’affiche de l’événement.</p>
+<label><input id="news-published" type="checkbox" checked style="width:auto;margin-right:8px">Publier cette actualité</label>
+<div><button type="submit" id="save-news">Enregistrer l’actualité</button><button type="button" class="secondary" id="cancel-edit" hidden>Annuler la modification</button></div>
+<p id="save-status" role="status" aria-live="polite"></p>
+</form>
+<h2>Actualités enregistrées</h2><div id="news-list"></div>
+<p><a class="text-link" href="actualites.html">Voir la page publique ↗</a></p>
+<p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p>
+</div></div></section></main>
+<footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="script.js"></script>
+<script>
+(async function(){
+ const el=id=>document.getElementById(id),message=el('admin-message'),panel=el('admin-panel'),form=el('news-form'),list=el('news-list'),save=el('save-news'),status=el('save-status');
+ if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){message.textContent='Service indisponible pour le moment.';return;}
+ const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+ const {data:sessionData,error:sessionError}=await client.auth.getSession();
+ if(sessionError||!sessionData.session){message.textContent='Connectez-vous avec un compte administrateur validé.';return;}
+ const {data:profile,error:profileError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+ if(profileError||!profile||profile.status!=='approved'||profile.role!=='admin'){message.textContent='Accès refusé : cette page est réservée aux administrateurs validés du LEROC.';return;}
+ panel.hidden=false;message.textContent='Accès administrateur autorisé.';
+ let items=[];
+ const today=()=>new Date().toLocaleDateString('en-CA');
+ const dateLabel=value=>new Date(value+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+ function reset(){form.reset();el('news-id').value='';el('form-heading').textContent='Ajouter une actualité';save.textContent='Enregistrer l’actualité';el('news-published').checked=true;el('current-photo').textContent='Ajoutez l’affiche de l’événement.';el('cancel-edit').hidden=true;status.textContent='';}
+ el('cancel-edit').addEventListener('click',reset);
+ async function upload(file){
+  if(!file)return null;if(file.size>5*1024*1024)throw new Error('L’affiche dépasse 5 Mo.');
+  let mime=file.type;const n=(file.name||'').toLowerCase();
+  if(!['image/jpeg','image/png','image/webp'].includes(mime)){if(n.endsWith('.jpg')||n.endsWith('.jpeg'))mime='image/jpeg';else if(n.endsWith('.png'))mime='image/png';else if(n.endsWith('.webp'))mime='image/webp';else throw new Error('Format non reconnu : utilisez JPG, PNG ou WEBP.');}
+  const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';
+  const path='actualites/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const {error}=await client.storage.from('leroc-equipes').upload(path,file,{contentType:mime,upsert:false});if(error)throw error;
+  return client.storage.from('leroc-equipes').getPublicUrl(path).data.publicUrl;
+ }
+ async function load(){
+  const {data,error}=await client.from('club_news').select('*').order('event_date',{ascending:false});
+  if(error){list.textContent='Impossible de charger les actualités. Vérifiez que le fichier supabase-actualites.sql a été exécuté dans Supabase.';return;}
+  items=data||[];list.replaceChildren();
+  if(!items.length){const p=document.createElement('p');p.className='admin-note';p.textContent='Aucune actualité enregistrée pour le moment.';list.append(p);return;}
+  items.forEach(item=>{
+   const card=document.createElement('article');card.className='news-card';
+   if(item.image_url){const img=document.createElement('img');img.src=item.image_url;img.alt='Affiche : '+item.title;card.append(img);}
+   const body=document.createElement('div'),title=document.createElement('h3'),date=document.createElement('p'),desc=document.createElement('p'),state=document.createElement('p');
+   title.textContent=item.title;date.textContent=dateLabel(item.event_date);desc.textContent=item.description||'';state.className='news-status';
+   state.textContent=!item.is_published?'Non publiée':(item.event_date<today()?'Archivée — visible dans les archives':'Publiée');
+   body.append(title,date);if(item.description)body.append(desc);body.append(state);
+   const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{
+    el('news-id').value=item.id;el('news-title').value=item.title;el('news-date').value=item.event_date;el('news-description').value=item.description||'';
+    el('news-published').checked=!!item.is_published;el('current-photo').textContent=item.image_url?'Une affiche est déjà enregistrée. Choisissez un nouveau fichier uniquement pour la remplacer.':'Aucune affiche enregistrée.';
+    el('form-heading').textContent='Modifier une actualité';save.textContent='Enregistrer les modifications';el('cancel-edit').hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+   const del=document.createElement('button');del.className='secondary';del.textContent='Supprimer';del.addEventListener('click',async()=>{
+    if(!confirm('Supprimer définitivement cette actualité ?'))return;
+    const {error}=await client.from('club_news').delete().eq('id',item.id);if(error){status.textContent='Suppression impossible : '+error.message;return;}await load();
+   });
+   body.append(edit,del);card.append(body);list.append(card);
+  });
+ }
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();save.disabled=true;save.textContent='Enregistrement…';status.textContent='';
+  try{
+   const id=el('news-id').value,old=items.find(x=>x.id===id);let imageUrl=old?.image_url||null;
+   const file=el('news-photo').files[0];if(file)imageUrl=await upload(file);
+   if(!imageUrl)throw new Error('Ajoutez une affiche avant de publier.');
+   const payload={title:el('news-title').value.trim(),event_date:el('news-date').value,description:el('news-description').value.trim()||null,image_url:imageUrl,is_published:el('news-published').checked,updated_at:new Date().toISOString()};
+   if(!payload.title||!payload.event_date)throw new Error('Renseignez le titre et la date.');
+   const result=id?await client.from('club_news').update(payload).eq('id',id):await client.from('club_news').insert(payload);
+   if(result.error)throw result.error;reset();status.textContent='Actualité enregistrée.';await load();
+  }catch(err){status.textContent='Erreur : '+(err.message||String(err));}
+  finally{save.disabled=false;save.textContent=el('news-id').value?'Enregistrer les modifications':'Enregistrer l’actualité';}
+ });
+ await load();
+})();
+</script></body></html>
