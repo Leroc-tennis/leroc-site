@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <style>
     .teams-wrap{max-width:1100px;margin:0 auto}
-    .teams-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;border-bottom:1px solid var(--line)}
-    .teams-tab{appearance:none;border:1px solid var(--line);border-bottom:0;background:#f7f7f7;color:var(--text);padding:12px 20px;font:700 14px Manrope,sans-serif;cursor:pointer;border-radius:4px 4px 0 0}
+    .teams-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px}
+    .teams-tab{appearance:none;width:100%;min-height:58px;border:1px solid var(--line);background:#f7f7f7;color:var(--text);padding:16px 12px;font:700 17px Manrope,sans-serif;cursor:pointer;border-radius:5px}
     .teams-tab.active{background:var(--red);border-color:var(--red);color:#fff}
     .teams-tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
     .teams-panel[hidden]{display:none}
