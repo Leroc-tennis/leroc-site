@@ -4,9 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b5122b">
-  <meta name="description" content="Les actualités et informations du LEROC — Lesperon Raquette Onesse Club.">
+  <meta name="description" content="Les actualités, affiches des soirées et animations du LEROC — Lesperon Raquette Onesse Club.">
   <title>Actualités — LEROC</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .news-wrap{max-width:1100px;margin:0 auto}
+    .news-intro{font-size:17px;line-height:1.75;color:var(--muted);max-width:850px}
+    .news-section{margin:34px 0}
+    .news-section h2{font:700 23px Manrope,sans-serif;margin:0 0 18px}
+    .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+    .news-item{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}
+    .news-poster{display:block;background:var(--cream);text-align:center}
+    .news-poster img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+    .news-copy{padding:18px}
+    .news-copy h3{font:700 19px Manrope,sans-serif;margin:0 0 8px}
+    .news-date{font-size:13px;font-weight:700;color:var(--red);margin:0 0 10px}
+    .news-description{line-height:1.65;color:var(--muted);white-space:pre-line;margin:0}
+    .news-empty{padding:18px;border:1px dashed var(--line);color:var(--muted)}
+    .news-error{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);color:var(--muted)}
+    .news-archive{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,17 +34,45 @@
     </nav>
   </header>
   <main>
-    <section class="page-hero"><p class="eyebrow">Restez informés</p><h1>Actualités</h1><p>Les nouvelles du club, les événements et les informations importantes du LEROC.</p></section>
-    <section class="content-section club-intro">
-      <div class="section-heading"><p class="eyebrow">La vie du club</p><h2>LEROC Actus</h2></div>
-      <p class="intro">Retrouvez ici les informations et les actualités du Lesperon Raquette Onesse Club. Les articles seront publiés au fur et à mesure de la vie du club.</p>
-      <div class="coming-soon"><strong>Les actualités arrivent bientôt.</strong><br>Cette rubrique sera enrichie avec les prochaines informations du club.</div>
-    </section>
+    <section class="page-hero"><p class="eyebrow">Restez informés</p><h1>Actualités</h1><p>Les soirées, animations et événements qui font vivre le LEROC.</p></section>
+    <section class="content-section"><div class="news-wrap">
+      <p class="news-intro">Retrouvez les affiches et les informations des prochains rendez-vous du club. Après leur date, les événements restent consultables dans les archives.</p>
+      <section class="news-section"><h2>À venir</h2><div id="news-upcoming" class="news-grid"><p class="news-empty">Chargement des actualités…</p></div></section>
+      <section id="news-archive-section" class="news-section news-archive" hidden><h2>Archives</h2><div id="news-archive" class="news-grid"></div></section>
+      <p id="news-error" class="news-error" hidden></p>
+    </div></section>
   </main>
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="access-control.js?v=20261210"></script>
   <script src="script.js"></script>
+  <script>
+  (async function(){
+    const upcoming=document.getElementById('news-upcoming'),archive=document.getElementById('news-archive'),archiveSection=document.getElementById('news-archive-section'),errorBox=document.getElementById('news-error');
+    const today=new Date();const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+    const formatDate=value=>new Date(value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    function card(item){
+      const article=document.createElement('article');article.className='news-item';
+      const link=document.createElement('a');link.className='news-poster';link.href=item.image_url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Agrandir l’affiche : '+item.title);
+      const img=document.createElement('img');img.src=item.image_url;img.alt='Affiche de '+item.title;img.loading='lazy';link.append(img);
+      const copy=document.createElement('div');copy.className='news-copy';
+      const title=document.createElement('h3');title.textContent=item.title;
+      const date=document.createElement('p');date.className='news-date';date.textContent=formatDate(item.event_date);
+      copy.append(title,date);
+      if(item.description){const desc=document.createElement('p');desc.className='news-description';desc.textContent=item.description;copy.append(desc);}
+      article.append(link,copy);return article;
+    }
+    if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){upcoming.textContent='Les actualités sont momentanément indisponibles.';return;}
+    const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY);
+    const {data,error}=await client.from('club_news').select('id,title,event_date,description,image_url').eq('is_published',true).order('event_date',{ascending:true});
+    if(error){upcoming.textContent='Les actualités seront disponibles après la configuration du module.';errorBox.hidden=false;errorBox.textContent='Le service des actualités est momentanément indisponible.';return;}
+    const items=data||[],future=items.filter(item=>item.event_date>=todayKey),past=items.filter(item=>item.event_date<todayKey).sort((a,b)=>b.event_date.localeCompare(a.event_date));
+    upcoming.replaceChildren();
+    if(future.length)future.forEach(item=>upcoming.append(card(item)));
+    else{const empty=document.createElement('p');empty.className='news-empty';empty.textContent='Aucun événement annoncé pour le moment. Revenez bientôt !';upcoming.append(empty);}
+    if(past.length){archiveSection.hidden=false;past.forEach(item=>archive.append(card(item)));}
+  })();
+  </script>
 </body>
 </html>
