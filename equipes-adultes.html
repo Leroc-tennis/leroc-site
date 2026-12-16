@@ -27,12 +27,12 @@
  seasons.forEach((season,index)=>{
   const panel=document.createElement('section');panel.className='teams-panel';panel.id='panel-'+season.toLowerCase();panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+season.toLowerCase());if(index)panel.hidden=true;
   groups.forEach(category=>{
-   const selected=teams.filter(t=>t.category===category && entries.some(e=>e.team_id===t.id&&e.season===season));
+   const selected=teams.filter(t=>t.category===category && entries.some(e=>e.team_id===t.id&&e.season===season&&e.is_active!==false));
    if(!selected.length)return;
    const section=document.createElement('section');section.className='team-category';const heading=document.createElement('h2');heading.textContent=category;section.append(heading);
    const grid=document.createElement('div');grid.className='team-grid';
    selected.forEach(team=>{
-    const data=entries.find(e=>e.team_id===team.id&&e.season===season);const card=document.createElement('article');card.className='team-card';
+    const data=entries.find(e=>e.team_id===team.id&&e.season===season&&e.is_active!==false);const card=document.createElement('article');card.className='team-card';
     if(data.group_photo_url){const img=document.createElement('img');img.className='team-group-photo';img.src=data.group_photo_url;img.alt='Photo de groupe — '+team.name+' — '+season;card.append(img);}
     const body=document.createElement('div');body.className='team-card-body';const title=document.createElement('h3');title.textContent=team.name;body.append(title);
     if(data.captain){const p=document.createElement('p');p.className='team-meta';p.textContent='Capitaine : '+data.captain;body.append(p);}
