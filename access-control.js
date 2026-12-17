@@ -16,6 +16,7 @@
     "documents-reglementaires.html": "administration-club",
     "enseignants-dirigeants.html": "administration-club",
     "competitions.html": "competitions",
+    "tournois.html": "competitions",
     "actualites.html": "actualites",
     "partenaires.html": "partenaires",
     "plus.html": "plus",
