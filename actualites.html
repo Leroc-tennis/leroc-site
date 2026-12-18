@@ -19,6 +19,7 @@
     .news-copy{display:flex;flex-direction:column;justify-content:center;padding:30px 34px}
     .news-copy h3{font:800 25px/1.25 Manrope,sans-serif;margin:0 0 14px;color:#211d1d}
     .news-date{display:inline-block;width:fit-content;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:capitalize;color:#fff;background:var(--red);padding:8px 12px;border-radius:3px;margin:0 0 18px}
+    .news-cancelled{display:inline-block;width:fit-content;margin:0 0 16px;padding:10px 14px;border:1px solid #b5122b;border-left:5px solid #b5122b;border-radius:5px;background:#fff2f3;color:#a20e25;font-size:15px;font-weight:900;letter-spacing:.02em}
     .news-description{font-size:16px;line-height:1.75;color:var(--muted);white-space:pre-line;margin:0}
     .news-empty{padding:24px;border:1px dashed #d9d2ce;border-radius:8px;color:var(--muted);background:#faf9f7}
     .news-error{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);color:var(--muted)}
@@ -77,6 +78,7 @@
       const title=document.createElement('h3');title.textContent=item.title;
       const date=document.createElement('p');date.className='news-date';date.textContent=formatDate(item.event_date);
       copy.append(title,date);
+      if(item.title.toLocaleLowerCase('fr').includes('noël')&&item.title.toLocaleLowerCase('fr').includes('tennis')){const status=document.createElement('p');status.className='news-cancelled';status.textContent='ANNULÉ — décalé en janvier';copy.append(status);}
       if(item.description){const desc=document.createElement('p');desc.className='news-description';desc.textContent=item.description;copy.append(desc);}
       article.append(link,copy);return article;
     }
