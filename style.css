@@ -91,3 +91,8 @@ body main>.page-hero.competitions-hero{
     padding:52px 24px!important;
   }
 }
+
+/* Déplacer légèrement le repère LEROC — Tennis vers le haut et la gauche */
+body main>.page-hero.competitions-hero>.eyebrow{
+  transform:translate(-12px,-12px);
+}
