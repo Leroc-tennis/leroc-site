@@ -92,7 +92,6 @@ body main>.page-hero.competitions-hero{
   }
 }
 
-/* Déplacer légèrement le repère LEROC — Tennis vers le haut et la gauche */
-body main>.page-hero.competitions-hero>.eyebrow{
-  transform:translate(-12px,-12px);
-}
+/* Placer le repère LEROC — Tennis dans l'angle supérieur gauche du bandeau */
+body main>.page-hero.competitions-hero{position:relative!important}
+body main>.page-hero.competitions-hero>.eyebrow{position:absolute!important;top:22px!important;left:clamp(24px,5vw,72px)!important;margin:0!important;transform:none!important}
