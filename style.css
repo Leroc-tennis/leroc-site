@@ -65,27 +65,29 @@ a.club-page-card:hover{border-color:var(--red);box-shadow:0 10px 28px #2222220c}
 }
 
 
-/* Rubriques Compétitions : photo Supporters dans le bandeau, fond blanc partout ailleurs */
-body:has(.competitions-hero) main{background:#fff!important;background-image:none!important}
-body:has(.competitions-hero) main>section:not(.competitions-hero){background:#fff!important}
-.competitions-hero{
+/* Compétitions : traitement strictement identique du bandeau sur toutes les pages */
+body:has(.competitions-hero) main{
+  background:#fff!important;
+  background-image:none!important;
+}
+body:has(.competitions-hero) main>section:not(.competitions-hero){
+  background:#fff!important;
+}
+body main>.page-hero.competitions-hero{
   color:#fff!important;
-  background:linear-gradient(90deg,rgba(25,18,20,.58),rgba(25,18,20,.16)),url('images/Supporters.JPG') center 46%/cover no-repeat!important;
+  background-color:#fff!important;
+  background-image:linear-gradient(90deg,rgba(20,15,16,.22),rgba(20,15,16,.06)),url('images/Supporters.JPG')!important;
+  background-position:center 46%!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
   min-height:360px;
   padding:82px clamp(24px,10vw,150px)!important;
 }
 .competitions-hero .eyebrow{color:#ffe0e4!important}
 .competitions-hero p:last-child{color:#fff!important}
-@media(max-width:850px){.competitions-hero{min-height:290px;padding:52px 24px!important}}
-
-
-/* Ajustement final des bandeaux Compétitions : photo plus lumineuse et bien visible */
-body main > .page-hero.competitions-hero{
-  background-color:#fff!important;
-  background-image:linear-gradient(90deg,rgba(20,15,16,.28),rgba(20,15,16,.04)),url('images/Supporters.JPG')!important;
-  background-position:center 46%!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
+@media(max-width:850px){
+  body main>.page-hero.competitions-hero{
+    min-height:290px;
+    padding:52px 24px!important;
+  }
 }
-body:has(.competitions-hero) main{background:#fff!important;background-image:none!important}
-body:has(.competitions-hero) main>section:not(.competitions-hero){background:#fff!important}
