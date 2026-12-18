@@ -55,3 +55,11 @@ a.club-page-card:hover{border-color:var(--red);box-shadow:0 10px 28px #2222220c}
   .club-page-card{background:#fff!important;backdrop-filter:none!important}
   .club-page-card.locked-card{background:#f8f7f5!important}
 }
+
+/* Même bandeau photo pour toutes les sous-rubriques de Le club, sur ordinateur */
+@media(min-width:851px){
+  .le-club-subpage-hero{
+    background:linear-gradient(90deg,rgba(35,18,20,.62),rgba(35,18,20,.16)),url('images/Couchersoleil.JPG') center 48%/cover no-repeat!important;
+    min-height:360px;
+  }
+}
