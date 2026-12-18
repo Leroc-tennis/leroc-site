@@ -95,3 +95,17 @@ body main>.page-hero.competitions-hero{
 /* Placer le repère LEROC — Tennis dans l'angle supérieur gauche du bandeau */
 body main>.page-hero.competitions-hero{position:relative!important}
 body main>.page-hero.competitions-hero>.eyebrow{position:absolute!important;top:22px!important;left:clamp(24px,5vw,72px)!important;margin:0!important;transform:none!important}
+
+
+/* Photographies du club */
+.club-photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0}
+.club-photo{margin:0;overflow:hidden;border-radius:4px;background:#f7f6f3;border:1px solid var(--line)}
+.club-photo img{display:block;width:100%;height:220px;object-fit:cover}
+.club-photo figcaption{padding:10px 13px;font-size:13px;font-weight:600;color:#555}
+.photo-preview{padding:54px clamp(24px,10vw,150px);background:#f7f6f3}
+.photo-preview h2{font:800 clamp(26px,3vw,34px) Manrope,sans-serif;margin:4px 0 12px}
+.photo-preview>p{color:var(--muted);max-width:680px}
+.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.photo-gallery .club-photo img{height:250px}
+@media(max-width:700px){.club-photo-strip,.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.club-photo img,.photo-gallery .club-photo img{height:160px}.club-photo figcaption{font-size:12px;padding:8px}}
+@media(max-width:420px){.photo-gallery{grid-template-columns:1fr}.photo-gallery .club-photo img{height:220px}}
