@@ -23,3 +23,6 @@ a.club-page-card:hover{border-color:var(--red);box-shadow:0 10px 28px #2222220c}
   .le-club-hero{background:linear-gradient(115deg,#751326,#b5122b)!important;min-height:0;height:auto;aspect-ratio:auto;padding:64px clamp(24px,10vw,150px)}
   .club-intro{background:transparent}
 }
+
+/* Photo plus visible sur ordinateur pour la page Le club */
+@media(min-width:851px){main{background-image:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.52)),url('images/Couchersoleil.JPG')}}
