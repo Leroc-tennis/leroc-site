@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-18T07:06:39.808304+00:00",
+  "updated_at": "2026-12-18T12:58:52.676914+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Open d’Australie : pas de wild card pour Nick Kyrgios, la porte reste ouverte pour Serena Wiliams",
+      "summary": "Les organisateurs ont toutefois laissé une invitation disponible dans le tableau féminin, ce qui laisse la porte ouverte...",
+      "url": "https://www.rtbf.be/article/open-d-australie-pas-de-wild-card-pour-nick-kyrgios-la-porte-reste-ouverte-pour-serena-wiliams-11832084",
+      "source": "RTBF",
+      "published_at": "2026-12-18T07:23:31+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/2/a/a/27da1b08c039980830a0bd3cd22f0784.jpg"
+    },
     {
       "title": "\"Mon meilleur niveau toutes les semaines\" : en 2027, Raphaël Collignon veut de la régularité",
       "summary": "À bientôt 25 ans, Raphaël Collignon tire un bilan positif de sa 6e saison sur le circuit professionnel. \"J'ai vraiment eu...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-01T22:02:53+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/e/e/3/29fca8288a69fe3868435ba833e5e857.jpg"
-    },
-    {
-      "title": "L'Italie domine l'Espagne de Carlos Alcaraz et remporte la Coupe Davis pour la quatrième année d'affilée",
-      "summary": "Lorenzo Musetti, Flavio Cobolli et Andrea Vavassori ont participé au succès italien à domicile, dimanche, sur le score de 2-1.",
-      "url": "https://www.franceinfo.fr/sports/tennis/coupe-davis/l-italie-domine-l-espagne-de-carlos-alcaraz-et-remporte-la-coupe-davis-pour-la-quatrieme-annee-d-affilee_8306202.html#xtor=RSS-3-%5Bsports%2Ftennis%5D",
-      "source": "Franceinfo",
-      "published_at": "2026-11-29T22:19:04+00:00",
-      "image_url": "https://www.franceinfo.fr/pictures/qetWaxANwJoQK2WpicGCuHUC57E/0x0:6000x3375/432x243/filters:format(jpg)/2026/11/29/6b0ca12c458cf797404309.jpg"
     }
   ]
 }
