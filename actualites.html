@@ -6,23 +6,40 @@
   <meta name="theme-color" content="#b5122b">
   <meta name="description" content="Les actualités, affiches des soirées et animations du LEROC — Lesperon Raquette Onesse Club.">
   <title>Actualités — LEROC</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261218-news1">
   <style>
-    .news-wrap{max-width:1100px;margin:0 auto}
-    .news-intro{font-size:17px;line-height:1.75;color:var(--muted);max-width:850px}
-    .news-section{margin:34px 0}
-    .news-section h2{font:700 23px Manrope,sans-serif;margin:0 0 18px}
-    .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-    .news-item{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}
-    .news-poster{display:block;background:var(--cream);text-align:center}
-    .news-poster img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
-    .news-copy{padding:18px}
-    .news-copy h3{font:700 19px Manrope,sans-serif;margin:0 0 8px}
-    .news-date{font-size:13px;font-weight:700;color:var(--red);margin:0 0 10px}
-    .news-description{line-height:1.65;color:var(--muted);white-space:pre-line;margin:0}
-    .news-empty{padding:18px;border:1px dashed var(--line);color:var(--muted)}
+    .news-wrap{max-width:1120px;margin:0 auto}
+    .news-intro{font-size:16px;line-height:1.75;color:var(--muted);max-width:850px;margin:0 0 34px;padding:4px 0 4px 18px;border-left:3px solid var(--red)}
+    .news-section{margin:38px 0}
+    .news-section h2{font:800 24px Manrope,sans-serif;margin:0 0 20px;letter-spacing:-.02em}
+    .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+    .news-item{border:1px solid #e8e4e1;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 5px 20px rgba(30,20,20,.055);transition:transform .2s ease,box-shadow .2s ease}
+    .news-item:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(30,20,20,.10)}
+    .news-poster{display:flex;align-items:center;justify-content:center;min-height:220px;max-height:430px;padding:12px;background:#f7f5f2;text-align:center}
+    .news-poster img{display:block;width:100%;height:auto;max-height:405px;object-fit:contain}
+    .news-copy{padding:21px 22px 23px}
+    .news-copy h3{font:800 20px Manrope,sans-serif;line-height:1.3;margin:0 0 9px;color:var(--ink,#211d1d)}
+    .news-date{font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:capitalize;color:var(--red);margin:0 0 11px}
+    .news-description{font-size:15px;line-height:1.7;color:var(--muted);white-space:pre-line;margin:0}
+    .news-empty{grid-column:1/-1;padding:22px 24px;border:1px dashed #d9d2ce;border-radius:8px;color:var(--muted);background:#faf9f7}
     .news-error{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);color:var(--muted)}
-    .news-archive{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+    .news-archive{margin-top:54px;padding-top:32px;border-top:1px solid var(--line)}
+    .news-archive .news-item{box-shadow:none}
+    .news-archive .news-poster{min-height:160px;max-height:300px}
+    .news-archive .news-poster img{max-height:275px}
+    .news-archive .news-copy{padding:17px 19px}
+    .news-archive .news-copy h3{font-size:18px}
+    @media(max-width:700px){
+      .news-wrap{width:100%}
+      .news-intro{font-size:15px;margin-bottom:28px}
+      .news-section{margin:30px 0}
+      .news-section h2{font-size:22px}
+      .news-grid{grid-template-columns:1fr;gap:18px}
+      .news-poster{min-height:180px;max-height:390px;padding:10px}
+      .news-poster img{max-height:365px}
+      .news-copy{padding:18px}
+      .news-copy h3{font-size:19px}
+    }
   </style>
 </head>
 <body>
