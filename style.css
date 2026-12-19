@@ -158,3 +158,19 @@ body main>.photo-preview .club-photo img{height:250px}
 
 /* Accueil : même liseré rouge sur les trois raccourcis */
 body main>.quick-links>.quick-card{border-top:3px solid var(--red)}
+
+
+/* Pied de page : conserver l'identité LEROC et remplacer les mentions de droite par le logo */
+footer small{display:none!important}
+footer::after{
+  content:"";
+  display:block;
+  width:112px;
+  height:76px;
+  margin-left:auto;
+  flex:0 0 112px;
+  background:url("images/Logo2leroc.jpg") center/contain no-repeat;
+}
+@media(max-width:520px){
+  footer::after{width:88px;height:60px;flex-basis:88px}
+}
