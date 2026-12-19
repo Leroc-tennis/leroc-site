@@ -109,3 +109,32 @@ body main>.page-hero.competitions-hero>.eyebrow{position:absolute!important;top:
 .photo-gallery .club-photo img{height:250px}
 @media(max-width:700px){.club-photo-strip,.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.club-photo img,.photo-gallery .club-photo img{height:160px}.club-photo figcaption{font-size:12px;padding:8px}}
 @media(max-width:420px){.photo-gallery{grid-template-columns:1fr}.photo-gallery .club-photo img{height:220px}}
+
+/* Accueil : bandeau rouge réduit d'environ un tiers en hauteur */
+.hero{
+  min-height:293px;
+  padding-top:35px;
+  padding-bottom:35px;
+}
+.hero h1{
+  font-size:clamp(38px,5vw,54px);
+  margin:10px 0;
+}
+.hero-content>p:not(.eyebrow){
+  font-size:15px;
+}
+@media(max-width:850px){
+  .hero{
+    min-height:260px;
+    padding-top:30px;
+    padding-bottom:30px;
+  }
+}
+@media(max-width:520px){
+  .hero{
+    min-height:260px;
+    padding-top:30px;
+    padding-bottom:30px;
+  }
+}
+
