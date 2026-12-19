@@ -169,7 +169,7 @@ footer::after{
   height:76px;
   margin-left:auto;
   flex:0 0 112px;
-  background:url("images/Logo2leroc.jpg") center/contain no-repeat;
+  background:url("images/Logo3.PNG") center/contain no-repeat;
 }
 @media(max-width:520px){
   footer::after{width:88px;height:60px;flex-basis:88px}
