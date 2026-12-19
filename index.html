@@ -17,7 +17,7 @@
     </nav>
   </header>
   <main>
-    <section class="hero"><div class="hero-content"><p class="eyebrow">Depuis 1977 · Onesse-Laharie &amp; Lesperon</p><h1>Bienvenue au<br><span>LEROC</span></h1><p>Le tennis au cœur de notre territoire, dans un club convivial et ouvert à tous.</p><a class="button button-light" href="#club">Découvrir le club</a></div></section>
+    <section class="hero"><div class="hero-content"><p class="eyebrow">Depuis 1977 · Onesse-Laharie &amp; Lesperon</p><h1>Bienvenue au<br><span>LEROC</span></h1><p>Le tennis au cœur de notre territoire, dans un club convivial et ouvert à tous.</p><a class="button button-light" id="home-login" href="espace-adherents.html">Se connecter</a></div></section>
     <section class="quick-links" aria-label="Accès rapides">
       <a class="quick-card booking" href="https://tenup.fft.fr/club/59400074/reservations" target="_blank" rel="noopener"><span class="quick-label">Accès rapide</span><strong>Réserver un terrain</strong><span>Réservation via Ten’Up ↗</span></a>
       <a class="quick-card" href="competitions.html"><span class="quick-label">La vie sportive</span><strong>Prochaines compétitions</strong><span>Retrouvez les compétitions du LEROC →</span></a>
@@ -33,4 +33,38 @@
   <script src="supabase-config.js"></script>
   <script src="access-control.js?v=20261210"></script>
   <script src="script.js?v=20261214-stats"></script>
+  <script>
+    (function () {
+      const loginButton = document.getElementById('home-login');
+      if (!loginButton || !window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) return;
+      const client = window.supabase.createClient(
+        window.LEROC_SUPABASE_URL,
+        window.LEROC_SUPABASE_PUBLISHABLE_KEY,
+        { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
+      );
+      async function updateLoginVisibility(session) {
+        if (!session) {
+          loginButton.hidden = false;
+          return;
+        }
+        const { data: profile, error } = await client
+          .from('profiles')
+          .select('status')
+          .eq('id', session.user.id)
+          .single();
+        loginButton.hidden = !error && profile && profile.status === 'approved';
+      }
+      client.auth.getSession().then(({ data, error }) => {
+        if (!error) updateLoginVisibility(data.session);
+      });
+      client.auth.onAuthStateChange((_event, session) => {
+        updateLoginVisibility(session);
+      });
+      window.addEventListener('pageshow', () => {
+        client.auth.getSession().then(({ data, error }) => {
+          if (!error) updateLoginVisibility(data.session);
+        });
+      });
+    })();
+  </script>
 </body></html>
