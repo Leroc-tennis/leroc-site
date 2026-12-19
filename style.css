@@ -138,3 +138,8 @@ body main>.page-hero.competitions-hero>.eyebrow{position:absolute!important;top:
   }
 }
 
+
+
+/* Accueil : rapprocher la présentation du club de la section photos */
+body main>#club.content-section{padding-bottom:26px}
+body main>.photo-preview{padding-top:28px}
