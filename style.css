@@ -143,3 +143,14 @@ body main>.page-hero.competitions-hero>.eyebrow{position:absolute!important;top:
 /* Accueil : rapprocher la présentation du club de la section photos */
 body main>#club.content-section{padding-bottom:26px}
 body main>.photo-preview{padding-top:28px}
+
+
+/* Accueil : photos légèrement agrandies */
+body main>.photo-preview{
+  padding-left:clamp(24px,7vw,110px);
+  padding-right:clamp(24px,7vw,110px);
+}
+body main>.photo-preview .club-photo img{height:250px}
+@media(max-width:700px){
+  body main>.photo-preview .club-photo img{height:180px}
+}
