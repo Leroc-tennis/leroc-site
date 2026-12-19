@@ -154,3 +154,7 @@ body main>.photo-preview .club-photo img{height:250px}
 @media(max-width:700px){
   body main>.photo-preview .club-photo img{height:180px}
 }
+
+
+/* Accueil : même liseré rouge sur les trois raccourcis */
+body main>.quick-links>.quick-card{border-top:3px solid var(--red)}
