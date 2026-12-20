@@ -46,13 +46,6 @@
       <p class="galaxie-intro">Galaxie Tennis est le programme de la Fédération Française de Tennis destiné aux jeunes enfants. Le principe est simple : adapter progressivement le terrain, la balle et le matériel aux capacités de l’enfant pour lui permettre de jouer et de réussir dès ses premières séances.</p>
 
       <div class="galaxie-section">
-        <h2>L’univers officiel Galaxie Tennis</h2>
-        <p>La Fédération Française de Tennis met à disposition des clubs la campagne officielle de rentrée 2026-2027, avec ses visuels « en civil » et « super-héros », ainsi que des supports de communication personnalisables.</p>
-        <p><a class="text-link" href="https://monkitcomm.fft.fr/campagne-rentree/" target="_blank" rel="noopener noreferrer">Consulter la campagne officielle Galaxie Tennis sur Mon Kit Com FFT ↗</a></p>
-        <p>Pour découvrir la présentation de cette campagne et son univers, retrouvez également <a class="text-link" href="https://www.fft.fr/actualites/campagne-rentree-galaxie-tennis-enfants-tennis-nouveau" target="_blank" rel="noopener noreferrer">l’article officiel de la FFT ↗</a>.</p>
-      </div>
-
-      <div class="galaxie-section">
         <h2>Cinq couleurs pour progresser</h2>
         <p>Le parcours comporte cinq niveaux. Chaque couleur correspond à des conditions de jeu adaptées. L’enfant découvre peu à peu des terrains plus grands et des balles qui se rapprochent du tennis traditionnel.</p>
         <div class="galaxie-levels">
@@ -134,10 +127,10 @@
     setText(one('.galaxie-intro'),'intro');
     const sections=all('.galaxie-section');
     if(sections[0]){setText(sections[0].querySelectorAll('p')[0],'campaign_text');setLink(sections[0].querySelectorAll('a')[0],'campaign_url','campaign_label');if(d.article_url)sections[0].querySelectorAll('a')[1].href=d.article_url;}
-    if(sections[1]){setText(sections[1].querySelector('p'),'levels_intro');const keys=['level_white','level_purple','level_red','level_orange','level_green'];sections[1].querySelectorAll('.galaxie-level p').forEach((el,i)=>setText(el,keys[i]));setText(sections[1].querySelector('.galaxie-note'),'progress_note');}
-    if(sections[2]){setText(sections[2].querySelector('p'),'meetings_intro');const items=sections[2].querySelectorAll('li');const keys=['meeting_club','meeting_events','meeting_tournaments'];items.forEach((li,i)=>{const strong=li.querySelector('strong');const key=keys[i];if(d[key]){li.textContent='';if(strong)li.appendChild(strong);li.append(document.createTextNode(' '+d[key]));}});setText(sections[2].querySelectorAll('p')[1],'meetings_note');}
-    if(sections[3]){const p=sections[3].querySelectorAll('p');setText(p[0],'parents_intro');sections[3].querySelectorAll('li').forEach((li,i)=>setText(li,['parent_tip_1','parent_tip_2','parent_tip_3'][i]));setText(p[1],'parents_pdf_intro');setLink(p[2]&&p[2].querySelector('a'),'parents_pdf_url','parents_pdf_label');}
-    if(sections[4]){const p=sections[4].querySelectorAll('p');setText(p[0],'family_intro');const links=sections[4].querySelectorAll('.galaxie-links a');if(d.league_url)links[0].href=d.league_url;if(d.committee_url)links[1].href=d.committee_url;setText(p[1],'calendar_intro');const docs=sections[4].querySelectorAll('.galaxie-documents a');['calendar_red_url','calendar_orange_url','calendar_green_url'].forEach((key,i)=>{if(d[key])docs[i].href=d[key];});}
+    if(sections[0]){setText(sections[0].querySelector('p'),'levels_intro');const keys=['level_white','level_purple','level_red','level_orange','level_green'];sections[0].querySelectorAll('.galaxie-level p').forEach((el,i)=>setText(el,keys[i]));setText(sections[0].querySelector('.galaxie-note'),'progress_note');}
+    if(sections[1]){setText(sections[1].querySelector('p'),'meetings_intro');const items=sections[1].querySelectorAll('li');const keys=['meeting_club','meeting_events','meeting_tournaments'];items.forEach((li,i)=>{const strong=li.querySelector('strong');const key=keys[i];if(d[key]){li.textContent='';if(strong)li.appendChild(strong);li.append(document.createTextNode(' '+d[key]));}});setText(sections[1].querySelectorAll('p')[1],'meetings_note');}
+    if(sections[2]){const p=sections[2].querySelectorAll('p');setText(p[0],'parents_intro');sections[2].querySelectorAll('li').forEach((li,i)=>setText(li,['parent_tip_1','parent_tip_2','parent_tip_3'][i]));setText(p[1],'parents_pdf_intro');setLink(p[2]&&p[2].querySelector('a'),'parents_pdf_url','parents_pdf_label');}
+    if(sections[3]){const p=sections[3].querySelectorAll('p');setText(p[0],'family_intro');const links=sections[3].querySelectorAll('.galaxie-links a');if(d.league_url)links[0].href=d.league_url;if(d.committee_url)links[1].href=d.committee_url;setText(p[1],'calendar_intro');const docs=sections[3].querySelectorAll('.galaxie-documents a');['calendar_red_url','calendar_orange_url','calendar_green_url'].forEach((key,i)=>{if(d[key])docs[i].href=d[key];});}
   })();
   </script>
   <script src="script.js"></script>
