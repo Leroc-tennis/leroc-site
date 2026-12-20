@@ -22,7 +22,14 @@
     .galaxie-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
     .galaxie-links a{color:var(--red);font-weight:700}
     .galaxie-back{margin-top:34px}
-    .galaxie-parent-pdf{font-size:inherit;font-weight:700;font-family:inherit;line-height:inherit;color:var(--red)}
+    .galaxie-parent-button{display:flex;align-items:center;gap:18px;max-width:680px;margin:20px 0;padding:16px 20px;background:linear-gradient(115deg,#fff 0%,#f2f6ff 100%);border:2px solid #1b3f85;border-radius:12px;box-shadow:0 7px 18px rgba(27,63,133,.13);text-decoration:none!important;color:#1b3f85!important;transition:transform .18s ease,box-shadow .18s ease}
+    .galaxie-parent-button:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(27,63,133,.2)}
+    .galaxie-parent-button img{width:112px;height:auto;max-height:82px;object-fit:contain;flex:0 0 auto}
+    .galaxie-parent-button span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1}
+    .galaxie-parent-button strong{font:800 17px Manrope,sans-serif;line-height:1.35;color:#1b3f85}
+    .galaxie-parent-button small{font-size:13px;color:#53627e}
+    .galaxie-parent-arrow{font-size:26px;font-weight:800;color:#1b3f85}
+    @media(max-width:560px){.galaxie-parent-button{gap:12px;padding:13px}.galaxie-parent-button img{width:82px}.galaxie-parent-button strong{font-size:15px}.galaxie-parent-button small{font-size:12px}}
     .galaxie-documents{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
     .galaxie-documents .galaxie-note{margin:0;color:#fff;border-left:0;border-radius:5px;padding:20px}
     .galaxie-documents .galaxie-note:nth-child(1){background:#b5122b}
@@ -78,7 +85,11 @@
           <li>Échanger avec l’enseignant si vous avez une question sur le niveau ou les rencontres proposées.</li>
         </ul>
         <p>Pour approfondir le sujet, retrouvez le document de la Fédération Française de Tennis consacré à l’accompagnement des enfants par leurs parents :</p>
-        <p><a class="text-link galaxie-parent-pdf" href="https://www.liguehautsdefrancetennis.fr/app/uploads/2025/02/FF24-173_FEiDEiRAL_PPT_Galaxie_Tennis_DTN_Role_Parents_V6-1-1_compressed-1.pdf" target="_blank" rel="noopener noreferrer">Savoir accompagner son enfant au sein de l’univers tennis (PDF) ↗</a></p>
+        <a class="galaxie-parent-button" href="https://www.liguehautsdefrancetennis.fr/app/uploads/2025/02/FF24-173_FEiDEiRAL_PPT_Galaxie_Tennis_DTN_Role_Parents_V6-1-1_compressed-1.pdf" target="_blank" rel="noopener noreferrer">
+          <img src="https://images.prismic.io/fft-nouvelle-caledonie/u54F9lswc7yW-Bv7_01_FFT_GT_LOGO_RVB.png?auto=format%2Ccompress%3Fauto%3Dcompress%2Cformat" alt="Logo Galaxie Tennis">
+          <span><strong>Accompagner son enfant dans l’univers Galaxie Tennis</strong><small>Le guide des parents · Fédération Française de Tennis</small></span>
+          <span class="galaxie-parent-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <div class="galaxie-section">
