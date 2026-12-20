@@ -13,5 +13,6 @@ insert into public.club_directory_entries
 (slug, section_type, title, name, display_order, is_active)
 values
 ('enseignant-jeremie-braida','enseignant','Diplôme d’État','Jérémie Braïda',1,true),
-('enseignant-eliot-ducout','enseignant','CQP','Eliot Ducout',2,true)
+('enseignant-eliot-ducout','enseignant','CQP','Eliot Ducout',2,true),
+('benevoles-isa-thierry','enseignant','Bénévoles','Isa et Thierry',3,true)
 on conflict (slug) do nothing;
