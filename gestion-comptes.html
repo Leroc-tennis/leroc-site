@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css?v=20261219-rougeglobal">
   <style>
     .admin-wrap{max-width:1100px;margin:0 auto}
-    .admin-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+    .admin-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}.admin-alert{padding:16px 18px;margin:18px 0;background:#fff0f1;border:2px solid #b5122b;color:#7f1727;font-weight:700;border-radius:4px}.admin-role{font-size:12px;color:var(--muted);margin:6px 0 0}.admin-actions button.selected{background:#f3f0ed;border-color:var(--red);color:var(--red)}
     .admin-module{border:1px solid var(--line);border-radius:4px;padding:20px;margin:18px 0;background:#fff}
     .admin-module h2{margin:0 0 8px;font:700 21px Manrope,sans-serif}
     .admin-module-intro{margin:0 0 16px;color:var(--muted)}
@@ -44,6 +44,7 @@
       <div class="admin-wrap">
         <p id="admin-message" class="admin-notice" role="status" aria-live="polite">Vérification de vos droits…</p>
         <div id="admin-panel" hidden>
+          <div id="pending-alert" class="admin-alert" role="alert" aria-live="assertive" hidden></div>
           <section class="admin-module">
             <p class="eyebrow">Comptes LEROC</p>
             <h2>Liste des utilisateurs</h2>
@@ -65,6 +66,8 @@
       const list = document.getElementById('admin-list');
       const adminPanel = document.getElementById('admin-panel');
       const labels = { pending: 'En attente', approved: 'Validé', rejected: 'Refusé', disabled: 'Désactivé' };
+      const roleLabels = { member: 'Adhérent', ca: 'CA', admin: 'Administrateur' };
+      const pendingAlert = document.getElementById('pending-alert');
 
       if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) {
         message.textContent = "Le service d’administration est indisponible pour le moment.";
@@ -115,6 +118,11 @@
           return;
         }
 
+        const pendingCount = profiles.filter(profile => profile.status === 'pending').length;
+        pendingAlert.hidden = pendingCount === 0;
+        pendingAlert.textContent = pendingCount === 1
+          ? '⚠ Nouvelle demande d’adhésion en attente de traitement.'
+          : '⚠ ' + pendingCount + ' demandes d’adhésion sont en attente de traitement.';
         message.textContent = profiles.length + " compte(s) trouvé(s).";
         profiles.forEach(profile => {
           const card = document.createElement('article');
@@ -125,11 +133,15 @@
           name.textContent = [profile.first_name, profile.last_name].filter(Boolean).join(' ') || 'Nom non renseigné';
           const details = document.createElement('p');
           details.className = 'admin-meta';
-          details.textContent = 'Téléphone : ' + (profile.phone || 'non renseigné') + ' · ' + (profile.role === 'admin' ? 'Administrateur' : 'Adhérent');
+          details.textContent = 'Téléphone : ' + (profile.phone || 'non renseigné') + ' · ' + (roleLabels[profile.role] || 'Adhérent');
           const status = document.createElement('p');
           status.className = 'admin-status';
           status.textContent = 'Statut : ' + (labels[profile.status] || profile.status);
           info.append(name, details, status);
+          const roleLine = document.createElement('p');
+          roleLine.className = 'admin-role';
+          roleLine.textContent = 'Droits : ' + (roleLabels[profile.role] || profile.role || 'Adhérent');
+          info.append(roleLine);
 
           const actions = document.createElement('div');
           actions.className = 'admin-actions';
@@ -155,9 +167,48 @@
                 return;
               }
               await loadProfiles();
+      // Actualise les demandes même si l'administration reste ouverte.
+      window.setInterval(loadProfiles, 30000);
+      if (client.channel) {
+        client.channel('leroc-demandes-adhesion')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, loadProfiles)
+          .subscribe();
+      }
             });
             actions.append(button);
           };
+
+          // Le rôle ne peut être modifié que pour un compte déjà validé.
+          if (profile.status === 'approved') {
+            const roleActions = document.createElement('div');
+            roleActions.className = 'admin-actions';
+            Object.entries(roleLabels).forEach(([role, label]) => {
+              const roleButton = document.createElement('button');
+              roleButton.type = 'button';
+              roleButton.textContent = label;
+              if (profile.role === role) {
+                roleButton.classList.add('selected');
+                roleButton.setAttribute('aria-pressed', 'true');
+              }
+              if (profile.id === currentUserId && role !== 'admin') {
+                roleButton.disabled = true;
+                roleButton.title = 'Vous ne pouvez pas retirer votre propre rôle administrateur.';
+              }
+              roleButton.addEventListener('click', async () => {
+                if (profile.role === role) return;
+                roleButton.disabled = true;
+                const { error: roleError } = await client.from('profiles').update({ role }).eq('id', profile.id);
+                if (roleError) {
+                  message.textContent = "Le changement de rôle a échoué. Vérifiez que le script supabase-statut-ca-alertes.sql a bien été exécuté dans Supabase.";
+                  roleButton.disabled = false;
+                  return;
+                }
+                await loadProfiles();
+              });
+              roleActions.append(roleButton);
+            });
+            actions.append(roleActions);
+          }
 
           if (profile.status !== 'approved') addAction('Valider', 'approved', true);
           if (profile.status !== 'rejected') addAction('Refuser', 'rejected', false);
