@@ -35,11 +35,7 @@
     <section class="content-section">
       <div class="section-heading"><p class="eyebrow">À nos côtés</p><h2>Nos partenaires</h2></div>
       <p class="intro partners-intro">Retrouvez ici les partenaires qui contribuent au développement du tennis et aux projets du LEROC. Chaque partenaire pourra disposer d’une présentation avec son logo, son activité et ses coordonnées.</p>
-      <div class="partners-grid" aria-label="Emplacements des partenaires à compléter">
-        <div class="partner-empty"><strong>Partenaire à ajouter</strong><span>Logo · activité · coordonnées</span></div>
-        <div class="partner-empty"><strong>Partenaire à ajouter</strong><span>Logo · activité · coordonnées</span></div>
-        <div class="partner-empty"><strong>Partenaire à ajouter</strong><span>Logo · activité · coordonnées</span></div>
-      </div>
+      <div id="partners-grid" class="partners-grid" aria-live="polite"><p class="partner-empty">Chargement des partenaires…</p></div>
     </section>
 
     <section class="content-section" style="background:var(--cream)">
@@ -64,5 +60,25 @@
   <script src="supabase-config.js?v=20261220-partenaires"></script>
   <script src="access-control.js?v=20261220-partenaires"></script>
   <script src="script.js?v=20261220-partenaires"></script>
+  <script>
+  (async function(){
+    const grid=document.getElementById('partners-grid');
+    if(!window.LEROC_SUPABASE_CLIENT){grid.textContent='Les informations des partenaires sont momentanément indisponibles.';return;}
+    const {data,error}=await window.LEROC_SUPABASE_CLIENT.from('club_partners').select('name,activity,description,website,logo_url').eq('is_published',true).order('sort_order',{ascending:true}).order('name',{ascending:true});
+    grid.replaceChildren();
+    if(error){grid.textContent='Les informations des partenaires sont momentanément indisponibles.';return;}
+    if(!data||!data.length){const empty=document.createElement('p');empty.className='partner-empty';empty.textContent='Les partenaires du LEROC seront présentés ici prochainement.';grid.append(empty);return;}
+    data.forEach(item=>{
+      const card=document.createElement('article');card.className='partner-panel';
+      if(item.logo_url){const img=document.createElement('img');img.src=item.logo_url;img.alt='Logo de '+item.name;img.loading='lazy';img.style.cssText='display:block;width:100%;max-width:220px;max-height:120px;object-fit:contain;margin:0 0 16px';card.append(img);}
+      const title=document.createElement('h3');title.textContent=item.name;card.append(title);
+      if(item.activity){const activity=document.createElement('p');activity.style.fontWeight='700';activity.textContent=item.activity;card.append(activity);}
+      if(item.description){const desc=document.createElement('p');desc.textContent=item.description;card.append(desc);}
+      if(item.website){try{const url=new URL(item.website);if(['http:','https:'].includes(url.protocol)){const link=document.createElement('a');link.className='text-link';link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Visiter le site internet ↗';card.append(link);}}catch(_){}}
+      grid.append(card);
+    });
+  })();
+  </script>
+
 </body>
 </html>
