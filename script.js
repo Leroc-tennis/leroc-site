@@ -30,19 +30,7 @@ if (signupForm && loginForm) {
     signupMessage.textContent = "Le service d'inscription n'est pas disponible pour le moment. Merci de réessayer plus tard.";
     loginMessage.textContent = "Le service de connexion n'est pas disponible pour le moment.";
   } else {
-    const client = window.supabase.createClient(
-      window.LEROC_SUPABASE_URL,
-      window.LEROC_SUPABASE_PUBLISHABLE_KEY,
-      {
-        auth: {
-          // Le site LEROC est un site statique côté navigateur (GitHub Pages).
-          // Le flux implicit est adapté à ce fonctionnement sans serveur ni échange PKCE.
-          flowType: 'implicit',
-          detectSessionInUrl: true,
-          persistSession: true
-        }
-      }
-    );
+    const client = window.LEROC_SUPABASE_CLIENT;
 
     const showProfileStatus = async (user) => {
       const { data: profile, error } = await client
