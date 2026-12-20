@@ -223,11 +223,7 @@ if (signupForm && loginForm) {
 (function () {
   if (!window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) return;
   try {
-    const client = window.supabase.createClient(
-      window.LEROC_SUPABASE_URL,
-      window.LEROC_SUPABASE_PUBLISHABLE_KEY,
-      { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
-    );
+    const client = window.LEROC_SUPABASE_CLIENT;
     const storageKey = 'leroc_analytics_visit';
     const now = Date.now();
     let visit = null;
