@@ -36,17 +36,14 @@
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Lesperon Raquette Onesse Club</small></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="access-control.js?v=20261220-restauration"></script>
-  <script src="script.js?v=20261220-restauration"></script>
+  <script src="access-control.js?v=20261220-sessionunique"></script>
+  <script src="script.js?v=20261220-sessionunique"></script>
   <script>
     (function () {
       const loginButton = document.getElementById('home-login');
       if (!loginButton || !window.supabase || !window.LEROC_SUPABASE_URL || !window.LEROC_SUPABASE_PUBLISHABLE_KEY) return;
-      const client = window.supabase.createClient(
-        window.LEROC_SUPABASE_URL,
-        window.LEROC_SUPABASE_PUBLISHABLE_KEY,
-        { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
-      );
+      const client = window.LEROC_SUPABASE_CLIENT;
+      if (!client) return;
       async function updateLoginVisibility(session) {
         if (!session) {
           loginButton.hidden = false;
@@ -60,20 +57,23 @@
         loginButton.hidden = !error && profile && profile.status === 'approved';
       }
       client.auth.getSession().then(({ data, error }) => {
-        if (!error) updateLoginVisibility(data.session);
+        if (!error) await updateLoginVisibility(data.session);
       });
       client.auth.onAuthStateChange((_event, session) => {
-        updateLoginVisibility(session);
+        // Laisser Supabase terminer sa transition Auth avant de relire le profil.
+        window.setTimeout(() => { updateLoginVisibility(session); }, 0);
       });
 
       // Alerte visible sur l'accueil du site uniquement pour un administrateur connecté.
       const pendingAlert = document.getElementById('home-pending-alert');
       async function refreshPendingRequests() {
-        const { data: currentSession } = await client.auth.getSession();
+        if (!pendingAlert) return;
+        const { data: currentSession, error: sessionError } = await client.auth.getSession();
+        if (sessionError) { pendingAlert.hidden = true; return; }
         if (!currentSession.session) { pendingAlert.hidden = true; return; }
-        const { data: profile } = await client.from('profiles').select('status,role')
+        const { data: profile, error: profileError } = await client.from('profiles').select('status,role')
           .eq('id', currentSession.session.user.id).single();
-        if (!profile || profile.status !== 'approved' || profile.role !== 'admin') {
+        if (profileError || !profile || profile.status !== 'approved' || profile.role !== 'admin') {
           pendingAlert.hidden = true; return;
         }
         const { data: requests, error } = await client.from('profiles').select('id').eq('status', 'pending');
@@ -92,8 +92,8 @@
           .subscribe();
       }
       // Afficher automatiquement sur l'accueil les dernières actualités publiées dans le module Actualités.\n      async function loadHomeNews() {\n        const list = document.getElementById('home-news-list');\n        if (!list) return;\n        const { data, error } = await client.from('club_news').select('id,title,event_date,description,image_url').eq('is_published', true).order('event_date', { ascending: true });\n        list.replaceChildren();\n        if (error) { const p=document.createElement('p'); p.className='home-news-empty'; p.textContent='Les actualités sont momentanément indisponibles.'; list.append(p); return; }\n        const items=data||[];\n        const today=new Date(); const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');\n        const future=items.filter(item=>item.event_date>=todayKey);\n        const past=items.filter(item=>item.event_date<todayKey).sort((a,b)=>b.event_date.localeCompare(a.event_date));\n        const selected=(future.length?future:past).slice(0,3);\n        if(!selected.length){const p=document.createElement('p');p.className='home-news-empty';p.textContent='Aucun événement annoncé pour le moment. Revenez bientôt !';list.append(p);return;}\n        selected.forEach(item=>{const card=document.createElement('a');card.className='home-news-card';card.href='actualites.html';const img=document.createElement('img');img.src=item.image_url;img.alt='Affiche de '+item.title;img.loading='lazy';const copy=document.createElement('div');copy.className='home-news-card-copy';const title=document.createElement('h3');title.textContent=item.title;const date=document.createElement('time');date.dateTime=item.event_date;date.textContent=new Date(item.event_date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});copy.append(title,date);if(item.description){const desc=document.createElement('p');desc.textContent=item.description;copy.append(desc);}card.append(img,copy);list.append(card);});\n      }\n      loadHomeNews();\n      if(client.channel){client.channel('leroc-actualites-accueil').on('postgres_changes',{event:'*',schema:'public',table:'club_news'},loadHomeNews).subscribe();}\n\n      window.addEventListener('pageshow', () => {
-        client.auth.getSession().then(({ data, error }) => {
-          if (!error) updateLoginVisibility(data.session);
+        client.auth.getSession().then(async ({ data, error }) => {
+          if (!error) await updateLoginVisibility(data.session);
         });
       });
     })();
