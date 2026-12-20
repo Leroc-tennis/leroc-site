@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-20T06:57:43.453367+00:00",
+  "updated_at": "2026-12-20T12:55:34.691929+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Stan Wawrinka, un dernier revers et puis s’en va",
+      "summary": "Le Suisse, âgé de 41 ans, avait convié ses fans et ses anciens adversaires et amis pour une cérémonie intitulée \"Un...",
+      "url": "https://www.rtbf.be/article/stan-wawrinka-un-dernier-revers-et-puis-s-en-va-11832886",
+      "source": "RTBF",
+      "published_at": "2026-12-20T07:30:22+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/f/1/8/062117a3672b9240f9acf05b4ac76aef.jpg"
+    },
     {
       "title": "Open d’Australie : pas de wild card pour Nick Kyrgios, la porte reste ouverte pour Serena Wiliams",
       "summary": "Les organisateurs ont toutefois laissé une invitation disponible dans le tableau féminin, ce qui laisse la porte ouverte...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-02T06:12:40+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/a/c/0/f3002ae92e036ee92ad7bea68d812f33.jpg"
-    },
-    {
-      "title": "Alexander Blockx nommé dans la catégorie des révélations de l'année par l'ATP",
-      "summary": "L'Anversois, 21 ans, 28e au classement mondial ATP, est sur la même ligne que l'Espagnol de 20 ans, Rafael Jodar, déjà...",
-      "url": "https://www.rtbf.be/article/alexander-blockx-nomme-dans-la-categorie-des-revelations-de-l-annee-par-l-atp-11823976",
-      "source": "RTBF",
-      "published_at": "2026-12-01T22:02:53+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/e/e/3/29fca8288a69fe3868435ba833e5e857.jpg"
     }
   ]
 }
