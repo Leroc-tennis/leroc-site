@@ -47,17 +47,10 @@
         window.LEROC_SUPABASE_PUBLISHABLE_KEY,
         { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
       );
-      async function updateLoginVisibility(session) {
-        if (!session) {
-          loginButton.hidden = false;
-          return;
-        }
-        const { data: profile, error } = await client
-          .from('profiles')
-          .select('status')
-          .eq('id', session.user.id)
-          .single();
-        loginButton.hidden = !error && profile && profile.status === 'approved';
+      function updateLoginVisibility(session) {
+        // La présence d'une session active suffit : un membre déjà connecté
+        // ne doit plus voir le bouton « Se connecter » sur l'accueil.
+        loginButton.hidden = Boolean(session);
       }
       client.auth.getSession().then(({ data, error }) => {
         if (!error) updateLoginVisibility(data.session);
