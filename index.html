@@ -56,7 +56,7 @@
           .single();
         loginButton.hidden = !error && profile && profile.status === 'approved';
       }
-      client.auth.getSession().then(({ data, error }) => {
+      client.auth.getSession().then(async ({ data, error }) => {
         if (!error) await updateLoginVisibility(data.session);
       });
       client.auth.onAuthStateChange((_event, session) => {
