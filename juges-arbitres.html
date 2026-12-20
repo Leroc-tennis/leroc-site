@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5122b">
+  <meta name="description" content="Les juges arbitres du LEROC : tournois et rencontres par équipes.">
+  <title>Nos Juges Arbitres — LEROC</title>
+  <link rel="stylesheet" href="style.css?v=20261218-9">
+  <style>
+    .ja-wrap{max-width:900px;margin:0 auto}
+    .ja-intro{max-width:760px;color:var(--muted);font-size:16px;line-height:1.7}
+    .ja-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;border-bottom:1px solid var(--line)}
+    .ja-tab{appearance:none;border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;background:#f7f7f7;color:var(--ink);padding:13px 22px;font:700 15px Manrope,sans-serif;cursor:pointer}
+    .ja-tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+    .ja-panel{padding:28px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);min-height:210px}
+    .ja-panel h2{font:700 22px Manrope,sans-serif;margin:0 0 18px}
+    .ja-names{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+    .ja-name{padding:10px 16px;background:var(--cream);border-left:3px solid var(--red);font-weight:700}
+    .ja-panel p{color:var(--muted);line-height:1.75;margin:0}
+    .ja-back{margin-top:28px}
+    @media(max-width:560px){.ja-tab{flex:1;padding:12px 10px;font-size:13px}.ja-panel{padding:20px}.ja-panel h2{font-size:19px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil LEROC"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a class="active" href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero le-club-subpage-hero">
+      <p class="eyebrow">Administration du club</p>
+      <h1>Nos Juges Arbitres</h1>
+      <p>Celles et ceux qui rendent possibles les compétitions et les rencontres du LEROC.</p>
+    </section>
+    <section class="content-section">
+      <div class="ja-wrap">
+        <p class="ja-intro">Le club peut compter sur l’engagement de bénévoles diplômés, indispensables au bon déroulement de ses compétitions.</p>
+        <div class="ja-tabs" role="tablist" aria-label="Types de juges arbitres">
+          <button class="ja-tab" id="tab-jat2" type="button" role="tab" aria-selected="true" aria-controls="panel-jat2">JAT2 – Juge Arbitre Tournois</button>
+          <button class="ja-tab" id="tab-jae" type="button" role="tab" aria-selected="false" aria-controls="panel-jae" tabindex="-1">JAE – Juge Arbitre Équipes</button>
+        </div>
+        <section class="ja-panel" id="panel-jat2" role="tabpanel" aria-labelledby="tab-jat2">
+          <h2>JAT2 – Juge Arbitre Tournois</h2>
+          <div class="ja-names">
+            <span class="ja-name">Mathilde</span>
+            <span class="ja-name">Christelle</span>
+            <span class="ja-name">Laetitia D.</span>
+          </div>
+          <p>Sans elles, les nombreux TMC et tournois du club ne pourraient pas avoir lieu. Un grand merci à elles pour leur engagement !</p>
+        </section>
+        <section class="ja-panel" id="panel-jae" role="tabpanel" aria-labelledby="tab-jae" hidden>
+          <h2>JAE – Juge Arbitre Équipes</h2>
+          <p>Merci aux nombreux capitaines qui ont passé le diplôme et qui permettent au club de participer aux rencontres par équipes.</p>
+        </section>
+        <p class="ja-back"><a class="text-link" href="administration-club.html">← Retour à l’administration du club</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="access-control.js?v=20261214-commissions"></script>
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const tabs=[...document.querySelectorAll('.ja-tab')];
+      const panels=[...document.querySelectorAll('.ja-panel')];
+      function activate(tab){
+        tabs.forEach((item)=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;});
+        panels.forEach((panel)=>{panel.hidden=panel.id!==tab.getAttribute('aria-controls');});
+      }
+      tabs.forEach((tab,index)=>{
+        tab.addEventListener('click',()=>activate(tab));
+        tab.addEventListener('keydown',(event)=>{
+          if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+            event.preventDefault();
+            const next=tabs[(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+            activate(next);next.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
