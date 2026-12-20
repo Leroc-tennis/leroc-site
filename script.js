@@ -251,3 +251,52 @@ if (signupForm && loginForm) {
     console.warn('Suivi statistique LEROC indisponible.');
   }
 })();
+
+
+// Agrandissement des photos du site : le cadre reste ouvert jusqu'au prochain clic.
+(function () {
+  let viewer = null;
+  let enlargedImage = null;
+
+  function closeViewer() {
+    if (!viewer) return;
+    viewer.remove();
+    viewer = null;
+    enlargedImage = null;
+  }
+
+  function openViewer(img) {
+    viewer = document.createElement('div');
+    viewer.className = 'leroc-photo-viewer';
+    viewer.setAttribute('role', 'dialog');
+    viewer.setAttribute('aria-modal', 'true');
+    viewer.setAttribute('aria-label', 'Photo agrandie');
+
+    const frame = document.createElement('div');
+    frame.className = 'leroc-photo-viewer-frame';
+    enlargedImage = document.createElement('img');
+    enlargedImage.src = img.currentSrc || img.src;
+    enlargedImage.alt = img.alt || 'Photo du LEROC agrandie';
+    frame.appendChild(enlargedImage);
+    viewer.appendChild(frame);
+    document.body.appendChild(viewer);
+  }
+
+  document.addEventListener('click', function (event) {
+    if (viewer) {
+      // Le prochain clic, où qu'il soit sur la page, referme le cadre.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeViewer();
+      return;
+    }
+
+    const img = event.target.closest && event.target.closest('img');
+    if (!img || img.closest('.leroc-photo-viewer') || img.classList.contains('brand-mark')) return;
+    if (!img.currentSrc && !img.src) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openViewer(img);
+  }, true);
+})();
