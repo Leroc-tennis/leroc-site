@@ -7,9 +7,15 @@
   <meta name="description" content="Site officiel du LEROC — Lesperon Raquette Onesse Club.">
   <title>LEROC — Lesperon Raquette Onesse Club</title>
   <link rel="stylesheet" href="style.css?v=20261219-rougeglobal">
+  <style>
+    .home-pending-alert{position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:5;max-width:330px;padding:9px 14px;border:1px solid rgba(255,255,255,.75);border-radius:4px;background:#fff;color:#7f1727;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+    .site-header{position:relative}
+    @media(max-width:700px){.home-pending-alert{top:auto;bottom:8px;right:14px;transform:none;max-width:calc(100% - 28px);font-size:12px;padding:7px 10px}.site-header{padding-bottom:48px}}
+  </style>
 </head>
 <body>
   <header class="site-header">
+    <a id="home-pending-alert" class="home-pending-alert" href="gestion-comptes.html" role="status" aria-live="polite" hidden></a>
     <a class="brand" href="#" aria-label="Accueil LEROC"><span class="brand-mark" style="width:92px;height:92px;flex:0 0 92px;background-image:url('images/Logoleroc.JPG?v=4');background-size:190% auto">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
@@ -60,6 +66,32 @@
       client.auth.onAuthStateChange((_event, session) => {
         updateLoginVisibility(session);
       });
+
+      // Alerte visible sur l'accueil du site uniquement pour un administrateur connecté.
+      const pendingAlert = document.getElementById('home-pending-alert');
+      async function refreshPendingRequests() {
+        const { data: currentSession } = await client.auth.getSession();
+        if (!currentSession.session) { pendingAlert.hidden = true; return; }
+        const { data: profile } = await client.from('profiles').select('status,role')
+          .eq('id', currentSession.session.user.id).single();
+        if (!profile || profile.status !== 'approved' || profile.role !== 'admin') {
+          pendingAlert.hidden = true; return;
+        }
+        const { data: requests, error } = await client.from('profiles').select('id').eq('status', 'pending');
+        if (error) return;
+        const count = requests ? requests.length : 0;
+        pendingAlert.hidden = count === 0;
+        pendingAlert.textContent = count === 1
+          ? '⚠ 1 demande d’adhésion en attente · Voir'
+          : '⚠ ' + count + ' demandes d’adhésion en attente · Voir';
+      }
+      refreshPendingRequests();
+      window.setInterval(refreshPendingRequests, 30000);
+      if (client.channel) {
+        client.channel('leroc-alertes-adhesion-accueil-site')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, refreshPendingRequests)
+          .subscribe();
+      }
       window.addEventListener('pageshow', () => {
         client.auth.getSession().then(({ data, error }) => {
           if (!error) updateLoginVisibility(data.session);
