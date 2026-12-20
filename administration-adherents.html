@@ -10,6 +10,9 @@
   <style>
     .admin-wrap{max-width:1100px;margin:0 auto}
     .admin-notice{padding:14px 16px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+    .admin-pending-alert{position:absolute;top:20px;right:max(22px,calc((100vw - 1100px)/2));max-width:min(360px,calc(100% - 44px));padding:10px 15px;border:1px solid rgba(255,255,255,.7);border-radius:4px;background:#fff;color:#7f1727;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+    .page-hero{position:relative;padding-right:390px}
+    @media(max-width:700px){.page-hero{padding-right:22px;padding-top:68px}.admin-pending-alert{top:14px;left:20px;right:auto;max-width:calc(100% - 40px)}}
     .admin-module{border:1px solid var(--line);border-radius:4px;padding:20px;margin:18px 0;background:#fff}
     .admin-module h2{margin:0 0 8px;font:700 21px Manrope,sans-serif}
     .admin-module-intro{margin:0 0 16px;color:var(--muted)}
@@ -36,6 +39,7 @@
   </header>
   <main>
     <section class="page-hero">
+      <a id="admin-pending-alert" class="admin-pending-alert" href="gestion-comptes.html" role="status" aria-live="polite" hidden></a>
       <p class="eyebrow">Espace réservé aux administrateurs</p>
       <h1>Administration</h1>
       <p>Gérez les comptes adhérents, les accès au site et les équipes du LEROC.</p>
@@ -81,7 +85,30 @@
         message.textContent = "Accès refusé : cette page est réservée aux administrateurs validés du LEROC."; return;
       }
       adminPanel.hidden = false;
-      message.textContent = "Accès administrateur autorisé."; 
+      message.textContent = "Accès administrateur autorisé.";
+
+      // Signale les demandes en attente dès l'arrivée sur l'accueil de l'administration.
+      const pendingAlert = document.getElementById('admin-pending-alert');
+      async function refreshPendingRequests() {
+        const { data: pendingProfiles, error } = await client
+          .from('profiles')
+          .select('id')
+          .eq('status', 'pending');
+        if (error) return;
+        const count = pendingProfiles ? pendingProfiles.length : 0;
+        pendingAlert.hidden = count === 0;
+        pendingAlert.textContent = count === 1
+          ? '⚠ 1 demande d’adhésion en attente · Voir'
+          : '⚠ ' + count + ' demandes d’adhésion en attente · Voir';
+        pendingAlert.setAttribute('aria-label', count + ' demande(s) d’adhésion en attente. Ouvrir la gestion des comptes.');
+      }
+      await refreshPendingRequests();
+      window.setInterval(refreshPendingRequests, 30000);
+      if (client.channel) {
+        client.channel('leroc-alertes-adhesion-accueil')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, refreshPendingRequests)
+          .subscribe();
+      }
     })();
   </script>
   </body>
