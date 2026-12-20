@@ -5,7 +5,6 @@
 <meta name="description" content="Découvrez les enseignants et bénévoles du LEROC.">
 <title>Nos enseignants et dirigeants — LEROC</title><link rel="stylesheet" href="style.css?v=20261219-rougeglobal">
 <style>
-.people-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}.people-tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 18px;border-radius:4px;font:700 14px Manrope,sans-serif;cursor:pointer}.people-tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .people-wrap{max-width:1000px;margin:0 auto}.people-intro{max-width:760px;color:var(--muted);font-size:16px;line-height:1.7}
 .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
 .people-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:24px}
@@ -17,39 +16,24 @@
 <body>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="main-nav"><a href="index.html">Accueil</a><a class="active" href="le-club.html">Le club</a><a href="competitions.html">Compétitions</a><a href="actualites.html">Actualités</a><a href="partenaires.html">Partenaires</a><a href="plus.html">Plus</a></nav></header>
 <main><section class="page-hero le-club-subpage-hero"><p class="eyebrow">Le club</p><h1>Nos enseignants et dirigeants</h1><p>Les personnes qui transmettent leur passion du tennis et font vivre le LEROC.</p></section>
-<section class="content-section"><div class="people-wrap"><p class="people-intro">Retrouvez les enseignants du club ainsi que les bénévoles qui participent à son fonctionnement. Cette présentation évolue au fil des saisons et des engagements.</p><div class="people-tabs" role="tablist" aria-label="Les personnes du club"><button class="people-tab" id="tab-enseignants" type="button" role="tab" aria-selected="true" aria-controls="people-grid" data-panel="enseignants">Enseignants</button><button class="people-tab" id="tab-dirigeants" type="button" role="tab" aria-selected="false" aria-controls="people-grid" data-panel="dirigeants">Dirigeants</button><button class="people-tab" id="tab-benevoles" type="button" role="tab" aria-selected="false" aria-controls="people-grid" data-panel="benevoles">Bénévoles</button></div><div id="people-grid" class="people-grid" aria-live="polite"></div><p id="people-message" class="people-empty">Chargement des informations…</p><p class="people-back"><a href="le-club.html">← Retour à la rubrique Le club</a></p></div></section></main>
+<section class="content-section"><div class="people-wrap"><p class="people-intro">Retrouvez les enseignants du club ainsi que les bénévoles qui participent à son fonctionnement. Cette présentation évolue au fil des saisons et des engagements.</p><div id="people-grid" class="people-grid" aria-live="polite"></div><p id="people-message" class="people-empty">Chargement des informations…</p><p class="people-back"><a href="le-club.html">← Retour à la rubrique Le club</a></p></div></section></main>
 <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="access-control.js?v=20261214-enseignants"></script><script src="script.js"></script>
 <script>
 (async function(){
  const grid=document.getElementById('people-grid'),message=document.getElementById('people-message');
- const tabs=[...document.querySelectorAll('.people-tab')];
- let groups={enseignants:[],dirigeants:[],benevoles:[]};
- function showGroup(key){
-   tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.panel===key)));
-   grid.replaceChildren();
-   const rows=groups[key]||[];
-   if(!rows.length){message.hidden=false;message.textContent=key==='benevoles'?'Les bénévoles du club seront présentés ici prochainement.':'Les informations seront prochainement disponibles.';return;}
-   message.hidden=true;
-   rows.forEach(item=>{
-     const card=document.createElement('article');card.className='people-card';
-     const label=document.createElement('p');label.className='eyebrow';label.textContent=item.role||item.title;
-     const name=document.createElement('h2');name.textContent=item.name||'À renseigner';
-     card.append(label,name);grid.append(card);
-   });
- }
- tabs.forEach(tab=>tab.addEventListener('click',()=>showGroup(tab.dataset.panel)));
  if(!window.supabase||!window.LEROC_SUPABASE_URL||!window.LEROC_SUPABASE_PUBLISHABLE_KEY){message.textContent='Les informations ne sont pas disponibles pour le moment.';return;}
  const client=window.supabase.createClient(window.LEROC_SUPABASE_URL,window.LEROC_SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
- const [teachers,bureau]=await Promise.all([
-   client.from('club_directory_entries').select('title,name,role,display_order').eq('section_type','enseignant').eq('is_active',true).order('display_order',{ascending:true}),
-   client.from('club_directory_entries').select('title,name,role,display_order').eq('section_type','bureau').eq('is_active',true).order('display_order',{ascending:true})
- ]);
- if(teachers.error||bureau.error){message.textContent='La rubrique sera disponible après la mise à jour de sa base de données.';return;}
- const entries=teachers.data||[];
- groups.enseignants=entries.filter(item=>item.title!=='Bénévoles');
- groups.benevoles=entries.filter(item=>item.title==='Bénévoles');
- groups.dirigeants=bureau.data||[];
- showGroup('enseignants');
+ const {data,error}=await client.from('club_directory_entries').select('title,name,role,display_order').eq('section_type','enseignant').eq('is_active',true).order('display_order',{ascending:true}).order('title',{ascending:true});
+ if(error){message.textContent='La rubrique sera disponible après la mise à jour de sa base de données.';return;}
+ const rows=data||[];
+ if(!rows.length){message.textContent='Les enseignants et bénévoles seront présentés ici prochainement.';return;}
+ message.hidden=true;
+ rows.forEach(item=>{
+   const card=document.createElement('article');card.className='people-card';
+   const label=document.createElement('p');label.className='eyebrow';label.textContent=item.role||item.title;
+   const name=document.createElement('h2');name.textContent=item.name||'À renseigner';
+   card.append(label,name);grid.append(card);
+ });
 })();
 </script></body></html>
