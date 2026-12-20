@@ -77,11 +77,8 @@
     }
 
     try {
-      const client = window.supabase.createClient(
-        window.LEROC_SUPABASE_URL,
-        window.LEROC_SUPABASE_PUBLISHABLE_KEY,
-        { auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true } }
-      );
+      const client = window.LEROC_SUPABASE_CLIENT;
+      if (!client) throw new Error("Client Supabase partagé indisponible.");
       const [settingsResult, sessionResult] = await Promise.all([
         client.from("site_access_settings").select("section_key,access_level"),
         client.auth.getSession()
