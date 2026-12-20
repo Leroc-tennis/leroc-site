@@ -174,3 +174,43 @@ footer::after{
 @media(max-width:520px){
   footer::after{width:88px;height:60px;flex-basis:88px}
 }
+
+
+/* Visionneuse commune : grande photo fixe, fermée au prochain clic n'importe où */
+.leroc-photo-viewer{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:3vh 3vw;
+  background:rgba(0,0,0,.86);
+  cursor:zoom-out;
+}
+.leroc-photo-viewer-frame{
+  width:94vw;
+  height:92vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:5px;
+  box-shadow:0 12px 48px rgba(0,0,0,.4);
+}
+.leroc-photo-viewer-frame img{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  cursor:zoom-out;
+}
+body img:not(.brand-mark){cursor:zoom-in}
+@media(max-width:600px){
+  .leroc-photo-viewer{padding:2vh 2vw}
+  .leroc-photo-viewer-frame{width:96vw;height:94vh;padding:7px}
+}
