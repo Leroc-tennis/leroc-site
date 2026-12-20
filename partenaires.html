@@ -6,7 +6,20 @@
   <meta name="theme-color" content="#b5122b">
   <meta name="description" content="Les partenaires du LEROC — Lesperon Raquette Onesse Club.">
   <title>Partenaires — LEROC</title>
-  <link rel="stylesheet" href="style.css?v=20261219-rougeglobal">
+  <link rel="stylesheet" href="style.css?v=20261220-partenaires">
+  <style>
+    .partners-intro{max-width:850px}
+    .partners-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+    .partner-empty{min-height:150px;padding:24px;border:1px dashed #c9c9c9;border-radius:5px;background:#fafafa;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#666}
+    .partner-empty strong{color:#333;font:700 16px Manrope,Arial,sans-serif}
+    .partner-empty span{font-size:12px;margin-top:6px}
+    .partner-panel{max-width:900px;padding:28px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;background:#fff}
+    .partner-panel p{max-width:720px;color:var(--muted)}
+    .partner-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .partner-actions .button{margin-top:0}
+    .partner-secondary{background:#f5f2f2;color:var(--red)}
+    @media(max-width:760px){.partners-grid{grid-template-columns:1fr}.partner-empty{min-height:115px}.partner-panel{padding:21px}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,17 +30,39 @@
     </nav>
   </header>
   <main>
-    <section class="page-hero"><p class="eyebrow">Ils nous accompagnent</p><h1>Nos partenaires</h1><p>Le LEROC remercie les partenaires qui soutiennent la vie et les projets du club.</p></section>
-    <section class="content-section club-intro">
-      <div class="section-heading"><p class="eyebrow">À nos côtés</p><h2>Un soutien précieux pour le club</h2></div>
-      <p class="intro">Cette page est dédiée aux entreprises, commerçants et acteurs locaux qui accompagnent le LEROC. Leurs logos, coordonnées et liens seront ajoutés dès que les éléments nous auront été transmis.</p>
-      <div class="coming-soon"><strong>Les partenaires du LEROC seront bientôt présentés ici.</strong><br>Leurs visuels et leurs informations seront intégrés dans cet espace.</div>
+    <section class="page-hero"><p class="eyebrow">Ils nous accompagnent</p><h1>Nos partenaires</h1><p>Le LEROC remercie les entreprises, commerçants et acteurs locaux qui soutiennent la vie du club.</p></section>
+
+    <section class="content-section">
+      <div class="section-heading"><p class="eyebrow">À nos côtés</p><h2>Nos partenaires</h2></div>
+      <p class="intro partners-intro">Retrouvez ici les partenaires qui contribuent au développement du tennis et aux projets du LEROC. Chaque partenaire pourra disposer d’une présentation avec son logo, son activité et ses coordonnées.</p>
+      <div class="partners-grid" aria-label="Emplacements des partenaires à compléter">
+        <div class="partner-empty"><strong>Partenaire à ajouter</strong><span>Logo · activité · coordonnées</span></div>
+        <div class="partner-empty"><strong>Partenaire à ajouter</strong><span>Logo · activité · coordonnées</span></div>
+        <div class="partner-empty"><strong>Partenaire à ajouter</strong><span>Logo · activité · coordonnées</span></div>
+      </div>
+    </section>
+
+    <section class="content-section" style="background:var(--cream)">
+      <div class="section-heading"><p class="eyebrow">Soutenir le LEROC</p><h2>Devenir partenaire ou sponsor</h2></div>
+      <div class="partner-panel">
+        <p>Vous êtes une entreprise, un commerçant ou un acteur local et vous souhaitez soutenir le LEROC ? Le club propose des possibilités de partenariat pour accompagner ses activités, ses équipes et ses événements.</p>
+        <p>Pour échanger sur les différentes formules de partenariat, contactez le club. Une présentation détaillée des possibilités pourra vous être transmise.</p>
+        <div class="partner-actions"><a class="button" href="contacter-club.html">Contacter le club</a></div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><p class="eyebrow">Vie du club</p><h2>Publicités et offres</h2></div>
+      <div class="partner-panel">
+        <p>Cet espace accueillera les communications, offres et avantages proposés par les partenaires du LEROC aux adhérents et aux visiteurs du site.</p>
+        <p>Les annonces seront publiées au fur et à mesure de leur réception auprès du club.</p>
+      </div>
     </section>
   </main>
-  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Site en construction</small></footer>
+  <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC</small></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="access-control.js?v=20261210"></script>
-  <script src="script.js"></script>
+  <script src="supabase-config.js?v=20261220-partenaires"></script>
+  <script src="access-control.js?v=20261220-partenaires"></script>
+  <script src="script.js?v=20261220-partenaires"></script>
 </body>
 </html>
