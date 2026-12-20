@@ -36,8 +36,8 @@
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Lesperon Raquette Onesse Club</small></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="access-control.js?v=20261210"></script>
-  <script src="script.js?v=20261214-stats"></script>
+  <script src="access-control.js?v=20261220-restauration"></script>
+  <script src="script.js?v=20261220-restauration"></script>
   <script>
     (function () {
       const loginButton = document.getElementById('home-login');
@@ -47,13 +47,17 @@
         window.LEROC_SUPABASE_PUBLISHABLE_KEY,
         { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }
       );
-      function updateLoginVisibility(session) {
-        // La présence d'une session active suffit : un membre déjà connecté
-        // ne doit plus voir le bouton « Se connecter » sur l'accueil.
-        const connected = Boolean(session);
-        loginButton.hidden = connected;
-        // La règle CSS .button peut prendre le dessus sur l'attribut hidden.
-        loginButton.style.display = connected ? 'none' : '';
+      async function updateLoginVisibility(session) {
+        if (!session) {
+          loginButton.hidden = false;
+          return;
+        }
+        const { data: profile, error } = await client
+          .from('profiles')
+          .select('status')
+          .eq('id', session.user.id)
+          .single();
+        loginButton.hidden = !error && profile && profile.status === 'approved';
       }
       client.auth.getSession().then(({ data, error }) => {
         if (!error) updateLoginVisibility(data.session);
@@ -66,17 +70,16 @@
       const pendingAlert = document.getElementById('home-pending-alert');
       async function refreshPendingRequests() {
         const { data: currentSession } = await client.auth.getSession();
-        if (!currentSession.session) { pendingAlert.hidden = true; pendingAlert.style.display = 'none'; return; }
+        if (!currentSession.session) { pendingAlert.hidden = true; return; }
         const { data: profile } = await client.from('profiles').select('status,role')
           .eq('id', currentSession.session.user.id).single();
         if (!profile || profile.status !== 'approved' || profile.role !== 'admin') {
-          pendingAlert.hidden = true; pendingAlert.style.display = 'none'; return;
+          pendingAlert.hidden = true; return;
         }
         const { data: requests, error } = await client.from('profiles').select('id').eq('status', 'pending');
         if (error) return;
         const count = requests ? requests.length : 0;
         pendingAlert.hidden = count === 0;
-        pendingAlert.style.display = count > 0 ? 'block' : 'none';
         pendingAlert.textContent = count === 1
           ? '⚠ 1 demande d’adhésion en attente · Voir'
           : '⚠ ' + count + ' demandes d’adhésion en attente · Voir';
