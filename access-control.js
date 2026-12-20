@@ -48,6 +48,7 @@
     const approved = profile.status === "approved";
     if (!approved) return false;
     if (level === "admins") return profile.role === "admin";
+    if (level === "ca") return profile.role === "ca" || profile.role === "admin";
     return level === "members" || level === "public";
   }
 
