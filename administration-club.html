@@ -10,7 +10,7 @@
   <style>
     .admin-club-wrap{max-width:1050px;margin:0 auto}
     .admin-club-intro{max-width:760px;color:var(--muted);font-size:16px}
-    .admin-club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+    .admin-club-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
     .admin-club-card{display:flex;flex-direction:column;min-height:220px;padding:24px;border:1px solid var(--line);border-top:4px solid var(--red);background:#fff;border-radius:4px;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
     .admin-club-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.07)}
     .admin-club-card .number{font-size:12px;letter-spacing:1px;font-weight:700;color:var(--red)}
@@ -18,8 +18,7 @@
     .admin-club-card p{color:var(--muted);line-height:1.65;margin:0}
     .admin-club-card .card-arrow{margin-top:auto;padding-top:24px;color:var(--red);font-weight:700}
     .admin-club-back{margin-top:30px}
-    @media(max-width:850px){.admin-club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.admin-club-grid{grid-template-columns:1fr}.admin-club-card{min-height:185px}}
+    @media(max-width:560px){.admin-club-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-club-card{min-height:190px;padding:16px}.admin-club-card h2{font-size:17px;margin:14px 0 8px}.admin-club-card p{font-size:13px}.admin-club-card .card-arrow{font-size:12px;padding-top:18px}}
   </style>
 </head>
 <body>
@@ -46,17 +45,17 @@
             <p>Le président, les secrétaires et les trésorières qui assurent le suivi et la gestion du club.</p>
             <span class="card-arrow">Découvrir le bureau →</span>
           </a>
-          <a class="admin-club-card" href="commissions.html">
+          <a class="admin-club-card" href="conseil-administration.html">
             <span class="number">02</span>
+            <h2>Le conseil d’administration</h2>
+            <p>Découvrez les bénévoles qui participent aux décisions et à la vie associative du LEROC.</p>
+            <span class="card-arrow">Voir les membres →</span>
+          </a>
+          <a class="admin-club-card" href="commissions.html">
+            <span class="number">03</span>
             <h2>Les commissions</h2>
             <p>Les équipes de bénévoles mobilisées autour de l'école de tennis, des compétitions, des animations et de la vie du club.</p>
             <span class="card-arrow">Découvrir les commissions →</span>
-          </a>
-          <a class="admin-club-card" href="conseil-administration.html">
-            <span class="number">03</span>
-            <h2>Les membres du conseil d’administration</h2>
-            <p>Découvrez les bénévoles qui participent aux décisions et à la vie associative du LEROC.</p>
-            <span class="card-arrow">Voir les membres →</span>
           </a>
           <a class="admin-club-card" href="contacter-club.html">
             <span class="number">04</span>
