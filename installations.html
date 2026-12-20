@@ -14,6 +14,8 @@
     .club-page-card h3 { margin-top: 4px; margin-bottom: 10px; }
     .club-page-card p { margin-bottom: 10px; }
     .club-page-card p:last-child { margin-bottom: 0; }
+    .photo-placeholder { min-height: 190px; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; border:2px dashed #b5122b; border-radius:14px; background:#faf7f7; color:#7f1727; text-align:center; font-weight:700; }
+    .photo-placeholder span { display:block; font-size:14px; font-weight:500; margin-top:6px; color:#6b6262; }
   </style>
 </head>
 <body>
@@ -50,7 +52,13 @@
           <p><strong>1 court extérieur</strong><br><strong>1 court dans une salle</strong></p>
         </article>
       </div>
-      <div class="club-photo-strip" aria-label="Photographies des installations du club"><figure class="club-photo"><img src="images/Clubhouse.heic" alt="Club-house du LEROC" loading="lazy"><figcaption>Le club-house</figcaption></figure><figure class="club-photo"><img src="images/Herbecourt.JPG" alt="Terrain de tennis entouré de verdure" loading="lazy"><figcaption>Un cadre de jeu naturel</figcaption></figure><figure class="club-photo"><img src="images/Salleonesse.JPG" alt="Court de tennis en salle à Onesse" loading="lazy"><figcaption>Le tennis aussi en salle</figcaption></figure></div>
+      <div class="club-photo-strip" aria-label="Photographies des installations du club">
+        <figure class="club-photo"><img src="images/Clubhouse.heic" alt="Club-house du LEROC" loading="lazy"><figcaption>Le club-house</figcaption></figure>
+        <figure class="club-photo"><img src="images/Herbecourt.JPG" alt="Terrain de tennis entouré de verdure" loading="lazy"><figcaption>Un cadre de jeu naturel</figcaption></figure>
+        <figure class="club-photo"><img src="images/Salleonesse.JPG" alt="Court de tennis en salle à Onesse" loading="lazy"><figcaption>Le tennis aussi en salle</figcaption></figure>
+        <figure class="club-photo"><div class="photo-placeholder">Photo à ajouter<span>Lesperon ext</span></div></figure>
+        <figure class="club-photo"><div class="photo-placeholder">Photo à ajouter<span>Salle Lesperon</span></div></figure>
+      </div>
       <p style="margin-top:32px"><a class="card-arrow" href="le-club.html">← Retour à la rubrique Le club</a></p>
     </section>
   </main>
