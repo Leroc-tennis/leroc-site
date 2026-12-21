@@ -214,3 +214,12 @@ body img:not(.brand-mark){cursor:zoom-in}
   .leroc-photo-viewer{padding:2vh 2vw}
   .leroc-photo-viewer-frame{width:96vw;height:94vh;padding:7px}
 }
+
+
+/* Réseaux sociaux officiels dans le pied de page commun */
+.leroc-socials{display:flex;align-items:center;gap:18px;margin-left:0}
+.leroc-socials a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.leroc-socials a:hover{text-decoration:underline;text-underline-offset:4px}
+.leroc-social-icon{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;font-family:Arial,sans-serif;font-size:19px;font-weight:800;line-height:1}
+.leroc-instagram-icon{font-size:22px;font-weight:500}
+@media(max-width:600px){.leroc-socials{width:100%;order:3;gap:16px}.leroc-socials a{font-size:12px}footer::after{margin-left:auto}}
