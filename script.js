@@ -284,3 +284,15 @@ if (signupForm && loginForm) {
     openViewer(img);
   }, true);
 })();
+
+
+// Réseaux sociaux officiels du LEROC — ajoutés dans le pied de page commun.
+(function () {
+  const footer = document.querySelector('footer');
+  if (!footer || footer.querySelector('.leroc-socials')) return;
+  const socials = document.createElement('div');
+  socials.className = 'leroc-socials';
+  socials.setAttribute('aria-label', 'Réseaux sociaux du LEROC');
+  socials.innerHTML = '<a href="https://www.facebook.com/LEROCOnesseLesperon" target="_blank" rel="noopener noreferrer" aria-label="Facebook LEROC"><span class="leroc-social-icon" aria-hidden="true">f</span><span>Facebook</span></a><a href="https://www.instagram.com/leroconesselesperon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram LEROC"><span class="leroc-social-icon leroc-instagram-icon" aria-hidden="true">◎</span><span>Instagram</span></a>';
+  footer.appendChild(socials);
+})();
