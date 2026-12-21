@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-21T13:07:49.589524+00:00",
+  "updated_at": "2026-12-21T18:56:03.575496+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Billie Jean King Cup : la Belgique recevra l'Italie à domicile en qualifications",
+      "summary": "L'affiche débutera par deux simples le premier jour. Le lendemain, un double potentiellement décisif ouvrira le programme,...",
+      "url": "https://www.rtbf.be/article/billie-jean-king-cup-la-belgique-recevra-l-italie-a-domicile-en-qualifications-11833431",
+      "source": "RTBF",
+      "published_at": "2026-12-21T15:46:26+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/e/7/0/ac603ce9b1574412db1af80dcb0f4666.jpg"
+    },
     {
       "title": "Stan Wawrinka, un dernier revers et puis s’en va",
       "summary": "Le Suisse, âgé de 41 ans, avait convié ses fans et ses anciens adversaires et amis pour une cérémonie intitulée \"Un...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-02T15:27:20+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/c/3/e/850a587f53e7f0c4431efc1da0825b25.jpg"
-    },
-    {
-      "title": "Gala du Sport : la shortlist des \"Sportif\" et \"Sportive\" de l’année dévoilée",
-      "summary": "Le joueur de tennis Alexander Blockx et les cyclistes Remco Evenepoel et Wout van Aert sont encore en lice pour le trophée...",
-      "url": "https://www.rtbf.be/article/gala-du-sport-la-shortlist-des-sportif-et-sportive-de-l-annee-devoilee-11824009",
-      "source": "RTBF",
-      "published_at": "2026-12-02T06:12:40+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/a/c/0/f3002ae92e036ee92ad7bea68d812f33.jpg"
     }
   ]
 }
