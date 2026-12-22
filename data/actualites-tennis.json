@@ -1,11 +1,27 @@
 {
-  "updated_at": "2026-12-22T07:11:56.343278+00:00",
+  "updated_at": "2026-12-22T13:03:23.654811+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "David Goffin revient sur sa décision de prendre sa retraite : \"J’ai terminé en paix avec moi-même\"",
+      "summary": "Le 22 octobre 2026, David Goffin a clôturé un grand chapitre de sa vie : celui du tennis professionnel. Mais une fin...",
+      "url": "https://www.rtbf.be/article/david-goffin-revient-sur-sa-decision-de-prendre-sa-retraite-j-ai-termine-en-paix-avec-moi-meme-11833438",
+      "source": "RTBF",
+      "published_at": "2026-12-22T12:00:00+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/9/9/1/a1f44412e7aa6ab3e6f3a5892eee8b3c.jpg"
+    },
+    {
+      "title": "Open d’Australie : 5 Belges joueront les qualifications à Melbourne",
+      "summary": "Vandromme, 143e mondiale, disputera les qualifications de l’épreuve australienne, jouée sur surface dure, pour la...",
+      "url": "https://www.rtbf.be/article/open-d-australie-5-belges-joueront-les-qualifications-a-melbourne-11833672",
+      "source": "RTBF",
+      "published_at": "2026-12-22T09:26:00+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/0/8/6/b5bbf223bd88dc23552892cd1f9f38f3.jpg"
+    },
     {
       "title": "Klaebo, Pogacar, Vollering, Hunt, Mbappé ou Kane : les 11 performances sportives de 2026",
       "summary": "Si on ajoute ses 12 buts déjà inscrits lors de ses deux premières Coupes du monde, Kylian Mbappé est depuis cet été le...",
@@ -109,22 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-10T10:50:47+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/b/a/5/3c7c052c2a096a40992bb0cfb4fbc42e.jpg"
-    },
-    {
-      "title": "Inscrit à l’Open d’Australie, Novak Djokovic se dirige vers une 22e participation record",
-      "summary": "Le Serbe de 39 ans continue sa quête d’un 25e titre record en Grand Chelem. Un an après sa défaite en finale contre...",
-      "url": "https://www.rtbf.be/article/inscrit-a-l-open-d-australie-novak-djokovic-se-dirige-vers-une-22e-participation-record-11827420",
-      "source": "RTBF",
-      "published_at": "2026-12-09T07:36:57+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/4/1/1/f6c117df0a86fbcbc3a6657e4712f7b2.jpg"
-    },
-    {
-      "title": "Billie Jean King Cup : Philippe Dehaes est le nouveau capitaine de l’équipe belge",
-      "summary": "La Fédération Royale Belge de Tennis a annoncé son choix dans un communiqué : \"Après une période couronnée de...",
-      "url": "https://www.rtbf.be/article/billie-jean-king-cup-philippe-dehaes-est-le-nouveau-capitaine-de-l-equipe-belge-11827084",
-      "source": "RTBF",
-      "published_at": "2026-12-08T14:12:25+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/b/e/0/21f2925194deb29e4b1f243ed4d5747e.jpg"
     }
   ]
 }
