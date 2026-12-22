@@ -137,7 +137,7 @@
           const row = document.createElement('div');
           row.className = 'access-row';
           const label = document.createElement('label');
-          label.textContent = item.label;
+          label.textContent = key === 'acces-horaires' ? 'Accès aux installations' : item.label;
           label.htmlFor = 'access-' + key;
           const select = document.createElement('select');
           select.id = 'access-' + key;
