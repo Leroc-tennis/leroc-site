@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-22T01:06:18.912881+00:00",
+  "updated_at": "2026-12-22T07:11:56.343278+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Klaebo, Pogacar, Vollering, Hunt, Mbappé ou Kane : les 11 performances sportives de 2026",
+      "summary": "Si on ajoute ses 12 buts déjà inscrits lors de ses deux premières Coupes du monde, Kylian Mbappé est depuis cet été le...",
+      "url": "https://www.rtbf.be/article/klaebo-pogacar-vollering-hunt-mbappe-ou-kane-les-11-performances-sportives-de-2026-11826121",
+      "source": "RTBF",
+      "published_at": "2026-12-22T06:00:18+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/3/6/e/f0fe4ec0a9837c5fb5c6b68eabe2097b.jpg"
+    },
     {
       "title": "Rafael Nadal de retour à 40 ans pour un match d'exhibition contre Ben Shelton à Las Vegas",
       "summary": "Les deux joueurs s'affronteront en simple lors de la quatrième édition du MGM Slam, qui sera aussi l'occasion de voir...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-08T14:12:25+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/b/e/0/21f2925194deb29e4b1f243ed4d5747e.jpg"
-    },
-    {
-      "title": "Tennis : Djokovic est-il le GOAT?",
-      "summary": "Son palmarès devrait mettre tout le monde d'accord et pourtant... Malgré son record de 24 titres en Grand Chelem, Novak Djokovic peine à être reconnu comme le GOAT (Greatest of All Time, « le meilleur de tous les temps ») de son sport. Dans le cœur des fans, le Serbe semble condamné à la troisième place derrière ses ri",
-      "url": "https://www.rfi.fr/fr/podcasts/mondial-sports/20261205-tennis-djokovic-est-il-le-goat",
-      "source": "RFI",
-      "published_at": "2026-12-05T09:00:42+00:00",
-      "image_url": "https://s.rfi.fr/media/display/0a1f1800-63bf-11ef-8ec9-005056a97e36/w:1024/p:16x9/AP24154047440502.jpg"
     }
   ]
 }
