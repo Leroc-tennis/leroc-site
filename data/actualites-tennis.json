@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-21T18:56:03.575496+00:00",
+  "updated_at": "2026-12-22T01:06:18.912881+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Rafael Nadal de retour à 40 ans pour un match d'exhibition contre Ben Shelton à Las Vegas",
+      "summary": "Les deux joueurs s'affronteront en simple lors de la quatrième édition du MGM Slam, qui sera aussi l'occasion de voir...",
+      "url": "https://www.rtbf.be/article/rafael-nadal-de-retour-a-40-ans-pour-un-match-d-exhibition-contre-ben-shelton-a-las-vegas-11833554",
+      "source": "RTBF",
+      "published_at": "2026-12-21T21:29:35+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/4/b/e/51459bad2b7dbf35069634496060d7ed.jpg"
+    },
     {
       "title": "Billie Jean King Cup : la Belgique recevra l'Italie à domicile en qualifications",
       "summary": "L'affiche débutera par deux simples le premier jour. Le lendemain, un double potentiellement décisif ouvrira le programme,...",
@@ -117,14 +125,6 @@
       "source": "RFI",
       "published_at": "2026-12-05T09:00:42+00:00",
       "image_url": "https://s.rfi.fr/media/display/0a1f1800-63bf-11ef-8ec9-005056a97e36/w:1024/p:16x9/AP24154047440502.jpg"
-    },
-    {
-      "title": "Un jour dans le sport. 2001, quand la Belgique de Clijsters et Henin remporte la Fed Cup",
-      "summary": "Le service des sports de la RTBF a décidé de faire revivre ses flots d’émotions au travers d’un podcast : \"Un jour...",
-      "url": "https://www.rtbf.be/article/un-jour-dans-le-sport-2001-quand-la-belgique-de-clijsters-et-henin-remporte-la-fed-cup-11823319",
-      "source": "RTBF",
-      "published_at": "2026-12-02T15:27:20+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/c/3/e/850a587f53e7f0c4431efc1da0825b25.jpg"
     }
   ]
 }
