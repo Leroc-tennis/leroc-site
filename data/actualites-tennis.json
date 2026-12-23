@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-23T13:03:45.502020+00:00",
+  "updated_at": "2026-12-23T18:57:56.552425+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Joris De Loore met fin à sa carrière à 33 ans",
+      "summary": "Ancien 142e mondial (en 2023), Joris De Loore a remporté un tournoi Challenger, en 2023 à Oeiras, et cinq titres sur le...",
+      "url": "https://www.rtbf.be/article/joris-de-loore-met-fin-a-sa-carriere-a-33-ans-11834290",
+      "source": "RTBF",
+      "published_at": "2026-12-23T14:07:06+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/0/c/1/5332eec0ea7015a0a47b9047c075ac21.jpg"
+    },
     {
       "title": "La surprise Antonelli, le prodige Seixas ou l’ascension de Jodar : les 9 révélations internationales de 2026",
       "summary": "Kimi Antonelli est, probablement, la révélation de l’année, tous sports confondus. Certes, on attendait à ce que...",
@@ -117,14 +125,6 @@
       "source": "Franceinfo",
       "published_at": "2026-12-14T12:02:17+00:00",
       "image_url": "https://www.franceinfo.fr/pictures/tqQwclb1ONUPAyUU6ME62jb4yEY/0x0:5000x2812/432x243/filters:format(jpg)/2026/12/14/6b1fd96ee9f6a632133198.jpg"
-    },
-    {
-      "title": "L'édition 2026 de Roland-Garros a permis d'injecter 411 millions d'euros dans l'économie francilienne",
-      "summary": "Le tournoi du Grand Chelem parisien, ayant réuni plus de 700 000 spectateurs cette année, a généré plusieurs centaines de millions d'euros dans l'économie locale, selon une étude commandée par la Fédération Française de Tennis dévoilée lundi.",
-      "url": "https://www.franceinfo.fr/sports/tennis/l-edition-2026-de-roland-garros-a-permis-d-injecter-411-millions-d-euros-dans-l-economie-francilienne_8328522.html#xtor=RSS-3-%5Bsports%2Ftennis%5D",
-      "source": "Franceinfo",
-      "published_at": "2026-12-14T10:07:43+00:00",
-      "image_url": "https://www.franceinfo.fr/pictures/1Ubgwi7r8f0MQwLCxbWAnrJuUJo/0x195:4300x2614/432x243/filters:format(jpg)/2026/12/14/6b1fbe3969eeb903614923.jpg"
     }
   ]
 }
