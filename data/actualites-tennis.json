@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-23T01:10:36.456630+00:00",
+  "updated_at": "2026-12-23T07:12:13.042146+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "La surprise Antonelli, le prodige Seixas ou l’ascension de Jodar : les 9 révélations internationales de 2026",
+      "summary": "Kimi Antonelli est, probablement, la révélation de l’année, tous sports confondus. Certes, on attendait à ce que...",
+      "url": "https://www.rtbf.be/article/la-surprise-antonelli-le-prodige-seixas-ou-l-ascension-de-jodar-les-9-revelations-internationales-de-2026-11830306",
+      "source": "RTBF",
+      "published_at": "2026-12-23T06:00:31+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/3/c/d/573e1447e273086189d3288273e6ae78.jpg"
+    },
     {
       "title": "David Goffin revient sur sa décision de prendre sa retraite : \"J’ai terminé en paix avec moi-même\"",
       "summary": "Le 22 octobre 2026, David Goffin a clôturé un grand chapitre de sa vie : celui du tennis professionnel. Mais une fin...",
@@ -117,14 +125,6 @@
       "source": "Franceinfo",
       "published_at": "2026-12-14T10:07:43+00:00",
       "image_url": "https://www.franceinfo.fr/pictures/1Ubgwi7r8f0MQwLCxbWAnrJuUJo/0x195:4300x2614/432x243/filters:format(jpg)/2026/12/14/6b1fbe3969eeb903614923.jpg"
-    },
-    {
-      "title": "L'ATP adopte sa réforme du double, revisitée après une longue dispute",
-      "summary": "Au bout d'une année d'examen, les représentants des joueurs et des tournois au Conseil d'administration de l'ATP sont...",
-      "url": "https://www.rtbf.be/article/l-atp-adopte-sa-reforme-du-double-revisitee-apres-une-longue-dispute-11828114",
-      "source": "RTBF",
-      "published_at": "2026-12-10T10:50:47+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/b/a/5/3c7c052c2a096a40992bb0cfb4fbc42e.jpg"
     }
   ]
 }
