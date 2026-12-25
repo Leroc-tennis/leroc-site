@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-25T01:09:19.675001+00:00",
+  "updated_at": "2026-12-25T07:13:25.929614+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "\"Je l’ai trompée\", \"le karma est une garce\" : les 10 déclarations chocs de l’année sportive 2026",
+      "summary": "Ferrari a connu une saison particulièrement compliquée en Formule 1. Pas toujours facile de faire cohabiter deux pilotes...",
+      "url": "https://www.rtbf.be/article/je-l-ai-trompee-le-karma-est-une-garce-les-10-declarations-chocs-de-l-annee-sportive-2026-11823460",
+      "source": "RTBF",
+      "published_at": "2026-12-25T06:01:29+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/7/0/8/88bb8c8f00af6f17da869598dd4b2a85.jpg"
+    },
     {
       "title": "Joris De Loore met fin à sa carrière à 33 ans",
       "summary": "Ancien 142e mondial (en 2023), Joris De Loore a remporté un tournoi Challenger, en 2023 à Oeiras, et cinq titres sur le...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-14T12:53:22+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/0/b/3/7a89d9606a879fe46b67883b027847e3.jpg"
-    },
-    {
-      "title": "Moïse Kouamé et Clara Burel invités dans le tableau principal de l'Open d'Australie par la Fédération française de tennis",
-      "summary": "Les deux Français ont été choisis, lundi, dans le cadre de l'accord de réciprocité entre le Grand Chelem australien et la FFT.",
-      "url": "https://www.franceinfo.fr/sports/tennis/moise-kouame-et-clara-burel-invites-dans-le-tableau-principal-de-l-open-d-australie-par-la-federation-francaise-de-tennis_8328702.html#xtor=RSS-3-%5Bsports%2Ftennis%5D",
-      "source": "Franceinfo",
-      "published_at": "2026-12-14T12:02:17+00:00",
-      "image_url": "https://www.franceinfo.fr/pictures/tqQwclb1ONUPAyUU6ME62jb4yEY/0x0:5000x2812/432x243/filters:format(jpg)/2026/12/14/6b1fd96ee9f6a632133198.jpg"
     }
   ]
 }
