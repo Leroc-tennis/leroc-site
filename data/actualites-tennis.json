@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-27T01:06:42.786319+00:00",
+  "updated_at": "2026-12-27T06:59:39.435805+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "D'Alexander Blockx à Noémie Lepoutre en passant par Julie Debock : 10 révélations sportives belges qui ont éclos en 2026",
+      "summary": "Moments forts : quart de finale à l’US Open, demi-finale au Masters 1000 de Madrid et une entrée dans le top 30...",
+      "url": "https://www.rtbf.be/article/d-alexander-blockx-a-noemie-lepoutre-en-passant-par-julie-debock-10-revelations-sportives-belges-qui-ont-eclos-en-2026-11825489",
+      "source": "RTBF",
+      "published_at": "2026-12-27T06:18:25+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/7/a/9/263e08adb7cbce2f40ffb1b687082e98.jpg"
+    },
     {
       "title": "Van Aert au paradis, Vonn en enfer, Tielemans et Trossard de la dispute à la délivrance : les 10 images de l’année sportive 2026",
       "summary": "Le rêve de Lindsey Vonn a rapidement tourné au cauchemar. Présente aux Jeux Olympiques de Milan Cortina malgré une...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-14T16:26:42+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/8/e/1/1562df3539946b8260575fdd170b243f.jpg"
-    },
-    {
-      "title": "Philippe Dehaes ambitionne de remporter la Billie Jean King Cup avec la Belgique : \"Si on ne le pense pas, on ne pourra pas y arriver\"",
-      "summary": "\"Même si Iga Swiatek m’appelait maintenant, je ne répondrai pas favorablement à sa demande\". Une petite phrase qui en...",
-      "url": "https://www.rtbf.be/article/philippe-dehaes-ambitionne-de-remporter-la-billie-jean-king-cup-avec-la-belgique-si-on-ne-le-pense-pas-on-ne-pourra-pas-y-arriver-11829999",
-      "source": "RTBF",
-      "published_at": "2026-12-14T15:24:01+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/9/1/1/2c9fc7582060bf4f1b37992b5451ddc5.jpg"
     }
   ]
 }
