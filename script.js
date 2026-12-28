@@ -1,16 +1,68 @@
-// Navigation mobile
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#main-nav');
-if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
+// Navigation principale commune du LEROC
+(function () {
+  const header = document.querySelector('.site-header');
+  const nav = document.querySelector('#main-nav');
+  if (!header || !nav) return;
+  const groups = [
+    { label: 'Le club', items: [
+      ['Historique', 'le-club.html'],
+      ['Installations', 'installations.html'],
+      ['Administration du club', 'administration-club.html'],
+      ['Enseignants', 'enseignants-dirigeants.html']
+    ]},
+    { label: 'Compétitions', items: [
+      ['Équipes jeunes', 'equipes-jeunes.html'],
+      ['Équipes adultes', 'equipes-adultes.html'],
+      ['Tournois', 'tournois.html'],
+      ['Classements', 'classements.html']
+    ]},
+    { label: 'Actualités', href: 'actualites.html' },
+    { label: 'Partenaires', href: 'partenaires.html' },
+    { label: 'Plus', items: [
+      ['Boutique', 'boutique.html'],
+      ['École de tennis', 'galaxie-tennis.html'],
+      ['L’actu pro du tennis', 'actu-tennis.html'],
+      ['Galerie photos', 'galerie-photos.html'],
+      ['Documents utiles', 'documents-utiles.html'],
+      ['Liens utiles', 'liens-utiles.html'],
+      ['Administration', 'administration-adherents.html']
+    ]}
+  ];
+  const current = window.location.pathname.split('/').pop() || 'index.html';
+  const home = header.querySelector('.brand');
+  if (home) {
+    home.href = 'index.html';
+    home.setAttribute('aria-label', 'Accueil LEROC');
+    home.innerHTML = '<img src="images/Logoleroc.JPG?v=4" alt="LEROC — Accueil">';
+  }
+  nav.innerHTML = groups.map(group => {
+    if (group.href) return '<a class="nav-link" href="' + group.href + '">' + group.label + '</a>';
+    const active = group.items.some(item => item[1] === current);
+    return '<div class="nav-dropdown' + (active ? ' active' : '') + '"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">' + group.label + '<span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu">' + group.items.map(item => '<a href="' + item[1] + '"' + (item[1] === current ? ' aria-current="page"' : '') + '>' + item[0] + '</a>').join('') + '</div></div>';
+  }).join('');
+  nav.querySelectorAll('.nav-dropdown-toggle').forEach(button => button.addEventListener('click', () => {
+    const parent = button.closest('.nav-dropdown');
+    const opened = parent.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(opened));
+    nav.querySelectorAll('.nav-dropdown').forEach(other => {
+      if (other !== parent) { other.classList.remove('open'); other.querySelector('button').setAttribute('aria-expanded', 'false'); }
+    });
   }));
-}
+  const sub = document.createElement('div');
+  sub.className = 'site-subnav';
+  sub.innerHTML = '<a href="contacter-club.html">Contact</a><a class="subnav-member" href="espace-adherents.html">Espace adhérents</a>';
+  header.insertAdjacentElement('afterend', sub);
+  const toggle = header.querySelector('.menu-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+})();
 
 // Authentification de l'espace adhérents LEROC
 const signupForm = document.querySelector('#signup-form');
