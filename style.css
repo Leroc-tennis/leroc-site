@@ -349,3 +349,5 @@ body img:not(.brand-mark){cursor:zoom-in}
  .home-partners{padding:48px 24px;display:block}
  .home-partners>.home-text-link{margin-top:10px}
 }
+
+#home-login[hidden]{display:none!important}
