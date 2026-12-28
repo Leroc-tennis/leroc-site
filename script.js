@@ -25,7 +25,7 @@
       ['Galerie photos', 'galerie-photos.html'],
       ['Documents utiles', 'documents-utiles.html'],
       ['Liens utiles', 'liens-utiles.html'],
-      ['Administration', 'administration-adherents.html']
+      ['Administrateurs', 'administration-adherents.html']
     ]}
   ];
   const current = window.location.pathname.split('/').pop() || 'index.html';
@@ -51,7 +51,7 @@
   const sub = document.createElement('div');
   sub.className = 'site-subnav';
   sub.innerHTML = '<a href="contacter-club.html">Contact</a><a class="subnav-member" href="espace-adherents.html">Espace adhérents</a>';
-  header.insertAdjacentElement('afterend', sub);
+  header.appendChild(sub);
   const toggle = header.querySelector('.menu-toggle');
   if (toggle) {
     toggle.addEventListener('click', () => {
