@@ -464,3 +464,51 @@ body img:not(.brand-mark){cursor:zoom-in}
  .site-header .brand-identity strong{font-size:16px}
  .site-header .brand-identity small{font-size:7px;max-width:135px}
 }
+
+
+/* Bandeau unique : le logo et l'identité couvrent les deux lignes de navigation */
+@media(min-width:851px){
+ .site-header{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:minmax(64px,1fr) auto;
+  align-items:center;
+  column-gap:clamp(20px,3vw,48px);
+  row-gap:0;
+  min-height:126px;
+  padding:0 clamp(18px,4vw,64px);
+  background:#fff;
+  border-bottom:1px solid #eee;
+ }
+ .site-header>.brand{
+  grid-column:1;
+  grid-row:1 / span 2;
+  align-self:stretch;
+  min-height:126px;
+  display:flex;
+  align-items:center;
+ }
+ .site-header>.brand img.brand-mark{
+  width:116px;
+  height:116px;
+  max-height:116px;
+ }
+ .site-header>.brand .brand-identity{align-self:center}
+ .site-header>.main-nav{
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+  width:100%;
+  padding-top:12px;
+ }
+ .site-header>.site-subnav{
+  grid-column:2;
+  grid-row:2;
+  align-self:start;
+  width:100%;
+  margin:0;
+  padding:8px 0 12px;
+  border:0;
+  background:transparent;
+ }
+}
