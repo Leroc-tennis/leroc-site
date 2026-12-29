@@ -696,3 +696,7 @@ body img:not(.brand-mark){cursor:zoom-in}
 .site-header .nav-dropdown-toggle{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;cursor:pointer}
 .site-header .nav-dropdown-toggle:hover{color:#a71932}
 .site-header .nav-dropdown-toggle span{font-size:13px;line-height:1}
+
+/* Cartes de navigation en bas des pages : titre uniquement */
+.related-hub .hub-card-title-only{justify-content:center;align-items:center;text-align:center;}
+.related-hub .hub-card-title-only .hub-card-title{margin:0;max-width:90%;}
