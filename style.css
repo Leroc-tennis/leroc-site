@@ -751,3 +751,13 @@ body img:not(.brand-mark){cursor:zoom-in}
  .site-header>.main-nav>a,
  .site-header>.main-nav .nav-dropdown-toggle{font-size:15px!important}
 }
+
+
+/* Navigation principale : regrouper les intitulés vers la gauche pour dégager le menu Plus */
+@media(min-width:851px){
+ .site-header>.main-nav{
+  justify-content:flex-start!important;
+  gap:clamp(16px,1.7vw,25px)!important;
+  margin-left:0!important;
+ }
+}
