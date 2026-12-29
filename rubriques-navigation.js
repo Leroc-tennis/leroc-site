@@ -14,7 +14,7 @@
    ["Classements","classements.html","images/NTCofficielle.jpeg"]
   ],
   plus:[
-   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Boutique","boutique.html","images/Casquette.heic"],
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
    ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
