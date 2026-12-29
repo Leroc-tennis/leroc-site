@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-29T07:26:23.061128+00:00",
+  "updated_at": "2026-12-29T13:02:03.487609+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "United Cup : la Belgique opposée à l'Argentine et l'Espagne à Sydney",
+      "summary": "Les organisateurs ont dévoilé le programme de cette compétition réunissant jusqu'au 10 janvier 18 équipes nationales...",
+      "url": "https://www.rtbf.be/article/united-cup-la-belgique-opposee-a-l-argentine-et-l-espagne-a-sydney-11835573",
+      "source": "RTBF",
+      "published_at": "2026-12-29T09:17:40+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/3/a/9/0a13e8462d166cca9bf458240be1d85b.jpg"
+    },
     {
       "title": "D'Alexander Blockx à Noémie Lepoutre en passant par Julie Debock : 10 révélations sportives belges qui ont éclos en 2026",
       "summary": "Moments forts : quart de finale à l’US Open, demi-finale au Masters 1000 de Madrid et une entrée dans le top 30...",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-15T06:00:00+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/9/f/1/3bda56e8b2fcb6724dd03f23b42a6195.jpg"
-    },
-    {
-      "title": "Zizou Bergs veut \"devenir un meilleur joueur\" en 2027 et \"les résultats suivront\"",
-      "summary": "Zizou Bergs, 27 ans, a vécu une année 2026 faite de hauts et de bas avec notamment un premier titre sur le circuit à...",
-      "url": "https://www.rtbf.be/article/zizou-bergs-veut-devenir-un-meilleur-joueur-en-2027-et-les-resultats-suivront-11830088",
-      "source": "RTBF",
-      "published_at": "2026-12-14T16:26:42+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/8/e/1/1562df3539946b8260575fdd170b243f.jpg"
     }
   ]
 }
