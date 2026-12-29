@@ -767,3 +767,13 @@ body img:not(.brand-mark){cursor:zoom-in}
   right:0!important;
  }
 }
+
+
+/* Masquer Contact et Espace adhérents pendant l'ouverture des menus déroulants */
+@media(min-width:851px){
+ .site-header:has(.main-nav .nav-dropdown:hover)>.site-subnav,
+ .site-header:has(.main-nav .nav-dropdown.open)>.site-subnav,
+ .site-header:has(.main-nav .nav-dropdown:focus-within)>.site-subnav{
+  visibility:hidden;
+ }
+}
