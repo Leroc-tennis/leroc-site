@@ -797,3 +797,32 @@ body img:not(.brand-mark){cursor:zoom-in}
 .useful-link-copy>span{display:inline-block;padding-top:10px;border-top:1px solid #e8dfe1;color:#a71932;font-size:12px;font-weight:800;letter-spacing:.3px}
 @media(max-width:950px){.useful-links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.useful-links-grid{grid-template-columns:1fr;gap:14px}.useful-link-card{min-height:260px;padding:19px}.useful-link-copy h3{font-size:19px}}
+
+
+/* Liens utiles : les photos des deux mairies remplissent entièrement leur cadre */
+.useful-link-card .useful-link-logo.mairie-photo{
+  display:block!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:170px!important;
+  min-height:170px!important;
+  padding:0!important;
+  margin:0 0 16px!important;
+  border:0!important;
+  border-radius:6px!important;
+  overflow:hidden!important;
+  background:#f4f2f0!important;
+}
+.useful-link-card .useful-link-logo.mairie-photo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:600px){
+  .useful-link-card .useful-link-logo.mairie-photo{height:190px!important;min-height:190px!important}
+}
