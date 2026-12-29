@@ -719,13 +719,13 @@ body img:not(.brand-mark){cursor:zoom-in}
 .hub-hero>p:not(.eyebrow){display:none!important}
 .le-club-subpage-hero h1,
 .hub-hero h1{margin:0!important;color:#fff!important}
-.hub-grid>.hub-card{
+.club-intro .hub-grid>.hub-card{
   min-height:310px;
   justify-content:center;
   align-items:center;
   text-align:center;
 }
-.hub-grid>.hub-card .hub-card-title{margin:0;max-width:90%;text-align:center}
+.club-intro .hub-grid>.hub-card .hub-card-title{margin:0;max-width:90%;text-align:center}
 @media(max-width:850px){
   .le-club-subpage-hero,
   .hub-hero{min-height:460px!important;padding:72px 28px!important}
@@ -733,5 +733,5 @@ body img:not(.brand-mark){cursor:zoom-in}
 @media(max-width:520px){
   .le-club-subpage-hero,
   .hub-hero{min-height:410px!important;padding:64px 22px!important}
-  .hub-grid>.hub-card{min-height:250px}
+  .club-intro .hub-grid>.hub-card{min-height:250px}
 }
