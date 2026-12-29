@@ -363,15 +363,45 @@ if (signupForm && loginForm) {
 })();
 
 
-// Réseaux sociaux officiels du LEROC — ajoutés dans le pied de page commun.
+// Pied de page commun à toutes les pages du LEROC.
 (function () {
   const footer = document.querySelector('footer');
-  if (!footer || footer.querySelector('.leroc-socials')) return;
-  const socials = document.createElement('div');
-  socials.className = 'leroc-socials';
-  socials.setAttribute('aria-label', 'Réseaux sociaux du LEROC');
-  socials.innerHTML = '<a href="https://www.facebook.com/LEROCOnesseLesperon" target="_blank" rel="noopener noreferrer" aria-label="Facebook LEROC"><svg class="leroc-social-icon leroc-facebook-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0866ff"/><path fill="#fff" d="M18.1 27V17.4h3.2l.5-3.7h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8H22V6.2c-.4-.1-1.6-.2-3-.2-3 0-5.1 1.8-5.1 5.2v2.5h-3.4v3.7h3.4V27z"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/leroconesselesperon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram LEROC"><svg class="leroc-social-icon leroc-instagram-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lerocInstagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffdc80"/><stop offset=".35" stop-color="#f77737"/><stop offset=".68" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lerocInstagramGradient)"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="10.5" r="1.4" fill="#fff"/></svg><span>Instagram</span></a>';
-  footer.appendChild(socials);
+  if (!footer) return;
+  footer.className = 'leroc-footer';
+  footer.innerHTML = `
+    <div class="leroc-footer-main">
+      <section class="leroc-footer-column">
+        <h2>PAGES</h2>
+        <nav aria-label="Pages du site">
+          <a href="le-club.html">Le club</a>
+          <a href="competitions.html">Compétitions</a>
+          <a href="actualites.html">Activités</a>
+          <a href="partenaires.html">Partenaires</a>
+          <a href="plus.html">Plus</a>
+        </nav>
+      </section>
+      <section class="leroc-footer-column leroc-footer-follow">
+        <h2>SUIVEZ-NOUS</h2>
+        <div class="leroc-socials" aria-label="Réseaux sociaux du LEROC">
+          <a href="https://www.facebook.com/LEROCOnesseLesperon" target="_blank" rel="noopener noreferrer" aria-label="Facebook LEROC">
+            <svg class="leroc-social-icon leroc-facebook-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0866ff"/><path fill="#fff" d="M18.1 27V17.4h3.2l.5-3.7h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8H22V6.2c-.4-.1-1.6-.2-3-.2-3 0-5.1 1.8-5.1 5.2v2.5h-3.4v3.7h3.4V27z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/leroconesselesperon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram LEROC">
+            <svg class="leroc-social-icon leroc-instagram-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lerocInstagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffdc80"/><stop offset=".35" stop-color="#f77737"/><stop offset=".68" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lerocInstagramGradient)"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="10.5" r="1.4" fill="#fff"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div class="leroc-footer-bottom">
+      <span>© LEROC — Lesperon Raquette Onesse Club</span>
+      <button class="leroc-footer-top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
+      </button>
+    </div>`;
+  const topButton = footer.querySelector('.leroc-footer-top');
+  if (topButton) topButton.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 })();
 
 
