@@ -379,17 +379,29 @@ if (signupForm && loginForm) {
 (function(){
   const path=(window.location.pathname.split('/').pop()||'index.html').toLowerCase();
   const themes={
+    'le-club.html':'images/Couchersoleil.JPG',
+    'competitions.html':'images/Supporters.JPG',
     'actualites.html':'images/Repasexter.JPG',
     'partenaires.html':'images/Repasmonde.JPG',
+    'plus.html':'images/Publiczen.JPG',
+    'historique.html':'images/Couchersoleil.JPG',
+    'installations.html':'images/Courtdeux.jpg',
+    'equipes-adultes.html':'images/Supporters.JPG',
+    'equipes-jeunes.html':'images/Doubleun.JPG',
+    'resultats.html':'images/Lerocenfinale.JPG',
+    'tournois.html':'images/Courtdeux.jpg',
     'liens-utiles.html':'images/Courtdeux.jpg',
     'boutique.html':'images/Doubleun.JPG',
     'documents-utiles.html':'images/Repastables.JPG',
     'galerie-photos.html':'images/Couchersoleil.JPG',
     'galaxie-tennis.html':'images/Chocolatnoel.JPG',
+    'administration-club.html':'images/Repasmonde.JPG',
+    'enseignants-dirigeants.html':'images/Publiczen.JPG',
+    'contacter-club.html':'images/Repasexter.JPG',
     'espace-adherents.html':'images/Supporters.JPG'
   };
-  const hero=document.querySelector('main > .page-hero:not(.hub-hero):not(.le-club-subpage-hero):not(.competitions-hero)');
+  const hero=document.querySelector('main > .page-hero');
   if(!hero||!themes[path]) return;
   hero.classList.add('themed-page-hero');
-  hero.style.backgroundImage='url("'+themes[path]+'")';
+  hero.style.setProperty('background-image','url("'+themes[path]+'")','important');
 })();
