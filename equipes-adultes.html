@@ -47,5 +47,5 @@
  const tabs=Array.from(document.querySelectorAll('[data-season-tab]')),panels=Array.from(document.querySelectorAll('.teams-panel'));
  tabs.forEach(tab=>tab.addEventListener('click',()=>{const selected=tab.dataset.seasonTab;tabs.forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});panels.forEach(panel=>panel.hidden=panel.id!=='panel-'+selected.toLowerCase());}));
 })();
-</script>  <script src="rubriques-navigation.js?v=20261229-hubs2"></script>
+</script>  <script src="rubriques-navigation.js?v=20261229-hubs23"></script>
 </body></html>
