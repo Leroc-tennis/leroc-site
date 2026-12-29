@@ -393,6 +393,10 @@ if (signupForm && loginForm) {
           </a>
         </div>
       </section>
+      <section class="leroc-footer-column leroc-footer-address">
+        <img class="leroc-footer-logo" src="images/Logoleroc.JPG?v=4" alt="Logo du LEROC">
+        <p>284 route du Caillaou<br>40110 Onesse-Laharie</p>
+      </section>
       <button class="leroc-footer-top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
       </button>
