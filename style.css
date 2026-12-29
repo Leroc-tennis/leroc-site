@@ -700,3 +700,38 @@ body img:not(.brand-mark){cursor:zoom-in}
 /* Cartes de navigation en bas des pages : titre uniquement */
 .related-hub .hub-card-title-only{justify-content:center;align-items:center;text-align:center;}
 .related-hub .hub-card-title-only .hub-card-title{margin:0;max-width:90%;}
+
+/* Rubrique Le club : grands bandeaux photographiques avec le seul titre */
+.le-club-subpage-hero,
+.hub-hero{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:560px!important;
+  padding:90px clamp(24px,10vw,150px)!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+.le-club-subpage-hero>.eyebrow,
+.le-club-subpage-hero>p:not(.eyebrow),
+.hub-hero>.eyebrow,
+.hub-hero>p:not(.eyebrow){display:none!important}
+.le-club-subpage-hero h1,
+.hub-hero h1{margin:0!important;color:#fff!important}
+.hub-grid>.hub-card{
+  min-height:310px;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hub-grid>.hub-card .hub-card-title{margin:0;max-width:90%;text-align:center}
+@media(max-width:850px){
+  .le-club-subpage-hero,
+  .hub-hero{min-height:460px!important;padding:72px 28px!important}
+}
+@media(max-width:520px){
+  .le-club-subpage-hero,
+  .hub-hero{min-height:410px!important;padding:64px 22px!important}
+  .hub-grid>.hub-card{min-height:250px}
+}
