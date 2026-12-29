@@ -910,62 +910,20 @@ body img:not(.brand-mark){cursor:zoom-in}
 
 
 /* Pied de page LEROC : rouge profond, nuancé et sobre */
-footer.leroc-footer{
-  position:relative;
-  display:block!important;
-  padding:42px clamp(24px,8vw,120px) 42px!important;
-  background:linear-gradient(118deg,#7f1723 0%,#a32632 48%,#861d2a 100%)!important;
-  color:#fff!important;
-}
-.leroc-footer-main{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:48px;
-  max-width:1100px;
-  margin:0 auto;
-  padding:0 36px 0 0;
-}
-.leroc-footer-column h2{
-  margin:0 0 22px;
-  color:#fff;
-  font:800 16px/1.2 Manrope,Arial,sans-serif;
-  text-align:center;
-}
-.leroc-footer-column h2:after{
-  content:"";
-  display:block;
-  width:42px;
-  height:2px;
-  margin:16px auto 0;
-  background:rgba(255,255,255,.72);
-}
+footer.leroc-footer{position:relative;display:block!important;padding:42px clamp(24px,8vw,120px)!important;background:linear-gradient(118deg,#7f1723 0%,#a32632 48%,#861d2a 100%)!important;color:#fff!important}
+.leroc-footer-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:36px;max-width:1100px;margin:0 auto}
+.leroc-footer-column h2{margin:0 0 22px;color:#fff;font:800 16px/1.2 Manrope,Arial,sans-serif;text-align:center}
+.leroc-footer-column h2:after{content:"";display:block;width:42px;height:2px;margin:16px auto 0;background:rgba(255,255,255,.72)}
 .leroc-footer-column nav{display:flex;flex-direction:column;align-items:center;gap:8px}
 .leroc-footer-column nav a{color:#fff;font-size:15px;text-decoration:none}
 .leroc-footer-column nav a:hover,.leroc-footer-follow a:hover{text-decoration:underline;text-underline-offset:4px}
-.leroc-footer-follow .leroc-socials{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:26px;margin:0}
+.leroc-footer-follow .leroc-socials{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:20px;margin:0}
 .leroc-footer-follow .leroc-socials a{display:inline-flex;align-items:center;gap:9px;color:#fff;font-size:15px;font-weight:600}
 .leroc-footer-follow .leroc-social-icon{width:30px;height:30px;flex:0 0 30px}
-.leroc-footer-top{
-  position:absolute;
-  right:clamp(20px,5vw,70px);
-  bottom:22px;
-  display:grid;
-  place-items:center;
-  width:34px;
-  height:34px;
-  padding:0;
-  border:1px solid rgba(255,255,255,.78);
-  border-radius:50%;
-  background:rgba(255,255,255,.06);
-  color:#fff;
-  cursor:pointer;
-}
+.leroc-footer-address{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.leroc-footer-logo{display:block;width:104px;height:104px;object-fit:contain;border-radius:50%;background:#fff}
+.leroc-footer-address p{margin:0;color:#fff;font-size:15px;line-height:1.65}
+.leroc-footer-top{position:absolute;right:clamp(20px,5vw,70px);bottom:18px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
 .leroc-footer-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .leroc-footer-top:hover{background:rgba(255,255,255,.18)}
-@media(max-width:600px){
-  footer.leroc-footer{padding:30px 20px 52px!important}
-  .leroc-footer-main{grid-template-columns:1fr;gap:30px;padding:0}
-  .leroc-footer-column h2{margin-bottom:16px}
-  .leroc-footer-column nav{gap:6px}
-  .leroc-footer-top{right:20px;bottom:12px}
-}
+@media(max-width:700px){footer.leroc-footer{padding:30px 20px 56px!important}.leroc-footer-main{grid-template-columns:1fr;gap:28px}.leroc-footer-column h2{margin-bottom:16px}.leroc-footer-column nav{gap:6px}.leroc-footer-top{right:20px;bottom:12px}}
