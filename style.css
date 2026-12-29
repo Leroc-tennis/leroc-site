@@ -659,3 +659,27 @@ body img:not(.brand-mark){cursor:zoom-in}
 @media(max-width:420px){
  .site-header .site-subnav a.subnav-member{padding:9px 12px!important;font-size:10px!important}
 }
+
+/* Pages d'accueil thématiques et navigation illustrée LEROC */
+.hub-intro{max-width:760px;margin:0 auto 34px;text-align:center;color:#69656a;font-size:16px;line-height:1.75}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1160px;margin:0 auto}
+.hub-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:270px;padding:27px 28px;border-radius:12px;overflow:hidden;color:#fff!important;text-decoration:none!important;background:#4b252d;box-shadow:0 12px 30px #24151a18;transition:transform .22s ease,box-shadow .22s ease}
+.hub-card:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--hub-image);background-position:center;background-size:cover;transition:transform .5s ease}
+.hub-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#160e1260 0%,#1d1018a8 52%,#1b0d13e8 100%)}
+.hub-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px #24151a2b}
+.hub-card:hover:before{transform:scale(1.045)}
+.hub-card-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f6cbd2;margin-bottom:auto}
+.hub-card-title{font:800 clamp(22px,2.4vw,30px)/1.15 Manrope,'DM Sans',sans-serif;margin:42px 0 8px;color:#fff}
+.hub-card-desc{font-size:14px;line-height:1.55;color:#f4edf0;max-width:460px}
+.hub-card-more{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:18px;padding:9px 0 2px;border-bottom:1px solid #ffffffa6;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.hub-card-more:after{content:"＋";font-size:16px;line-height:1}
+.hub-hero{background:linear-gradient(90deg,#241016c9,#24101655),url('images/Couchersoleil.JPG') center 48%/cover no-repeat!important;color:#fff}
+.hub-hero h1,.hub-hero p{color:#fff!important}
+.hub-hero .eyebrow{color:#f7d1d8!important}
+.related-hub{max-width:1160px;margin:0 auto;padding-top:46px;padding-bottom:58px}
+.related-hub .section-heading{text-align:left;margin-bottom:22px}
+.related-hub .hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.related-hub .hub-card{min-height:215px;padding:20px}
+.related-hub .hub-card-title{font-size:21px;margin-top:30px}
+.related-hub .hub-card-desc{font-size:12px}
+@media(max-width:720px){.hub-grid{grid-template-columns:1fr;gap:15px}.hub-card{min-height:230px;padding:22px}.related-hub{padding:32px 18px 42px}.related-hub .hub-grid{grid-template-columns:1fr}.related-hub .hub-card{min-height:185px}}
