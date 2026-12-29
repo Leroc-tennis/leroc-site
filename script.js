@@ -33,21 +33,13 @@
   if (home) {
     home.href = 'index.html';
     home.setAttribute('aria-label', 'Accueil LEROC');
-    home.innerHTML = '<img src="images/Logoleroc.JPG?v=4" alt="LEROC — Accueil">';
+    home.innerHTML = '<img class="brand-mark" src="images/Logoleroc.JPG?v=4" alt="LEROC — Accueil">';
   }
   nav.innerHTML = groups.map(group => {
     if (group.href) return '<a class="nav-link" href="' + group.href + '">' + group.label + '</a>';
     const active = group.items.some(item => item[1] === current);
     return '<div class="nav-dropdown' + (active ? ' active' : '') + '"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">' + group.label + '<span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu">' + group.items.map(item => '<a href="' + item[1] + '"' + (item[1] === current ? ' aria-current="page"' : '') + '>' + item[0] + '</a>').join('') + '</div></div>';
   }).join('');
-  nav.querySelectorAll('.nav-dropdown-toggle').forEach(button => button.addEventListener('click', () => {
-    const parent = button.closest('.nav-dropdown');
-    const opened = parent.classList.toggle('open');
-    button.setAttribute('aria-expanded', String(opened));
-    nav.querySelectorAll('.nav-dropdown').forEach(other => {
-      if (other !== parent) { other.classList.remove('open'); other.querySelector('button').setAttribute('aria-expanded', 'false'); }
-    });
-  }));
   const sub = document.createElement('div');
   sub.className = 'site-subnav';
   sub.innerHTML = '<a href="contacter-club.html">Contact</a><a class="subnav-member" href="espace-adherents.html">Espace adhérents</a>';
