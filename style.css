@@ -834,9 +834,9 @@ body img:not(.brand-mark){cursor:zoom-in}
   align-self:stretch!important;
   width:100%!important;
   min-width:0!important;
-  height:170px!important;
-  min-height:170px!important;
-  padding:12px!important;
+  height:210px!important;
+  min-height:210px!important;
+  padding:3px!important;
   margin:0 0 16px!important;
   border:0!important;
   border-radius:6px!important;
