@@ -33,7 +33,7 @@
   if (home) {
     home.href = 'index.html';
     home.setAttribute('aria-label', 'Accueil LEROC');
-    home.innerHTML = '<img class="brand-mark" src="images/Logoleroc.JPG?v=4" alt="LEROC — Accueil">';
+    home.innerHTML = '<img class="brand-mark" src="images/Logoleroc.JPG?v=4" alt=""><span class="brand-identity"><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span>';
   }
   nav.innerHTML = groups.map(group => {
     if (group.href) return '<a class="nav-link" href="' + group.href + '">' + group.label + '</a>';
