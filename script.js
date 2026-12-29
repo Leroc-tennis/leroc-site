@@ -5,7 +5,7 @@
   if (!header || !nav) return;
   const groups = [
     { label: 'Le club', items: [
-      ['Historique', 'le-club.html'],
+      ['Historique', 'historique.html'],
       ['Installations', 'installations.html'],
       ['Administration du club', 'administration-club.html'],
       ['Enseignants', 'enseignants-dirigeants.html']
