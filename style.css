@@ -863,8 +863,8 @@ body img:not(.brand-mark){cursor:zoom-in}
 }
 .related-hub-plus-four .hub-card{
   min-width:0!important;
-  min-height:230px!important;
-  padding:18px 8px!important;
+  min-height:340px!important;
+  padding:22px 8px!important;
 }
 .related-hub-plus-four .hub-card-title{
   font-size:clamp(14px,1.35vw,18px)!important;
@@ -874,6 +874,6 @@ body img:not(.brand-mark){cursor:zoom-in}
 }
 @media(max-width:520px){
   .related-hub-plus-four .hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
-  .related-hub-plus-four .hub-card{min-height:150px!important;padding:12px 4px!important}
+  .related-hub-plus-four .hub-card{min-height:220px!important;padding:16px 4px!important}
   .related-hub-plus-four .hub-card-title{font-size:12px!important}
 }
