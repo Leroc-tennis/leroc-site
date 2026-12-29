@@ -735,3 +735,10 @@ body img:not(.brand-mark){cursor:zoom-in}
   .hub-hero{min-height:410px!important;padding:64px 22px!important}
   .club-intro .hub-grid>.hub-card{min-height:250px}
 }
+
+
+/* Titres des bandeaux du Club parfaitement centrés */
+.le-club-subpage-hero,
+.hub-hero{align-items:center!important;text-align:center!important}
+.le-club-subpage-hero h1,
+.hub-hero h1{width:100%;text-align:center!important}
