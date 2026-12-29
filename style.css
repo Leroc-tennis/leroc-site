@@ -160,20 +160,7 @@ body main>.photo-preview .club-photo img{height:250px}
 body main>.quick-links>.quick-card{border-top:3px solid var(--red)}
 
 
-/* Pied de page : conserver l'identité LEROC et remplacer les mentions de droite par le logo */
-footer small{display:none!important}
-footer::after{
-  content:"";
-  display:block;
-  width:112px;
-  height:76px;
-  margin-left:auto;
-  flex:0 0 112px;
-  background:url("images/Logo3.PNG") center/contain no-repeat;
-}
-@media(max-width:520px){
-  footer::after{width:88px;height:60px;flex-basis:88px}
-}
+/* Ancien logo de pied de page supprimé : aucun logo à côté de la flèche. */
 
 
 /* Visionneuse commune : grande photo fixe, fermée au prochain clic n'importe où */
