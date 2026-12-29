@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#b5122b">
   <meta name="description" content="Les partenaires du LEROC — Lesperon Raquette Onesse Club.">
   <title>Partenaires — LEROC</title>
-  <link rel="stylesheet" href="style.css?v=20261230-pied-page2">
+  <link rel="stylesheet" href="style.css?v=20261230-pied-page3">
   <style>
     .partners-intro{max-width:850px}
     .partners-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
@@ -59,7 +59,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261220-partenaires"></script>
   <script src="access-control.js?v=20261220-partenaires"></script>
-  <script src="script.js?v=20261230-pied-page2"></script>
+  <script src="script.js?v=20261230-pied-page3"></script>
   <script>
   (async function(){
     const grid=document.getElementById('partners-grid');
@@ -70,7 +70,7 @@
     if(!data||!data.length){const empty=document.createElement('p');empty.className='partner-empty';empty.textContent='Les partenaires du LEROC seront présentés ici prochainement.';grid.append(empty);return;}
     data.forEach(item=>{
       const card=document.createElement('article');card.className='partner-panel';
-      if(item.logo_url){const img=document.createElement('img');img.src=item.logo_url;img.alt='Logo de '+item.name;img.loading='lazy';img.style.css?v=20261230-pied-page2Text='display:block;width:100%;max-width:220px;max-height:120px;object-fit:contain;margin:0 0 16px';card.append(img);}
+      if(item.logo_url){const img=document.createElement('img');img.src=item.logo_url;img.alt='Logo de '+item.name;img.loading='lazy';img.style.css?v=20261230-pied-page3'display:block;width:100%;max-width:220px;max-height:120px;object-fit:contain;margin:0 0 16px';card.append(img);}
       const title=document.createElement('h3');title.textContent=item.name;card.append(title);
       if(item.activity){const activity=document.createElement('p');activity.style.fontWeight='700';activity.textContent=item.activity;card.append(activity);}
       if(item.description){const desc=document.createElement('p');desc.textContent=item.description;card.append(desc);}
