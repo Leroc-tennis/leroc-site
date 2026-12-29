@@ -742,3 +742,12 @@ body img:not(.brand-mark){cursor:zoom-in}
 .hub-hero{align-items:center!important;text-align:center!important}
 .le-club-subpage-hero h1,
 .hub-hero h1{width:100%;text-align:center!important}
+
+
+/* Accueil : intitulés de navigation plus lisibles dans le bandeau blanc */
+.site-header>.main-nav>a,
+.site-header>.main-nav .nav-dropdown-toggle{font-size:15px!important}
+@media(max-width:850px){
+ .site-header>.main-nav>a,
+ .site-header>.main-nav .nav-dropdown-toggle{font-size:15px!important}
+}
