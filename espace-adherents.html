@@ -8,20 +8,46 @@
   <title>Espace adhérents — LEROC</title>
   <link rel="stylesheet" href="style.css?v=20261219-rougeglobal">
   <style>
-    .auth-wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-    .auth-card{border:1px solid var(--line);border-radius:5px;padding:26px;background:#fff}
-    .auth-card h2{font:800 25px Manrope,sans-serif;margin:0 0 8px}
-    .auth-card>p{color:var(--muted);font-size:14px}
-    .auth-form{display:grid;gap:13px;margin-top:20px}
-    .auth-form label{display:grid;gap:5px;font-size:13px;font-weight:700}
-    .auth-form input{width:100%;padding:12px;border:1px solid #d9d6d2;border-radius:3px;font:inherit;font-size:15px}
-    .auth-form input:focus{outline:2px solid #b5122b33;border-color:var(--red)}
-    .auth-submit{border:0;border-radius:3px;background:var(--red);color:#fff;padding:13px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
-    .auth-submit:disabled{opacity:.6;cursor:wait}
-    .auth-message{margin-top:16px;padding:12px 14px;border-left:3px solid var(--red);background:var(--cream);font-size:14px;white-space:pre-line}
+    main{background:#f7f5f2;padding-bottom:54px}
+    .page-hero{position:relative;overflow:hidden;text-align:center;padding:64px 22px 58px;background:linear-gradient(120deg,#781326 0%,#a91630 58%,#c52b42 100%);color:#fff}
+    .page-hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff25;border-radius:50%;right:-95px;top:-180px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+    .page-hero .eyebrow{color:#ffd9df;letter-spacing:.16em;font-weight:800;font-size:11px;text-transform:uppercase}
+    .page-hero h1{color:#fff;font-size:clamp(34px,5vw,52px);margin:10px 0 12px}
+    .page-hero>p:last-child{color:#fff;font-size:16px;max-width:620px;margin:0 auto;opacity:.9}
+    .content-section.club-intro{max-width:1180px;margin:0 auto;padding:44px 24px 0}
+    .section-heading{text-align:center;margin-bottom:12px}
+    .section-heading h2{font-size:clamp(25px,3vw,34px);color:#262329;margin:6px 0}
+    .section-heading .eyebrow{color:#a91630;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+    .intro{max-width:760px;margin:0 auto 30px;text-align:center;color:#69656a;line-height:1.7;font-size:15px}
+    .auth-wrap{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
+    .auth-card{position:relative;border:1px solid #e9e3df;border-radius:16px;padding:30px;background:#fff;box-shadow:0 12px 34px #34212a0b}
+    .auth-card:first-child{border-top:4px solid #a91630}
+    .auth-card:last-child{border-top:4px solid #d5c7c1}
+    .auth-card h2{font:800 25px Manrope,sans-serif;color:#29252a;margin:0 0 8px}
+    .auth-card>p{color:#777078;font-size:14px;line-height:1.55}
+    .auth-form{display:grid;gap:14px;margin-top:22px}
+    .auth-form label{display:grid;gap:7px;color:#403b40;font-size:13px;font-weight:750}
+    .auth-form input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #ded9d6;border-radius:8px;background:#fcfbfa;color:#29252a;font:inherit;font-size:15px;transition:border-color .18s,box-shadow .18s}
+    .auth-form input:focus{outline:0;border-color:#ad1932;box-shadow:0 0 0 3px #ad19321a;background:#fff}
+    .auth-submit{border:0;border-radius:8px;background:#a91630;color:#fff;padding:14px 18px;font:800 14px 'DM Sans',sans-serif;cursor:pointer;transition:background .18s,transform .18s}
+    .auth-submit:hover{background:#801327;transform:translateY(-1px)}
+    .auth-submit:disabled{opacity:.6;cursor:wait;transform:none}
+    #login-form .auth-submit{width:100%;margin-top:3px}
+    #signup-form .auth-submit{margin-top:4px}
+    #reset-request-form{border-top:1px solid #eee8e5;padding-top:18px;margin-top:24px}
+    #reset-request-form .auth-submit{background:#f4eeee;color:#8f1830}
+    #reset-request-form .auth-submit:hover{background:#eadfe1}
+    .auth-message{margin-top:16px;padding:13px 15px;border-radius:8px;border-left:3px solid #a91630;background:#fbf2f3;color:#4e4246;font-size:14px;white-space:pre-line}
     .auth-message:empty{display:none}
-    .auth-note{font-size:12px!important;color:var(--muted)!important}
-    @media(max-width:700px){.auth-wrap{grid-template-columns:1fr}}
+    .auth-note{font-size:12px!important;color:#827b80!important;line-height:1.55}
+    .content-section>.text-link,.content-section>p:last-child a{color:#9e1730;font-weight:700}
+    @media(max-width:760px){
+      .page-hero{padding:48px 18px 44px}
+      .content-section.club-intro{padding:32px 16px 0}
+      .auth-wrap{grid-template-columns:1fr;gap:18px}
+      .auth-card{padding:23px 20px;border-radius:13px}
+      .auth-card h2{font-size:23px}
+    }
   </style>
 </head>
 <body>
