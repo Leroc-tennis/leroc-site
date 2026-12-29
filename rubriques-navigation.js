@@ -29,7 +29,7 @@
  }
  if(!group)return;
  if(current==="actu-tennis.html")return;
- const fourCardPages=["liens-utiles.html","galaxie-tennis.html","boutique.html","galerie-photos.html"];
+ const fourCardPages=["liens-utiles.html","galaxie-tennis.html","boutique.html","galerie-photos.html","documents-utiles.html"];
  const relatedByPage={
   "liens-utiles.html":[
    ["Boutique","boutique.html","images/Logoleroc.JPG"],
@@ -54,6 +54,12 @@
    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
    ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
+  ],
+  "documents-utiles.html":[
+   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
+   ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"],
+   ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"]
   ]
  };
  const relatedItems=relatedByPage[current]||group.filter(item=>item[1]!==current).slice(0,3);
