@@ -393,9 +393,6 @@ if (signupForm && loginForm) {
           </a>
         </div>
       </section>
-    </div>
-    <div class="leroc-footer-bottom">
-      <span>© LEROC — Lesperon Raquette Onesse Club</span>
       <button class="leroc-footer-top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
       </button>
