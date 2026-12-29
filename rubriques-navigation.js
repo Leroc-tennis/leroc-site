@@ -28,21 +28,37 @@
   if(items.some(item=>item[1]===current)){group=items;break;}
  }
  if(!group)return;
- const relatedItems=(current==="liens-utiles.html" || current==="galaxie-tennis.html")
-  ? (current==="liens-utiles.html" ? [
-    ["Boutique","boutique.html","images/Logoleroc.JPG"],
-    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
-    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
-    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"]
-   ] : [
-    ["Boutique","boutique.html","images/Logoleroc.JPG"],
-    ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
-    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
-    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"]
-   ])
-  : group.filter(item=>item[1]!==current).slice(0,3);
+ if(current==="actu-tennis.html")return;
+ const fourCardPages=["liens-utiles.html","galaxie-tennis.html","boutique.html","galerie-photos.html"];
+ const relatedByPage={
+  "liens-utiles.html":[
+   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
+   ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
+   ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"]
+  ],
+  "galaxie-tennis.html":[
+   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
+   ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
+   ["Documents utiles","documents-utiles.html","images/Repastables.JPG"]
+  ],
+  "boutique.html":[
+   ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
+   ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
+   ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
+   ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
+  ],
+  "galerie-photos.html":[
+   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
+   ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
+   ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
+  ]
+ };
+ const relatedItems=relatedByPage[current]||group.filter(item=>item[1]!==current).slice(0,3);
  const section=document.createElement("section");
- section.className="related-hub content-section"+((current==="liens-utiles.html" || current==="galaxie-tennis.html")?" related-hub-plus-four":"");
+ section.className="related-hub content-section"+(fourCardPages.includes(current)?" related-hub-plus-four":"");
  const heading=document.createElement("div");
  heading.className="section-heading";
  const grid=document.createElement("div");
