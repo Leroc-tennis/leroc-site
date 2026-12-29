@@ -2,34 +2,51 @@
 (function(){
  const groups={
   club:[
-   ["Historique","historique.html","images/Couchersoleil.JPG","Les grandes étapes de la vie du club."],
-   ["Installations","installations.html","images/Courtdeux.jpg","Deux communes, six courts et un club-house."],
-   ["Administration du club","administration-club.html","images/Repasmonde.JPG","Le bureau, les commissions et l’organisation."],
-   ["Enseignants","enseignants-dirigeants.html","images/Publiczen.JPG","Les enseignants et les bénévoles du LEROC."]
+   ["Historique","historique.html","images/Couchersoleil.JPG"],
+   ["Installations","installations.html","images/Courtdeux.jpg"],
+   ["Administration du club","administration-club.html","images/Repasmonde.JPG"],
+   ["Enseignants","enseignants-dirigeants.html","images/Publiczen.JPG"]
   ],
   competitions:[
-   ["Équipes jeunes","equipes-jeunes.html","images/Supporters.JPG","Les jeunes du LEROC en compétition."],
-   ["Équipes adultes","equipes-adultes.html","images/Doubleun.JPG","Les équipes adultes et leurs rencontres."],
-   ["Tournois","tournois.html","images/Lerocenfinale.JPG","Les rendez-vous sportifs du club."],
-   ["Classements","classements.html","images/NTCofficielle.jpeg","Suivre les classements des joueurs."]
+   ["Équipes jeunes","equipes-jeunes.html","images/Supporters.JPG"],
+   ["Équipes adultes","equipes-adultes.html","images/Doubleun.JPG"],
+   ["Tournois","tournois.html","images/Lerocenfinale.JPG"],
+   ["Classements","classements.html","images/NTCofficielle.jpeg"]
   ],
   plus:[
-   ["Boutique","boutique.html","images/Logoleroc.JPG","Les articles aux couleurs du club."],
-   ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG","L’apprentissage et la progression des jeunes."],
-   ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG","Les dernières nouvelles du tennis."],
-   ["Galerie photos","galerie-photos.html","images/Repasexter.JPG","Les images de la vie du LEROC."],
-   ["Documents utiles","documents-utiles.html","images/Repastables.JPG","Les documents pratiques du club."],
-   ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg","Les sites et services utiles."]
+   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
+   ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
+   ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
+   ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
+   ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
   ]
  };
  const current=location.pathname.split("/").pop();
  let group=null;
- for(const [key,items] of Object.entries(groups)){if(items.some(x=>x[1]===current)){group=items;break;}}
+ for(const items of Object.values(groups)){
+  if(items.some(item=>item[1]===current)){group=items;break;}
+ }
  if(!group)return;
- const relatedItems=group.filter(x=>x[1]!==current).slice(0,3);
+ const relatedItems=group.filter(item=>item[1]!==current).slice(0,3);
  const section=document.createElement("section");
  section.className="related-hub content-section";
- section.innerHTML='<div class="section-heading"><p class="eyebrow">À découvrir également</p></div><div class="hub-grid">'+relatedItems.map(x=>'<a class="hub-card hub-card-title-only" href="'+x[1]+'" style="--hub-image:url(\\''+x[2]+'\\')"><span class="hub-card-title">'+x[0]+'</span></a>').join("")+'</div>';
+ const heading=document.createElement("div");
+ heading.className="section-heading";
+ const grid=document.createElement("div");
+ grid.className="hub-grid";
+ relatedItems.forEach(item=>{
+  const link=document.createElement("a");
+  link.className="hub-card hub-card-title-only";
+  link.href=item[1];
+  link.style.setProperty("--hub-image",'url("'+item[2]+'")');
+  const title=document.createElement("span");
+  title.className="hub-card-title";
+  title.textContent=item[0];
+  link.appendChild(title);
+  grid.appendChild(link);
+ });
+ section.append(heading,grid);
  const main=document.querySelector("main");
  if(main)main.appendChild(section);
 })();
