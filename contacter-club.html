@@ -8,16 +8,16 @@
   <title>Contacter le club — LEROC</title>
   <link rel="stylesheet" href="style.css?v=20261229-photo-bandeaux1">
   <style>
-    .contact-wrap{max-width:900px;margin:0 auto}
+    .contact-wrap{width:100%;max-width:1100px;margin:0 auto}
     .contact-intro{max-width:720px;color:var(--muted);font-size:16px}
-    .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.contact-reason{display:contents}.contact-reason>h2{grid-column:1/-1;margin-top:28px}
+    .contact-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;width:100%}
     .contact-card{padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff;border-radius:4px}
     .contact-card .kind{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--red);margin:0 0 8px}
-    .contact-reason>h2{font:700 22px Manrope,sans-serif;margin:0 0 12px}.contact-card h3{font:700 18px Manrope,sans-serif;margin:0 0 8px}
+    .contact-card h3{font:700 18px Manrope,sans-serif;margin:0 0 8px}
     .contact-card p{margin:0;color:var(--muted);overflow-wrap:anywhere}
     .contact-card a{color:var(--red);font-weight:600;text-decoration:none}
     .contact-empty{margin-top:24px;padding:18px;background:var(--cream);color:var(--muted)}
-    @media(max-width:700px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.contact-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -62,25 +62,18 @@
     if(!data||!data.length){const empty=document.createElement('p');empty.className='contact-empty';empty.textContent='Les coordonnées du club seront publiées prochainement.';grid.append(empty);return;}
     const labels={email:'E-mail',telephone:'Téléphone',phone:'Téléphone',adresse:'Adresse',address:'Adresse',site:'Site internet',website:'Site internet',facebook:'Facebook',instagram:'Instagram',autre:'Autre',other:'Autre'};
     const reasons=Object.fromEntries((reasonError?[]:(reasonData||[])).map(reason=>[reason.slug,reason.label]));
-    const groups=new Map();
-    data.forEach(item=>{const key=item.contact_reason||'questions-generales';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);});
-    groups.forEach((items,key)=>{
-      const section=document.createElement('section');section.className='contact-reason';
-      const sectionTitle=document.createElement('h2');sectionTitle.textContent=reasons[key]||key.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());section.append(sectionTitle);
-      items.forEach(item=>{
+    data.forEach(item=>{
       const card=document.createElement('article');card.className='contact-card';
       const kind=document.createElement('p');kind.className='kind';kind.textContent=labels[item.contact_type]||'Contact';
       const heading=document.createElement('h3');heading.textContent=item.name||'Coordonnée du club';
       const value=document.createElement('p');const raw=(item.contact_value||'').trim();
       let href='';
       if(item.contact_type==='email') href='mailto:'+raw;
-      else if(['phone','telephone'].includes(item.contact_type)) href='tel:'+raw.replace(/[^+\d]/g,'');
+      else if(['phone','telephone'].includes(item.contact_type)) href='tel:'+raw.replace(/[^+\\d]/g,'');
       else if(['website','site','facebook','instagram'].includes(item.contact_type)&&(raw.startsWith('https://')||raw.startsWith('http://'))) href=raw;
       if(href){const a=document.createElement('a');a.href=href;a.textContent=raw;if(/^https?:/.test(href))a.target='_blank',a.rel='noopener noreferrer';value.append(a);}
       else value.textContent=raw;
-      card.append(kind,heading,value);section.append(card);
-      });
-      grid.append(section);
+      card.append(kind,heading,value);grid.append(card);
     });
     } catch (e) {
       console.error('Erreur affichage contacts LEROC:', e);
