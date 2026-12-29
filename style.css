@@ -826,3 +826,29 @@ body img:not(.brand-mark){cursor:zoom-in}
 @media(max-width:600px){
   .useful-link-card .useful-link-logo.mairie-photo{height:190px!important;min-height:190px!important}
 }
+
+
+/* Logos officiels des quatre organismes dans les cartes Liens utiles */
+.useful-link-card .useful-link-logo.official-logo{
+  display:flex!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:170px!important;
+  min-height:170px!important;
+  padding:12px!important;
+  margin:0 0 16px!important;
+  border:0!important;
+  border-radius:6px!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+.useful-link-card .useful-link-logo.official-logo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
