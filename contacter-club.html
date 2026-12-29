@@ -64,7 +64,7 @@
     const reasons=Object.fromEntries((reasonError?[]:(reasonData||[])).map(reason=>[reason.slug,reason.label]));
     data.forEach(item=>{
       const card=document.createElement('article');card.className='contact-card';
-      const kind=document.createElement('p');kind.className='kind';kind.textContent=labels[item.contact_type]||'Contact';
+      const kind=document.createElement('p');kind.className='kind';kind.textContent=(item.title||'').trim()||labels[item.contact_type]||'Contact';
       const heading=document.createElement('h3');heading.textContent=item.name||'Coordonnée du club';
       const value=document.createElement('p');const raw=(item.contact_value||'').trim();
       let href='';
