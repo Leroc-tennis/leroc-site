@@ -405,3 +405,14 @@ body img:not(.brand-mark){cursor:zoom-in}
  .site-header .site-subnav{order:4;flex:1 0 100%;padding:10px 0 12px;gap:28px}
 }
 @media(max-width:420px){.site-header .site-subnav{justify-content:center;gap:22px}}
+
+
+/* Menus déroulants : zone de survol continue pour éviter leur fermeture au déplacement */
+@media(min-width:851px){
+ .nav-dropdown-menu{top:100%;padding-top:12px;background-clip:padding-box}
+ .nav-dropdown-menu::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;transform:translateY(-100%);background:transparent}
+ .nav-dropdown{padding-bottom:0}
+ .nav-dropdown-menu a{position:relative}
+ .nav-dropdown:hover .nav-dropdown-menu,
+ .nav-dropdown:focus-within .nav-dropdown-menu{display:flex;flex-direction:column}
+}
