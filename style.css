@@ -753,12 +753,17 @@ body img:not(.brand-mark){cursor:zoom-in}
 }
 
 
-/* Navigation principale : conserver les espacements et décaler légèrement vers la gauche */
+/* Navigation principale : garder une répartition aérée et décaler très légèrement à gauche */
 @media(min-width:851px){
  .site-header>.main-nav{
   justify-content:space-evenly!important;
   gap:clamp(10px,2vw,30px)!important;
   margin-left:0!important;
-  transform:translateX(-10px);
+  transform:translateX(-8px);
+ }
+ /* Le menu Plus s'ouvre vers la gauche pour rester entièrement visible */
+ .site-header>.main-nav>.nav-dropdown:last-child .nav-dropdown-menu{
+  left:auto!important;
+  right:0!important;
  }
 }
