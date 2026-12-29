@@ -44,6 +44,50 @@
   sub.className = 'site-subnav';
   sub.innerHTML = '<a href="contacter-club.html">Contact</a><a class="subnav-member" href="espace-adherents.html">Espace adhérents</a>';
   header.appendChild(sub);
+  // Menus déroulants : fermeture différée pour laisser le temps de rejoindre le sous-menu.
+  nav.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+    let closeTimer = null;
+    const button = dropdown.querySelector('.nav-dropdown-toggle');
+    const openMenu = () => {
+      if (closeTimer) window.clearTimeout(closeTimer);
+      dropdown.classList.add('open');
+      if (button) button.setAttribute('aria-expanded', 'true');
+    };
+    const scheduleClose = () => {
+      if (closeTimer) window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        dropdown.classList.remove('open');
+        if (button) button.setAttribute('aria-expanded', 'false');
+      }, 650);
+    };
+    dropdown.addEventListener('mouseenter', openMenu);
+    dropdown.addEventListener('mouseleave', scheduleClose);
+    dropdown.addEventListener('focusin', openMenu);
+    dropdown.addEventListener('focusout', event => {
+      if (!dropdown.contains(event.relatedTarget)) scheduleClose();
+    });
+    if (button) button.addEventListener('click', event => {
+      event.preventDefault();
+      if (dropdown.classList.contains('open')) {
+        dropdown.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+      } else {
+        nav.querySelectorAll('.nav-dropdown.open').forEach(other => {
+          other.classList.remove('open');
+          const otherButton = other.querySelector('.nav-dropdown-toggle');
+          if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+        });
+        openMenu();
+      }
+    });
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) nav.querySelectorAll('.nav-dropdown.open').forEach(dropdown => {
+      dropdown.classList.remove('open');
+      const button = dropdown.querySelector('.nav-dropdown-toggle');
+      if (button) button.setAttribute('aria-expanded', 'false');
+    });
+  });
   const toggle = header.querySelector('.menu-toggle');
   if (toggle) {
     toggle.addEventListener('click', () => {
