@@ -18,7 +18,7 @@
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG","L’apprentissage et la progression des jeunes."],
    ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG","Les dernières nouvelles du tennis."],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG","Les images de la vie du LEROC."],
-   ["Documents utiles","documents-utiles.html","images/Clubhouse.heic","Les documents pratiques du club."],
+   ["Documents utiles","documents-utiles.html","images/Repastables.JPG","Les documents pratiques du club."],
    ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg","Les sites et services utiles."]
   ]
  };
