@@ -877,3 +877,33 @@ body img:not(.brand-mark){cursor:zoom-in}
   .related-hub-plus-four .hub-card{min-height:220px!important;padding:16px 4px!important}
   .related-hub-plus-four .hub-card-title{font-size:12px!important}
 }
+
+
+/* Bandeaux photo harmonisés sur toutes les pages intérieures */
+.page-hero.themed-page-hero{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+  min-height:560px!important;
+  padding:90px clamp(24px,10vw,150px)!important;
+  color:#fff!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+.page-hero.themed-page-hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(18,15,17,.62),rgba(18,15,17,.30));
+  pointer-events:none;
+}
+.page-hero.themed-page-hero>*{position:relative;z-index:1}
+.page-hero.themed-page-hero h1{color:#fff!important;margin:0!important}
+.page-hero.themed-page-hero .eyebrow{color:#f7d1d8!important}
+.page-hero.themed-page-hero p:last-child{color:#fff!important}
+@media(max-width:850px){.page-hero.themed-page-hero{min-height:460px!important;padding:72px 28px!important}}
+@media(max-width:520px){.page-hero.themed-page-hero{min-height:410px!important;padding:64px 22px!important}}
