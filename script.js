@@ -391,7 +391,7 @@ if (signupForm && loginForm) {
     'resultats.html':'images/Lerocenfinale.JPG',
     'tournois.html':'images/Courtdeux.jpg',
     'liens-utiles.html':'images/Courtdeux.jpg',
-    'boutique.html':'images/Doubleun.JPG',
+    'boutique.html':'images/Casquette.jpg?v=20261229',
     'documents-utiles.html':'images/Repastables.JPG',
     'galerie-photos.html':'images/Couchersoleil.JPG',
     'galaxie-tennis.html':'images/Chocolatnoel.JPG',
