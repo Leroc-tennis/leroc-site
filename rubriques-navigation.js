@@ -28,9 +28,16 @@
   if(items.some(item=>item[1]===current)){group=items;break;}
  }
  if(!group)return;
- const relatedItems=group.filter(item=>item[1]!==current).slice(0,3);
+ const relatedItems=current==="liens-utiles.html"
+  ? [
+    ["Boutique","boutique.html","images/Logoleroc.JPG"],
+    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
+    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
+    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"]
+   ]
+  : group.filter(item=>item[1]!==current).slice(0,3);
  const section=document.createElement("section");
- section.className="related-hub content-section";
+ section.className="related-hub content-section"+(current==="liens-utiles.html"?" related-hub-plus-four":"");
  const heading=document.createElement("div");
  heading.className="section-heading";
  const grid=document.createElement("div");
