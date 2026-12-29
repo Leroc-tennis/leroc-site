@@ -664,8 +664,8 @@ body img:not(.brand-mark){cursor:zoom-in}
 .hub-intro{max-width:760px;margin:0 auto 34px;text-align:center;color:#69656a;font-size:16px;line-height:1.75}
 .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1160px;margin:0 auto}
 .hub-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:270px;padding:27px 28px;border-radius:12px;overflow:hidden;color:#fff!important;text-decoration:none!important;background:#4b252d;box-shadow:0 12px 30px #24151a18;transition:transform .22s ease,box-shadow .22s ease}
-.hub-card:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--hub-image);background-position:center;background-size:cover;transition:transform .5s ease}
-.hub-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#160e1260 0%,#1d1018a8 52%,#1b0d13e8 100%)}
+.hub-card:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--hub-image);background-position:center;background-size:cover;filter:brightness(1.2) saturate(1.08);transition:transform .5s ease}
+.hub-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#160e1218 0%,#1d10183d 52%,#1b0d136b 100%)}
 .hub-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px #24151a2b}
 .hub-card:hover:before{transform:scale(1.045)}
 .hub-card-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f6cbd2;margin-bottom:auto}
