@@ -4,13 +4,13 @@
   const nav = document.querySelector('#main-nav');
   if (!header || !nav) return;
   const groups = [
-    { label: 'Le club', items: [
+    { label: 'Le club', href: 'le-club.html', items: [
       ['Historique', 'historique.html'],
       ['Installations', 'installations.html'],
       ['Administration du club', 'administration-club.html'],
       ['Enseignants', 'enseignants-dirigeants.html']
     ]},
-    { label: 'Compétitions', items: [
+    { label: 'Compétitions', href: 'competitions.html', items: [
       ['Équipes jeunes', 'equipes-jeunes.html'],
       ['Équipes adultes', 'equipes-adultes.html'],
       ['Tournois', 'tournois.html'],
@@ -18,7 +18,7 @@
     ]},
     { label: 'Actualités', href: 'actualites.html' },
     { label: 'Partenaires', href: 'partenaires.html' },
-    { label: 'Plus', items: [
+    { label: 'Plus', href: 'plus.html', items: [
       ['Boutique', 'boutique.html'],
       ['École de tennis', 'galaxie-tennis.html'],
       ['L’actu pro du tennis', 'actu-tennis.html'],
@@ -36,9 +36,11 @@
     home.innerHTML = '<img class="brand-mark" src="images/Logoleroc.JPG?v=4" alt=""><span class="brand-identity"><strong>LEROC</strong><small>Lesperon Raquette Onesse Club</small></span>';
   }
   nav.innerHTML = groups.map(group => {
-    if (group.href) return '<a class="nav-link" href="' + group.href + '">' + group.label + '</a>';
-    const active = group.items.some(item => item[1] === current);
-    return '<div class="nav-dropdown' + (active ? ' active' : '') + '"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">' + group.label + '<span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu">' + group.items.map(item => '<a href="' + item[1] + '"' + (item[1] === current ? ' aria-current="page"' : '') + '>' + item[0] + '</a>').join('') + '</div></div>';
+    if (group.items) {
+      const active = group.href === current || group.items.some(item => item[1] === current);
+      return '<div class="nav-dropdown' + (active ? ' active' : '') + '"><a class="nav-dropdown-toggle" href="' + group.href + '">' + group.label + '<span aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu">' + group.items.map(item => '<a href="' + item[1] + '"' + (item[1] === current ? ' aria-current="page"' : '') + '>' + item[0] + '</a>').join('') + '</div></div>';
+    }
+    return '<a class="nav-link" href="' + group.href + '">' + group.label + '</a>';
   }).join('');
   const sub = document.createElement('div');
   sub.className = 'site-subnav';
@@ -66,20 +68,7 @@
     dropdown.addEventListener('focusout', event => {
       if (!dropdown.contains(event.relatedTarget)) scheduleClose();
     });
-    if (button) button.addEventListener('click', event => {
-      event.preventDefault();
-      if (dropdown.classList.contains('open')) {
-        dropdown.classList.remove('open');
-        button.setAttribute('aria-expanded', 'false');
-      } else {
-        nav.querySelectorAll('.nav-dropdown.open').forEach(other => {
-          other.classList.remove('open');
-          const otherButton = other.querySelector('.nav-dropdown-toggle');
-          if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
-        });
-        openMenu();
-      }
-    });
+
   });
   document.addEventListener('click', event => {
     if (!nav.contains(event.target)) nav.querySelectorAll('.nav-dropdown.open').forEach(dropdown => {
