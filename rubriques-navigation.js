@@ -32,13 +32,13 @@
  const fourCardPages=["liens-utiles.html","galaxie-tennis.html","boutique.html","galerie-photos.html","documents-utiles.html"];
  const relatedByPage={
   "liens-utiles.html":[
-   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Boutique","boutique.html","images/Casquette.jpg?v=20261229"],
    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"]
   ],
   "galaxie-tennis.html":[
-   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Boutique","boutique.html","images/Casquette.jpg?v=20261229"],
    ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"]
@@ -50,13 +50,13 @@
    ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
   ],
   "galerie-photos.html":[
-   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Boutique","boutique.html","images/Casquette.jpg?v=20261229"],
    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
    ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
   ],
   "documents-utiles.html":[
-   ["Boutique","boutique.html","images/Logoleroc.JPG"],
+   ["Boutique","boutique.html","images/Casquette.jpg?v=20261229"],
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
    ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"]
