@@ -416,3 +416,51 @@ body img:not(.brand-mark){cursor:zoom-in}
  .nav-dropdown:hover .nav-dropdown-menu,
  .nav-dropdown:focus-within .nav-dropdown-menu{display:flex;flex-direction:column}
 }
+
+
+/* Identité LEROC dans le bandeau principal */
+.site-header .brand{
+ display:flex;
+ align-items:center;
+ align-self:stretch;
+ gap:13px;
+ min-height:94px;
+ text-decoration:none;
+}
+.site-header .brand img.brand-mark{
+ width:92px;
+ height:92px;
+ max-height:100%;
+ object-fit:contain;
+ flex:0 0 auto;
+}
+.site-header .brand-identity{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:4px;
+ color:#242528;
+ white-space:nowrap;
+}
+.site-header .brand-identity strong{
+ font:900 23px/1 Manrope,'DM Sans',sans-serif;
+ letter-spacing:.075em;
+ color:#a71932;
+}
+.site-header .brand-identity small{
+ font:700 10px/1.35 Manrope,'DM Sans',sans-serif;
+ letter-spacing:.045em;
+ color:#45464a;
+}
+@media(max-width:850px){
+ .site-header .brand{min-height:66px;gap:8px}
+ .site-header .brand img.brand-mark{width:64px;height:64px}
+ .site-header .brand-identity strong{font-size:18px}
+ .site-header .brand-identity small{font-size:8px;white-space:normal;max-width:155px}
+}
+@media(max-width:420px){
+ .site-header .brand{gap:6px}
+ .site-header .brand img.brand-mark{width:56px;height:56px}
+ .site-header .brand-identity strong{font-size:16px}
+ .site-header .brand-identity small{font-size:7px;max-width:135px}
+}
