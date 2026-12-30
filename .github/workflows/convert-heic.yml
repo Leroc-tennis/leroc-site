@@ -1,0 +1,46 @@
+name: Convert HEIC images to PNG
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/*.heic"
+      - ".github/workflows/convert-heic.yml"
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install HEIC support
+        run: pip install pillow pillow-heif
+      - name: Convert images
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import pillow_heif
+          pillow_heif.register_heif_opener()
+          for source in Path("images").iterdir():
+              if source.suffix.lower() == ".heic":
+                  target = source.with_suffix(".png")
+                  with Image.open(source) as image:
+                      image.save(target, format="PNG", optimize=True)
+                  print(f"{source} -> {target}")
+          PY
+      - name: Commit PNG files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/*.png
+          if git diff --cached --quiet; then
+            echo "No converted images to commit"
+            exit 0
+          fi
+          git commit -m "Convert HEIC photos to PNG"
+          git push
