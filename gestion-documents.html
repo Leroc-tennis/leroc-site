@@ -35,7 +35,7 @@
         <button id="upload-button" class="upload-button" type="button" disabled>Envoyer les documents</button>
         <p id="upload-status" class="upload-status" aria-live="polite"></p>
         <p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p>
-        <div class="upload-panel" style="margin-top:22px">
+        <div id="ca-upload-panel" class="upload-panel" style="margin-top:22px" hidden>
           <h2>Documents confidentiels du CA</h2>
           <p>Ajoutez ici les PDF réservés aux membres du conseil d’administration. Ils seront stockés dans un espace privé, distinct des documents publics du club.</p>
           <label for="ca-document-title">Nom du document</label>
@@ -74,6 +74,8 @@
       }
       message.textContent = "Accès administrateur autorisé.";
       panel.hidden = false;
+      const caUploadPanel = document.getElementById('ca-upload-panel');
+      caUploadPanel.hidden = false;
       const caTitle = document.getElementById('ca-document-title');
       const caFile = document.getElementById('ca-document-file');
       const caButton = document.getElementById('ca-upload-button');
