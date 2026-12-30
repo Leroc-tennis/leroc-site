@@ -3,9 +3,9 @@
  const groups={
   club:[
    ["Historique","historique.html","images/Couchersoleil.JPG"],
-   ["Installations","installations.html","images/Courtdeux.jpg"],
-   ["Administration du club","administration-club.html","images/Repasmonde.JPG"],
-   ["Enseignants","enseignants-dirigeants.html","images/Publiczen.JPG"]
+   ["Installations","installations.html","images/Nuit terrain.jpg"],
+   ["Administration du club","administration-club.html","images/Bâche leroc.png"],
+   ["Enseignants","enseignants-dirigeants.html","images/Terre battue.jpg"]
   ],
   competitions:[
    ["Équipes jeunes","equipes-jeunes.html","images/Supporters.JPG"],
