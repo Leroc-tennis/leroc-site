@@ -937,3 +937,21 @@ body main>.page-hero.competitions-hero{
 .hub-hero h1{
   text-transform:uppercase!important;
 }
+
+
+/* Bandeaux principaux : ne conserver que le titre, sans surtitre, texte ni bouton */
+.hero-content>.eyebrow,
+.hero-content>p,
+.hero-content>.button,
+.home-hero-content>.eyebrow,
+.home-hero-content>p,
+.home-hero-content>.home-hero-actions,
+.home-hero-caption,
+.page-hero>.eyebrow,
+.page-hero>p,
+.le-club-subpage-hero>.eyebrow,
+.le-club-subpage-hero>p,
+.hub-hero>.eyebrow,
+.hub-hero>p{
+  display:none!important;
+}
