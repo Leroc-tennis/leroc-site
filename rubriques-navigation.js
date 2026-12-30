@@ -16,7 +16,7 @@
   plus:[
    ["Boutique","boutique.html","images/Casquette.jpg"],
    ["École de tennis","galaxie-tennis.html","images/Chocolatnoel.JPG"],
-   ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
+   ["Actu du tennis Pro","actu-tennis.html","images/Doubleun.JPG"],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"],
    ["Liens utiles","liens-utiles.html","images/Courtdeux.jpg"]
@@ -39,7 +39,7 @@
   ],
   "galaxie-tennis.html":[
    ["Boutique","boutique.html","images/Casquette.jpg?v=20261229"],
-   ["L’actu pro du tennis","actu-tennis.html","images/Doubleun.JPG"],
+   ["Actu du tennis Pro","actu-tennis.html","images/Doubleun.JPG"],
    ["Galerie photos","galerie-photos.html","images/Repasexter.JPG"],
    ["Documents utiles","documents-utiles.html","images/Repastables.JPG"]
   ],
