@@ -344,6 +344,13 @@ if (signupForm && loginForm) {
   }
 
   document.addEventListener('click', function (event) {
+    // Les liens Ten'Up doivent toujours fonctionner, même si une photo est agrandie.
+    const tenupLink = event.target.closest && event.target.closest('a[href*="tenup.fft.fr"]');
+    if (tenupLink) {
+      if (viewer) closeViewer();
+      return;
+    }
+
     if (viewer) {
       // Le prochain clic, où qu'il soit sur la page, referme le cadre.
       event.preventDefault();
