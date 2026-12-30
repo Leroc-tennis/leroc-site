@@ -50,11 +50,12 @@
         <div class="section-heading"><p class="eyebrow">Ressources du club</p><h2>Les documents à consulter</h2></div>
         <p class="documents-intro">Chaque document peut être consulté directement ou téléchargé pour être conservé sur votre appareil.</p>
         <div class="documents-tabs" role="tablist" aria-label="Catégories de documents">
-          <button class="documents-tab active" type="button" role="tab" id="tab-club" aria-controls="panel-club" aria-selected="true" tabindex="0" data-doc-tab="club">Documents du club</button>
-          <button class="documents-tab" type="button" role="tab" id="tab-tenup" aria-controls="panel-tenup" aria-selected="false" tabindex="-1" data-doc-tab="tenup">Ten’Up et classement</button>
+          <button class="documents-tab active" type="button" role="tab" id="tab-tenup" aria-controls="panel-tenup" aria-selected="true" tabindex="0" data-doc-tab="tenup">Ten’Up et classement</button>
+          <button class="documents-tab" type="button" role="tab" id="tab-club" aria-controls="panel-club" aria-selected="false" tabindex="-1" data-doc-tab="club">Documents du club</button>
           <button class="documents-tab" type="button" role="tab" id="tab-adhesion" aria-controls="panel-adhesion" aria-selected="false" tabindex="-1" data-doc-tab="adhesion">Adhésion au club</button>
+          <button class="documents-tab" type="button" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="false" tabindex="-1" data-doc-tab="ca" hidden>CA</button>
         </div>
-        <section class="documents-panel" role="tabpanel" id="panel-club" aria-labelledby="tab-club" data-doc-panel="club">
+        <section class="documents-panel" role="tabpanel" id="panel-club" aria-labelledby="tab-club" data-doc-panel="club" hidden>
           <div class="documents-list">
             <article class="document-item"><div class="document-copy"><span class="document-number">04 · RÈGLEMENT</span><h3>Règlement intérieur du LEROC</h3><p>Règles de fonctionnement du club, adoptées le 5 novembre 2022.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="reglement-interieur-leroc.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="reglement-interieur-leroc.pdf" download>Télécharger</a></div></article>
           </div>
@@ -66,7 +67,7 @@
             <article class="document-item"><div class="document-copy"><span class="document-number">02 · AUTORISATION</span><h3>Autorisation pour prise de vue</h3><p>Autorisation concernant les photos et vidéos des licenciés.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="autorisation-prise-de-vue.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="autorisation-prise-de-vue.pdf" download>Télécharger</a></div></article>
           </div>
         </section>
-        <section class="documents-panel" role="tabpanel" id="panel-tenup" aria-labelledby="tab-tenup" data-doc-panel="tenup" hidden>
+        <section class="documents-panel" role="tabpanel" id="panel-tenup" aria-labelledby="tab-tenup" data-doc-panel="tenup">
           <div class="documents-list">
             <article class="document-item"><div class="document-copy"><span class="document-number">05 · TEN’UP</span><h3>Guide d’utilisation de l’application TEN’UP</h3><p>Guide de prise en main de l’application et de ses principales fonctions.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="guide-application-tenup.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="guide-application-tenup.pdf" download>Télécharger</a></div></article>
             <article class="document-item"><div class="document-copy"><span class="document-number">09 · RÈGLES DU JEU</span><h3>Les formats de jeu</h3><p>Présentation des sept formats de jeu — mise à jour septembre 2024.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="formats-de-jeu.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="formats-de-jeu.pdf" download>Télécharger</a></div></article>
@@ -80,6 +81,10 @@
             <article class="document-item"><div class="document-copy"><span class="document-number">07 · CALENDRIER JEUNES</span><h3>Calendrier départemental TMC Orange 7/10 ans — 2026/2027</h3><p>Tournois et rendez-vous Galaxie Orange de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-tmc-orange-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-tmc-orange-2026-2027.pdf" download>Télécharger</a></div></article>
             <article class="document-item"><div class="document-copy"><span class="document-number">08 · CALENDRIER JEUNES</span><h3>Calendrier départemental TMC Vert 7/10 ans — 2026/2027</h3><p>Tournois et rendez-vous Galaxie Vert de la saison.</p></div><div class="document-actions"><a class="document-button primary" href="#" data-document-file="calendrier-tmc-vert-2026-2027.pdf" target="_blank" rel="noopener">Consulter</a><a class="document-button" href="#" data-document-file="calendrier-tmc-vert-2026-2027.pdf" download>Télécharger</a></div></article>
           </div>
+        </section>
+        <section class="documents-panel" role="tabpanel" id="panel-ca" aria-labelledby="tab-ca" data-doc-panel="ca" hidden>
+          <div class="documents-help"><strong>Documents confidentiels du conseil d’administration</strong>Ces fichiers sont accessibles uniquement aux membres du CA et aux administrateurs validés.</div>
+          <div class="documents-list" id="ca-documents-list"><p class="documents-note">Chargement des documents réservés au CA…</p></div>
         </section>
         <p class="documents-note">Les documents sont mis à disposition à titre pratique. Pensez à vérifier leur date de mise à jour, notamment pour les guides d’utilisation des services numériques.</p>
         <p style="margin-top:1.5rem"><a class="text-link" href="plus.html">← Retour à la rubrique Plus</a></p>
@@ -101,9 +106,7 @@
             item.setAttribute('aria-selected', String(active));
             item.tabIndex = active ? 0 : -1;
           });
-          panels.forEach(panel => {
-            panel.hidden = panel.dataset.docPanel !== selected;
-          });
+          panels.forEach(panel => { panel.hidden = panel.dataset.docPanel !== selected; });
         });
       });
     })();
@@ -124,6 +127,62 @@
         ).data.publicUrl;
 
       });
+    })();
+  </script>
+  <script>
+    (async function () {
+      const tab = document.getElementById('tab-ca');
+      const list = document.getElementById('ca-documents-list');
+      const client = window.LEROC_SUPABASE_CLIENT;
+      if (!client || !tab || !list) return;
+      try {
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError || !sessionData.session) return;
+        const { data: profile, error: profileError } = await client.from('profiles')
+          .select('status,role').eq('id', sessionData.session.user.id).single();
+        if (profileError || !profile || profile.status !== 'approved' || !['ca','admin'].includes(profile.role)) return;
+        tab.hidden = false;
+        list.replaceChildren();
+        const { data: files, error } = await client.storage.from('leroc-ca-prive').list('', {
+          limit: 100, sortBy: { column: 'name', order: 'asc' }
+        });
+        if (error) throw error;
+        const documents = (files || []).filter(file => file.name && file.name !== '.emptyFolderPlaceholder');
+        if (!documents.length) {
+          const empty = document.createElement('p');
+          empty.className = 'documents-note';
+          empty.textContent = 'Aucun document confidentiel n’a encore été ajouté.';
+          list.append(empty);
+          return;
+        }
+        for (const file of documents) {
+          const { data: signed, error: signedError } = await client.storage.from('leroc-ca-prive').createSignedUrl(file.name, 600);
+          if (signedError) continue;
+          const item = document.createElement('article');
+          item.className = 'document-item';
+          const copy = document.createElement('div');
+          copy.className = 'document-copy';
+          const heading = document.createElement('h3');
+          heading.textContent = file.name.replace(/^\\d+-/, '').replace(/\\.pdf$/i, '').replace(/[-_]/g, ' ');
+          const description = document.createElement('p');
+          description.textContent = 'Document réservé au conseil d’administration.';
+          copy.append(heading, description);
+          const actions = document.createElement('div');
+          actions.className = 'document-actions';
+          const link = document.createElement('a');
+          link.className = 'document-button primary';
+          link.href = signed.signedUrl;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'Consulter';
+          actions.append(link);
+          item.append(copy, actions);
+          list.append(item);
+        }
+      } catch (error) {
+        console.error('Chargement des documents CA impossible.', error);
+        list.textContent = 'Impossible de charger les documents confidentiels pour le moment.';
+      }
     })();
   </script>
   <script src="script.js?v=20261230-pied-page4"></script>
