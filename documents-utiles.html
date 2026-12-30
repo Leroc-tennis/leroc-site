@@ -163,7 +163,7 @@
           const copy = document.createElement('div');
           copy.className = 'document-copy';
           const heading = document.createElement('h3');
-          heading.textContent = file.name.replace(/^\\d+-/, '').replace(/\\.pdf$/i, '').replace(/[-_]/g, ' ');
+          heading.textContent = file.name.replace(/^\d+-/, '').replace(/\.pdf$/i, '').replace(/[-_]/g, ' ');
           const description = document.createElement('p');
           description.textContent = 'Document réservé au conseil d’administration.';
           copy.append(heading, description);
