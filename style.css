@@ -955,3 +955,36 @@ body main>.page-hero.competitions-hero{
 .hub-hero>p{
   display:none!important;
 }
+
+
+/* REGLE GENERALE — tous les bandeaux principaux du site, sans exception */
+body main > .page-hero{
+  text-align:center!important;
+}
+body main > .page-hero > :not(h1){
+  display:none!important;
+}
+body main > .page-hero h1,
+body main > .hero h1,
+body main > .home-hero h1{
+  text-transform:uppercase!important;
+}
+/* Éclaircir uniformément toutes les photos utilisées dans les bandeaux */
+.page-hero.themed-page-hero:before{
+  background:linear-gradient(90deg,rgba(18,15,17,.24),rgba(18,15,17,.07))!important;
+}
+.le-club-subpage-hero,
+.hub-hero{
+  background-image:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url('images/Couchersoleil.JPG')!important;
+}
+body main > .page-hero.competitions-hero{
+  background-image:linear-gradient(90deg,rgba(20,15,16,.07),rgba(20,15,16,.01)),url('images/Supporters.JPG')!important;
+}
+.home-hero-shade{
+  background:linear-gradient(90deg,rgba(17,20,22,.38) 0%,rgba(17,20,22,.16) 48%,rgba(17,20,22,.02) 100%)!important;
+}
+/* Accueil : seul le titre reste dans le contenu du bandeau */
+.home-hero-content > :not(h1){
+  display:none!important;
+}
+.home-hero-caption{display:none!important;}
