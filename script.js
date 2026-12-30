@@ -21,7 +21,7 @@
     { label: 'Plus', href: 'plus.html', items: [
       ['Boutique', 'boutique.html'],
       ['École de tennis', 'galaxie-tennis.html'],
-      ['L’actu pro du tennis', 'actu-tennis.html'],
+      ['Actu du tennis Pro', 'actu-tennis.html'],
       ['Galerie photos', 'galerie-photos.html'],
       ['Documents utiles', 'documents-utiles.html'],
       ['Liens utiles', 'liens-utiles.html'],
