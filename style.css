@@ -1005,3 +1005,10 @@ body main>.page-hero.competitions-hero{
     background-position:center 52%!important;
   }
 }
+
+
+/* Photos dédiées aux quatre pages de la rubrique Le club */
+body main > .page-hero.hero-historique{background-image:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url('images/Couchersoleil.JPG')!important;}
+body main > .page-hero.hero-installations{background-image:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url('images/Nuit terrain.jpg')!important;}
+body main > .page-hero.hero-administration{background-image:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url('images/Bâche leroc.png')!important;}
+body main > .page-hero.hero-enseignants{background-image:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url('images/Terre battue.jpg')!important;}
