@@ -35,6 +35,16 @@
         <button id="upload-button" class="upload-button" type="button" disabled>Envoyer les documents</button>
         <p id="upload-status" class="upload-status" aria-live="polite"></p>
         <p><a class="text-link" href="administration-adherents.html">← Retour à l’administration</a></p>
+        <div class="upload-panel" style="margin-top:22px">
+          <h2>Documents confidentiels du CA</h2>
+          <p>Ajoutez ici les PDF réservés aux membres du conseil d’administration. Ils seront stockés dans un espace privé, distinct des documents publics du club.</p>
+          <label for="ca-document-title">Nom du document</label>
+          <input id="ca-document-title" type="text" maxlength="100" placeholder="Ex. Procès-verbal du 15 décembre 2026">
+          <label for="ca-document-file">Fichier PDF</label>
+          <input id="ca-document-file" type="file" accept="application/pdf,.pdf">
+          <button id="ca-upload-button" class="upload-button" type="button" disabled>Ajouter le document confidentiel</button>
+          <p id="ca-upload-status" class="upload-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </div></section>
   </main>
@@ -64,6 +74,36 @@
       }
       message.textContent = "Accès administrateur autorisé.";
       panel.hidden = false;
+      const caTitle = document.getElementById('ca-document-title');
+      const caFile = document.getElementById('ca-document-file');
+      const caButton = document.getElementById('ca-upload-button');
+      const caStatus = document.getElementById('ca-upload-status');
+      function updateCaButton() { caButton.disabled = !caTitle.value.trim() || !caFile.files || !caFile.files[0]; }
+      caTitle.addEventListener('input', updateCaButton);
+      caFile.addEventListener('change', updateCaButton);
+      caButton.addEventListener('click', async () => {
+        const file = caFile.files && caFile.files[0];
+        if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+          caStatus.textContent = 'Sélectionnez un fichier PDF.';
+          return;
+        }
+        const safeTitle = caTitle.value.trim().replace(/[^a-zA-Z0-9À-ÿ _-]/g, '').replace(/\\s+/g, '-').slice(0, 80);
+        const path = Date.now() + '-' + safeTitle + '.pdf';
+        caButton.disabled = true;
+        caButton.textContent = 'Envoi en cours…';
+        caStatus.textContent = 'Envoi du document confidentiel…';
+        const { error } = await client.storage.from('leroc-ca-prive').upload(path, file, {
+          upsert: false, contentType: 'application/pdf', cacheControl: '0'
+        });
+        if (error) caStatus.textContent = 'Erreur : ' + error.message;
+        else {
+          caStatus.textContent = 'Document ajouté. Il est maintenant disponible dans l’onglet CA.';
+          caTitle.value = '';
+          caFile.value = '';
+        }
+        caButton.textContent = 'Ajouter le document confidentiel';
+        updateCaButton();
+      });
       input.addEventListener('change', () => { button.disabled = !input.files || !input.files.length; status.textContent = ''; });
       const expected = [
         'charte-parent.pdf','autorisation-prise-de-vue.pdf','charte-licencie.pdf',
