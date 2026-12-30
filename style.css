@@ -914,3 +914,26 @@ footer.leroc-footer{position:relative;display:block!important;padding:42px clamp
 .leroc-footer-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .leroc-footer-top:hover{background:rgba(255,255,255,.18)}
 @media(max-width:700px){footer.leroc-footer{padding:30px 20px 56px!important}.leroc-footer-main{grid-template-columns:1fr;gap:28px}.leroc-footer-column h2{margin-bottom:16px}.leroc-footer-column nav{gap:6px}.leroc-footer-top{right:20px;bottom:12px}}
+
+
+/* Harmonisation des bandeaux photo : images plus lumineuses et titres en capitales */
+.page-hero.themed-page-hero:before{
+  background:linear-gradient(90deg,rgba(18,15,17,.34),rgba(18,15,17,.12))!important;
+}
+.le-club-subpage-hero,
+.hub-hero{
+  background-image:linear-gradient(90deg,rgba(35,18,20,.34),rgba(35,18,20,.10)),url('images/Couchersoleil.JPG')!important;
+}
+body main>.page-hero.competitions-hero{
+  background-image:linear-gradient(90deg,rgba(20,15,16,.10),rgba(20,15,16,.02)),url('images/Supporters.JPG')!important;
+}
+.home-hero-shade{
+  background:linear-gradient(90deg,rgba(17,20,22,.56) 0%,rgba(17,20,22,.30) 48%,rgba(17,20,22,.04) 100%)!important;
+}
+.hero h1,
+.home-hero h1,
+.page-hero h1,
+.le-club-subpage-hero h1,
+.hub-hero h1{
+  text-transform:uppercase!important;
+}
