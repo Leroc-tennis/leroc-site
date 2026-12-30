@@ -988,3 +988,20 @@ body main > .page-hero.competitions-hero{
   display:none!important;
 }
 .home-hero-caption{display:none!important;}
+
+
+/* Bandeaux photo LEROC — harmonisation visuelle */
+.home-hero{
+  background-image:url('images/Supporters 2.jpg')!important;
+  background-position:center 42%!important;
+}
+body main>.page-hero.competitions-hero{
+  background-image:linear-gradient(90deg,rgba(20,15,16,.48),rgba(20,15,16,.12)),url('images/Tournoi.jpg')!important;
+  background-position:center 48%!important;
+}
+@media(min-width:851px){
+  .le-club-subpage-hero{
+    background-image:linear-gradient(90deg,rgba(35,18,20,.58),rgba(35,18,20,.12)),url('images/Pelouse.jpg')!important;
+    background-position:center 52%!important;
+  }
+}
