@@ -8,10 +8,10 @@
    ["Enseignants","enseignants-dirigeants.html","images/Terre battue.jpg"]
   ],
   competitions:[
-   ["Équipes jeunes","equipes-jeunes.html","images/Supporters.JPG"],
-   ["Équipes adultes","equipes-adultes.html","images/Doubleun.JPG"],
-   ["Tournois","tournois.html","images/Lerocenfinale.JPG"],
-   ["Classements","classements.html","images/NTCofficielle.jpeg"]
+   ["Équipes jeunes","equipes-jeunes.html","images/Goûter .jpg"],
+   ["Équipes adultes","equipes-adultes.html","images/Supporters 2.jpg"],
+   ["Tournois","tournois.html","images/Tournoi.jpg"],
+   ["Classements","classements.html","images/Pelouse.jpg"]
   ],
   plus:[
    ["Boutique","boutique.html","images/Casquette.jpg"],
