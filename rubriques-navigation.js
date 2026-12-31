@@ -10,7 +10,7 @@
   competitions:[
    ["Équipes jeunes","equipes-jeunes.html","images/Goûter .jpg"],
    ["Équipes adultes","equipes-adultes.html","images/Supporters 2.jpg"],
-   ["Tournois","tournois.html","images/Tournoi.jpg"],
+   ["Tournois","tournois.html","images/Forêt leroc.png"],
    ["Classements","classements.html","images/Pelouse.jpg"]
   ],
   plus:[
