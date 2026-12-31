@@ -4,7 +4,7 @@
   club:[
    ["Historique","historique.html","images/Couchersoleil.JPG"],
    ["Installations","installations.html","images/Nuit terrain.jpg"],
-   ["Administration du club","administration-club.html","images/Bâche leroc.png"],
+   ["Administration du club","administration-club.html","images/Salleonesse.JPG"],
    ["Enseignants","enseignants-dirigeants.html","images/Terre battue.jpg"]
   ],
   competitions:[
