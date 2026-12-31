@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b5122b">
 <meta name="description" content="Découvrez les enseignants et bénévoles du LEROC.">
-<title>Nos enseignants et dirigeants — LEROC</title><link rel="stylesheet" href="style.css?v=20261231-bandeaux">
+<title>Nos enseignants et dirigeants — LEROC</title><link rel="stylesheet" href="style.css?v=20261231-bandeaux-fix2">
 <style>
 .people-wrap{max-width:1000px;margin:0 auto}.people-intro{max-width:760px;color:var(--muted);font-size:16px;line-height:1.7}
 .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
@@ -23,6 +23,19 @@ html body main > section.page-hero.le-club-subpage-hero.hero-enseignants{
   background-size:cover!important;
   background-repeat:no-repeat!important;
 }
+</style>
+<style id="enseignants-bandeau-fixe">
+html body main > section.page-hero.le-club-subpage-hero.hero-enseignants{
+  min-height:560px!important;
+  height:auto!important;
+  padding:90px 24px!important;
+  background-image:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url("images/Terre%20battue.jpg")!important;
+  background-position:center 70%!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:850px){html body main > section.page-hero.le-club-subpage-hero.hero-enseignants{min-height:460px!important;padding:72px 28px!important}}
+@media(max-width:520px){html body main > section.page-hero.le-club-subpage-hero.hero-enseignants{min-height:410px!important;padding:64px 22px!important}}
 </style>
 </head>
 <body>
