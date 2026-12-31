@@ -1,11 +1,19 @@
 {
-  "updated_at": "2026-12-30T13:00:35.487065+00:00",
+  "updated_at": "2026-12-31T01:03:16.772231+00:00",
   "sources": [
     "Franceinfo",
     "RFI",
     "RTBF"
   ],
   "articles": [
+    {
+      "title": "Six Kings Slam : Musetti s'impose face à Djokovic en finale",
+      "summary": "Au terme de quatre jours de compétition dans la capitale saoudienne, l'Italien de 24 ans, 27e mondial, s'est imposé au...",
+      "url": "https://www.rtbf.be/article/six-kings-slam-musetti-s-impose-face-a-djokovic-en-finale-11836024",
+      "source": "RTBF",
+      "published_at": "2026-12-30T21:27:44+00:00",
+      "image_url": "https://static-content.rtbf.be/article/image/770x433/a/d/e/78465f0f11295808eddd2ec4733e2213.jpg"
+    },
     {
       "title": "Russell en déroute, le Real sans trophée, Sabalenka et Swiatek dans le dur : les flops internationaux de 2026",
       "summary": "Si Kimi Antonelli est un des sportifs de l'année 2026 c'est en légère partie car il a dominé son voisin de garage....",
@@ -117,14 +125,6 @@
       "source": "RTBF",
       "published_at": "2026-12-18T07:23:31+00:00",
       "image_url": "https://static-content.rtbf.be/article/image/770x433/2/a/a/27da1b08c039980830a0bd3cd22f0784.jpg"
-    },
-    {
-      "title": "\"Mon meilleur niveau toutes les semaines\" : en 2027, Raphaël Collignon veut de la régularité",
-      "summary": "À bientôt 25 ans, Raphaël Collignon tire un bilan positif de sa 6e saison sur le circuit professionnel. \"J'ai vraiment eu...",
-      "url": "https://www.rtbf.be/article/mon-meilleur-niveau-toutes-les-semaines-en-2027-raphael-collignon-veut-de-la-regularite-11830258",
-      "source": "RTBF",
-      "published_at": "2026-12-16T06:00:00+00:00",
-      "image_url": "https://static-content.rtbf.be/article/image/770x433/b/5/5/b02fe91cc66784a92a52ad87a6664639.jpg"
     }
   ]
 }
