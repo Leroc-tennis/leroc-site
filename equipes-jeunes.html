@@ -23,6 +23,11 @@
     .galaxie-callout .galaxie-cta{display:inline-block;margin-top:8px;padding:13px 20px;border:1px solid var(--red);border-radius:7px;background:#fff;color:var(--red);font-size:18px;font-weight:700;text-decoration:none}
     .galaxie-callout .galaxie-cta:hover{background:var(--red);color:#fff}
   </style>
+<style id="competitions-banner-photo">
+body main > section.page-hero.competitions-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+body main > section.page-hero.competitions-hero > img.competitions-banner-photo{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;z-index:0!important}
+body main > section.page-hero.competitions-hero > h1{position:relative!important;z-index:1!important}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -33,7 +38,8 @@
     </nav>
   </header>
   <main>
-    <section class="page-hero competitions-hero"><p class="eyebrow">LEROC — Tennis</p><h1>Équipes jeunes</h1><p>Découvrez les catégories jeunes, leurs capitaines et leurs joueurs.</p></section>
+    <section class="page-hero competitions-hero">
+<img class="competitions-banner-photo" src="images/Goûter .jpg?v=20261231-competitions" alt="" fetchpriority="high"><p class="eyebrow">LEROC — Tennis</p><h1>Équipes jeunes</h1><p>Découvrez les catégories jeunes, leurs capitaines et leurs joueurs.</p></section>
     <section class="content-section"><div class="teams-wrap">
       <p id="teams-message" class="team-empty" role="status">Chargement des équipes…</p>
       <div id="teams-content" class="team-grid"></div>
