@@ -2,6 +2,9 @@ name: Convert HEIC images to PNG
 on:
   push:
     branches: [main]
+    paths:
+      - "images/**/*.heic"
+      - "images/**/*.HEIC"
 permissions:
   contents: write
 jobs:
