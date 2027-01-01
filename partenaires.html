@@ -22,6 +22,7 @@
     .support-button:hover{transform:translateY(-3px);box-shadow:0 12px 24px #80132735;background:linear-gradient(135deg,#86152b,#651020)}
     .support-button-copy{display:flex;flex-direction:column;align-items:center;gap:7px;line-height:1.15}.support-button-copy strong{display:inline-block;padding:4px 12px;border-radius:999px;background:#ffffff25;border:1px solid #ffffff75;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}.support-button-volunteer{font-size:19px;font-weight:900;letter-spacing:.1px}.support-button-copy small{font-size:19px;font-weight:900;letter-spacing:.1px}.support-button-donation span{font-size:18px;line-height:1}
     .support-actions{padding:76px 24px 84px;background:#fff}
+    #support-actions[hidden]{display:none!important}
     .support-section-inner>.support-kicker,.support-section-inner>h2{text-align:center}
     .support-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
     .support-card{min-height:240px;padding:27px 23px;border:1px solid #ead9dd;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#fbf5f6 100%);box-shadow:0 9px 26px #4c1d2810}
@@ -117,7 +118,7 @@
       </div>
     </section>
 
-    <section class="support-actions">
+    <section id="support-actions" class="support-actions" hidden>
       <div class="support-section-inner">
         <p class="support-kicker">Votre soutien en actions</p>
         <h2>À quoi sert votre aide ?</h2>
@@ -189,6 +190,24 @@
   <script src="supabase-config.js?v=20261220-partenaires"></script>
   <script src="access-control.js?v=20261220-partenaires"></script>
   <script src="script.js?v=20270101-liens-logos-partenaires"></script>
+  <script>
+  // La rubrique « Votre soutien en actions » est réservée aux administrateurs validés.
+  (async function(){
+    const section=document.getElementById('support-actions');
+    try{
+      const client=window.LEROC_SUPABASE_CLIENT;
+      if(!client)return;
+      const {data:sessionData,error:sessionError}=await client.auth.getSession();
+      if(sessionError||!sessionData.session)return;
+      const {data:profile,error:profileError}=await client.from('profiles').select('status,role').eq('id',sessionData.session.user.id).single();
+      if(!profileError&&profile&&profile.status==='approved'&&profile.role==='admin'){
+        section.hidden=false;
+      }
+    }catch(error){
+      console.error('Vérification des droits de la rubrique soutien impossible.',error);
+    }
+  })();
+  </script>
   <script>
   (async function(){
     const grid=document.getElementById('partners-grid');
