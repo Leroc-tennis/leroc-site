@@ -39,14 +39,22 @@
     /* Titres des trois rubriques : rouge profond, plus grands et centrés. */
     .home-news-section .home-section-heading,
     .home-competitions .home-section-heading,
-    .home-partners-heading { text-align:center; }
+    .home-partners-heading {
+      width:100%;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
     .home-news-section .home-section-heading h2,
     .home-competitions .home-section-heading h2,
     .home-partners-heading h2 {
+      width:100%;
+      text-align:center;
       color:#a71932;
-      font-size:clamp(30px,3.2vw,40px);
-      line-height:1.15;
-      margin:0;
+      font-size:clamp(36px,4.2vw,50px);
+      line-height:1.12;
+      margin:0 auto;
     }
     .home-news-section .home-section-heading h2 em,
     .home-competitions .home-section-heading h2 em,
