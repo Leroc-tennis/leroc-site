@@ -12,6 +12,21 @@
     .home-pending-alert{position:absolute;top:14px;right:clamp(16px,5vw,72px);z-index:5;max-width:min(330px,42%);padding:8px 12px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:#fff;color:#7f1727;font-size:12px;line-height:1.35;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.14)}
     @media(max-width:700px){.home-pending-alert{top:10px;right:12px;max-width:58%;font-size:10px;padding:6px 8px}.hero{padding-top:46px}}
 .home-club-cta{display:flex;justify-content:center;padding:30px 20px 44px;background:#fff}.home-club-cta .home-action-primary{min-width:190px;padding:16px 30px;font-size:15px;justify-content:center}.home-stats{grid-template-columns:repeat(6,minmax(0,1fr));padding:34px 22px}.home-stats>div{padding:8px 10px}.home-stats strong{font-size:clamp(34px,3.8vw,48px)}.home-stats small{font-size:12px}.home-news-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:22px 0 24px}.home-news-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 5px 18px rgba(20,20,20,.05)}.home-news-card img{display:block;width:100%;height:245px;object-fit:contain;background:#f4f1ee;padding:7px;box-sizing:border-box}.home-news-card-copy{padding:13px 15px}.home-news-card h3{font:800 16px/1.3 Manrope,sans-serif;margin:0 0 8px}.home-news-card time{display:block;color:var(--red);font-size:11px;font-weight:800;text-transform:capitalize;margin-bottom:8px}.home-news-card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}.home-news-empty{color:var(--muted);padding:12px 0}@media(max-width:900px){.home-stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.home-stats>div:nth-child(3){border-right:0}.home-news-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:25px 12px}.home-stats>div:nth-child(2n){border-right:0}.home-news-list{grid-template-columns:repeat(5,minmax(210px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.home-news-card{scroll-snap-align:start}.home-news-card img{height:250px}.home-news-card-copy{padding:11px}.home-news-card h3{font-size:14px}}
+
+    .home-news-more{display:flex;justify-content:center;margin:32px 0 0}.home-news-more .home-action-primary{min-width:190px;justify-content:center}
+    .home-competitions{padding:82px clamp(24px,10vw,150px);background:#fff}
+    .home-competition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+    .home-competition-card{position:relative;display:flex;align-items:flex-end;min-height:250px;overflow:hidden;background:#343434 center/cover no-repeat;background-image:linear-gradient(0deg,rgba(16,18,20,.78),rgba(16,18,20,.05) 72%),var(--competition-image);color:#fff}
+    .home-competition-card span{position:relative;padding:22px;font:800 21px/1.2 Manrope,sans-serif}
+    .home-competition-card:hover{filter:brightness(1.08)}
+    .home-partners{display:flex;flex-direction:column;align-items:center;padding:76px clamp(24px,10vw,150px);background:var(--home-paper)}
+    .home-partners-heading{text-align:center}.home-partners-heading>p:last-child{color:var(--home-muted)}
+    .home-partners-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:center;width:100%;margin:28px 0 12px}
+    .home-partner-logo{min-height:120px;padding:15px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e8e5e1;border-radius:8px;box-shadow:0 5px 18px #2023260c}
+    .home-partner-logo img{display:block;width:100%;height:88px;object-fit:contain}
+    .home-partners-empty{grid-column:1/-1;text-align:center;color:var(--home-muted)}
+    @media(max-width:900px){.home-competition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:600px){.home-competitions{padding:58px 20px}.home-competition-grid{gap:12px}.home-competition-card{min-height:190px}.home-competition-card span{padding:15px;font-size:17px}.home-partners{padding:55px 20px}.home-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-partner-logo{min-height:100px}.home-partner-logo img{height:70px}}
   </style>
 </head>
 <body>
@@ -61,29 +76,23 @@
         <a class="home-text-link" href="actualites.html">Toutes les actualités <span>→</span></a>
       </div>
       <div id="home-news-list" class="home-news-list"><p class="home-news-empty">Chargement des dernières actualités…</p></div>
+      <div class="home-news-more"><a class="home-action-primary" href="actualites.html">En voir plus <span>→</span></a></div>
     </section>
 
-    <section class="home-discover">
+    <section class="home-competitions">
       <div class="home-section-top">
         <div class="home-section-heading">
-          <p class="eyebrow">LEROC en mouvement</p>
-          <h2>Vivez le club <em>à votre rythme</em></h2>
-          <p>Que vous soyez joueur, parent, compétiteur ou simplement curieux, il y a une place pour vous au LEROC.</p>
+          <p class="eyebrow">La vie sportive du club</p>
+          <h2>Les <em>compétitions</em></h2>
+          <p>Retrouvez les équipes, les tournois et les classements du LEROC.</p>
         </div>
+        <a class="home-text-link" href="competitions.html">Toutes les compétitions <span>→</span></a>
       </div>
-      <div class="home-feature-grid">
-        <a class="home-feature home-feature-large" href="galaxie-tennis.html">
-          <img src="images/Doubleun.JPG" alt="Joueurs du LEROC sur les courts" loading="lazy">
-          <span class="home-feature-overlay"></span><span class="home-feature-content"><small>Apprendre &amp; progresser</small><strong>L'école de tennis</strong><span>Découvrir les cours et les jeunes joueurs ↗</span></span>
-        </a>
-        <a class="home-feature" href="equipes-adultes.html">
-          <img src="images/Supporters.JPG" alt="Les supporters du LEROC" loading="lazy">
-          <span class="home-feature-overlay"></span><span class="home-feature-content"><small>Esprit d'équipe</small><strong>Nos équipes</strong><span>Adultes et jeunes ↗</span></span>
-        </a>
-        <a class="home-feature" href="tournois.html">
-          <img src="images/Lerocenfinale.JPG" alt="Compétition de tennis du LEROC" loading="lazy">
-          <span class="home-feature-overlay"></span><span class="home-feature-content"><small>Sur les courts</small><strong>Compétitions &amp; tournois</strong><span>Suivre la saison sportive ↗</span></span>
-        </a>
+      <div class="home-competition-grid">
+        <a class="home-competition-card" href="equipes-jeunes.html" style="--competition-image:url('images/Goûter .jpg')"><span>Équipes jeunes</span></a>
+        <a class="home-competition-card" href="equipes-adultes.html" style="--competition-image:url('images/Supporters 2.jpg')"><span>Équipes adultes</span></a>
+        <a class="home-competition-card" href="tournois.html" style="--competition-image:url('images/Vue aérienne .jpg')"><span>Tournois</span></a>
+        <a class="home-competition-card" href="classements.html" style="--competition-image:url('images/Pelouse.jpg')"><span>Classements</span></a>
       </div>
     </section>
 
@@ -113,8 +122,9 @@
     </section>
 
     <section class="home-partners">
-      <div><p class="eyebrow">Merci pour leur soutien</p><h2>Nos <em>partenaires</em></h2><p>Leur engagement contribue à faire vivre le tennis sur notre territoire.</p></div>
-      <a class="home-text-link" href="partenaires.html">Découvrir nos partenaires <span>→</span></a>
+      <div class="home-partners-heading"><p class="eyebrow">Merci pour leur soutien</p><h2>Nos <em>partenaires</em></h2><p>Leur engagement contribue à faire vivre le tennis sur notre territoire.</p></div>
+      <div id="home-partners-grid" class="home-partners-grid" aria-live="polite"><p class="home-partners-empty">Chargement des partenaires…</p></div>
+      <a class="home-text-link" href="partenaires.html">Tous nos partenaires <span>→</span></a>
     </section>
   </main>
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Lesperon Raquette Onesse Club</small></footer>
@@ -175,6 +185,29 @@
           .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, refreshPendingRequests)
           .subscribe();
       }
+
+      async function loadHomePartners() {
+        const grid=document.getElementById('home-partners-grid');
+        if(!grid)return;
+        const {data,error}=await client.from('club_partners').select('name,website,facebook_url,logo_url').eq('is_published',true).order('sort_order',{ascending:true}).order('name',{ascending:true});
+        grid.replaceChildren();
+        if(error){const p=document.createElement('p');p.className='home-partners-empty';p.textContent='Les logos des partenaires sont momentanément indisponibles.';grid.append(p);return;}
+        const partners=(data||[]).filter(item=>item.logo_url);
+        if(!partners.length){const p=document.createElement('p');p.className='home-partners-empty';p.textContent='Les partenaires du LEROC seront présentés ici prochainement.';grid.append(p);return;}
+        partners.forEach(item=>{
+          let destination='';
+          if((item.name||'').trim().toLowerCase()==='bnl')destination='https://www.facebook.com/BNLandes.fr';
+          else for(const candidate of [item.website,item.facebook_url]){if(!candidate)continue;try{const url=new URL(candidate);if(['http:','https:'].includes(url.protocol)){destination=url.href;break;}}catch(_){}}
+          const img=document.createElement('img');img.src=item.logo_url;img.alt='Logo de '+item.name;img.loading='lazy';
+          const holder=destination?document.createElement('a'):document.createElement('div');
+          holder.className='home-partner-logo';
+          if(destination){holder.href=destination;holder.target='_blank';holder.rel='noopener noreferrer';holder.setAttribute('aria-label','Visiter '+item.name+' — nouvelle fenêtre');}
+          holder.append(img);grid.append(holder);
+        });
+      }
+      loadHomePartners();
+      if(client.channel){client.channel('leroc-partenaires-accueil').on('postgres_changes',{event:'*',schema:'public',table:'club_partners'},loadHomePartners).subscribe();}
+
       // Afficher automatiquement sur l'accueil les dernières actualités publiées dans le module Actualités.
       async function loadHomeNews() {
         const list = document.getElementById('home-news-list');
