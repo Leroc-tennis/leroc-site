@@ -27,6 +27,23 @@
     .home-partners-empty{grid-column:1/-1;text-align:center;color:var(--home-muted)}
     @media(max-width:900px){.home-competition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:600px){.home-competitions{padding:58px 20px}.home-competition-grid{gap:12px}.home-competition-card{min-height:190px}.home-competition-card span{padding:15px;font-size:17px}.home-partners{padding:55px 20px}.home-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-partner-logo{min-height:100px}.home-partner-logo img{height:70px}}
+
+    /* Accueil : six compteurs sur deux lignes, y compris sur mobile. */
+    .home-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:700px){
+      .home-stats{grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 8px;gap:8px}
+      .home-stats>div{padding:8px 4px}
+      .home-stats strong{font-size:clamp(22px,6vw,34px)}
+      .home-stats small{font-size:10px;line-height:1.25}
+    }
+    /* Titres de rubriques en rouge profond, sans changement de couleur sur les mots en italique. */
+    .home-news-section .home-section-heading h2,
+    .home-news-section .home-section-heading h2 em,
+    .home-competitions .home-section-heading h2,
+    .home-competitions .home-section-heading h2 em,
+    .home-partners-heading h2,
+    .home-partners-heading h2 em{color:#a71932}
+
   </style>
 </head>
 <body>
@@ -63,7 +80,7 @@
     </section>
 
     <section class="home-club-cta" aria-label="Découvrir le club">
-      <a class="home-action-primary" href="le-club.html">Le club <span>→</span></a>
+      <a class="home-action-primary" href="le-club.html">Le club</a>
     </section>
 
     <section class="home-news-section">
