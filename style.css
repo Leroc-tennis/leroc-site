@@ -1021,3 +1021,17 @@ body main .page-hero.le-club-subpage-hero.hero-administration{
 body main .page-hero.le-club-subpage-hero.hero-enseignants{
   background:linear-gradient(90deg,rgba(35,18,20,.24),rgba(35,18,20,.07)),url('images/Terre battue.jpg') center 48%/cover no-repeat!important;
 }
+
+
+/* Accueil : six compteurs répartis sur trois colonnes */
+.home-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-stats>div:nth-child(3n){border-right:0}
+.home-stats>div:nth-child(-n+3){border-bottom:1px solid #e8e5e1}
+.home-stats>div:nth-child(n+4){padding-top:16px}
+@media(max-width:600px){
+ .home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-stats>div:nth-child(3n){border-right:1px solid #e8e5e1}
+ .home-stats>div:nth-child(2n){border-right:0}
+ .home-stats>div:nth-child(-n+4){border-bottom:1px solid #e8e5e1}
+ .home-stats>div:nth-child(n+5){border-bottom:0}
+}
