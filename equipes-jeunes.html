@@ -8,15 +8,20 @@
   <link rel="stylesheet" href="style.css?v=20261230-footer-nologo">
   <style>
     .teams-wrap{max-width:1100px;margin:0 auto}
-    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    .team-card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
-    .team-group-photo{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cream);display:block}
-    .team-card-body{padding:18px}
-    .team-card h2{margin:0 0 8px;font:700 20px Manrope,sans-serif}
-    .team-meta{font-size:14px;color:var(--muted);margin:7px 0}
-    .team-players{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-    .team-player{background:var(--cream);padding:7px 10px;border-radius:3px;font-size:14px}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;align-items:stretch}
+    .team-card{position:relative;border:1px solid #e8e1e2;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(45,20,25,.07);height:100%}
+    .team-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--red),#e6a1aa);z-index:2}
+    .team-card-tenup{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease}
+    .team-card-tenup:hover{box-shadow:0 14px 32px rgba(75,20,30,.16);transform:translateY(-5px);border-color:#d9aab0}
+    .team-card-tenup:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+    .team-group-photo{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;background:var(--cream);display:block;border-bottom:1px solid #eee6e7}
+    .team-card-body{padding:21px 22px 23px}
+    .team-card h3{margin:0 0 13px;padding-bottom:11px;border-bottom:1px solid #f0e6e8;color:#292326;font:800 21px/1.3 Manrope,sans-serif;letter-spacing:-.25px}
+    .team-meta{display:inline-flex;align-items:center;margin:4px 5px 4px 0;padding:7px 10px;border-radius:7px;background:#faf2f3;color:#71313b;font-size:13px;font-weight:600;line-height:1.35}
+    .team-players{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px;padding-top:15px;border-top:1px solid #f0e9ea}
+    .player{text-align:center;font-size:12px;font-weight:600;color:#4b4244;background:#f6f5f5;border:1px solid #eee9e9;border-radius:999px;padding:7px 10px}
     .team-empty{padding:18px;background:var(--cream);border-left:3px solid var(--red);margin:18px 0}
+    @media(max-width:600px){.team-grid{grid-template-columns:1fr;gap:17px}.team-card-body{padding:18px}.team-card h3{font-size:19px}.team-players{gap:7px}}
     .galaxie-callout{padding:24px 26px!important;margin:0 0 28px!important}
     .galaxie-callout strong{font-size:20px;line-height:1.45}
     .galaxie-callout p{font-size:18px;line-height:1.65}
@@ -64,16 +69,24 @@ body main > section.page-hero.competitions-hero > h1{position:relative!important
       const {data:players,error:playerError}=await client.from('youth_team_players').select('*').order('display_order');
       if(playerError){message.textContent="Impossible de charger les joueurs pour le moment.";return;}
       message.hidden=true;
+      const tenupByTeam=[
+        {match:/11\\s*[/\\-]\\s*12.*vert.*fill|fill.*11\\s*[/\\-]\\s*12.*vert/i,url:'https://tenup.fft.fr/championnat/82686230?division=145596&phase=235643&poule=514735'},
+        {match:/11\\s*[/\\-]\\s*12.*vert.*gar|gar.*11\\s*[/\\-]\\s*12.*vert/i,url:'https://tenup.fft.fr/championnat/82686229?division=145595&phase=235642&poule=514733'},
+        {match:/8\\s*[/\\-]\\s*10.*orange|orange.*8\\s*[/\\-]\\s*10/i,url:'https://tenup.fft.fr/championnat/82703438?division=147278&phase=238770&poule=518816'},
+        {match:/11\\s*[/\\-]\\s*12.*dur.*gar|gar.*11\\s*[/\\-]\\s*12.*dur/i,url:'https://tenup.fft.fr/championnat/82686232?division=145593&phase=235640&poule=514722'}
+      ];
       teams.forEach(team=>{
-        const card=document.createElement('article');card.className='team-card';
+        const tenup=tenupByTeam.find(item=>item.match.test(team.name||''))?.url;
+        const card=document.createElement(tenup?'a':'article');card.className='team-card'+(tenup?' team-card-tenup':'');
+        if(tenup){card.href=tenup;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label','Ouvrir sur Ten’Up : '+team.name);}
         if(team.group_photo_url){const img=document.createElement('img');img.className='team-group-photo';img.src=team.group_photo_url;img.alt='Photo de groupe — '+team.name;card.append(img);}
         const body=document.createElement('div');body.className='team-card-body';
-        const title=document.createElement('h2');title.textContent=team.name;body.append(title);
+        const title=document.createElement('h3');title.textContent=team.name;body.append(title);
         if(team.captain){const p=document.createElement('p');p.className='team-meta';p.textContent='Capitaine : '+team.captain;body.append(p);}
         if(team.note){const p=document.createElement('p');p.className='team-meta';p.textContent=team.note;body.append(p);}
         const roster=(players||[]).filter(p=>p.team_id===team.id);
         if(roster.length){const people=document.createElement('div');people.className='team-players';
-          roster.forEach(player=>{const item=document.createElement('span');item.className='team-player';item.textContent=[player.first_name,player.last_name].filter(Boolean).join(' ');people.append(item);});
+          roster.forEach(player=>{const item=document.createElement('div');item.className='player';item.textContent=[player.first_name,player.last_name].filter(Boolean).join(' ');people.append(item);});
           body.append(people);
         }
         card.append(body);root.append(card);
