@@ -36,13 +36,21 @@
       .home-stats strong{font-size:clamp(22px,6vw,34px)}
       .home-stats small{font-size:10px;line-height:1.25}
     }
-    /* Titres de rubriques en rouge profond, sans changement de couleur sur les mots en italique. */
+    /* Titres des trois rubriques : rouge profond, plus grands et centrés. */
+    .home-news-section .home-section-heading,
+    .home-competitions .home-section-heading,
+    .home-partners-heading { text-align:center; }
     .home-news-section .home-section-heading h2,
-    .home-news-section .home-section-heading h2 em,
     .home-competitions .home-section-heading h2,
+    .home-partners-heading h2 {
+      color:#a71932;
+      font-size:clamp(30px,3.2vw,40px);
+      line-height:1.15;
+      margin:0;
+    }
+    .home-news-section .home-section-heading h2 em,
     .home-competitions .home-section-heading h2 em,
-    .home-partners-heading h2,
-    .home-partners-heading h2 em{color:#a71932}
+    .home-partners-heading h2 em { color:#a71932; }
 
   </style>
 </head>
@@ -127,7 +135,7 @@
     </section>
 
     <section class="home-partners">
-      <div class="home-partners-heading"><p class="eyebrow">Merci pour leur soutien</p><h2>Nos <em>partenaires</em></h2><p>Leur engagement contribue à faire vivre le tennis sur notre territoire.</p></div>
+      <div class="home-partners-heading"><h2>Nos <em>partenaires</em></h2></div>
       <div id="home-partners-grid" class="home-partners-grid" aria-live="polite"><p class="home-partners-empty">Chargement des partenaires…</p></div>
       <a class="home-text-link" href="partenaires.html">Tous nos partenaires <span>→</span></a>
     </section>
