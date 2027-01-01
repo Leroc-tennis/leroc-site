@@ -360,7 +360,7 @@ if (signupForm && loginForm) {
     }
 
     const img = event.target.closest && event.target.closest('img');
-    if (!img || img.closest('.leroc-photo-viewer') || img.closest('.tenup-link') || img.classList.contains('brand-mark')) return;
+    if (!img || img.closest('.leroc-photo-viewer') || img.closest('.tenup-link') || img.closest('.partner-logo-link') || img.classList.contains('brand-mark')) return;
     if (!img.currentSrc && !img.src) return;
 
     event.preventDefault();
