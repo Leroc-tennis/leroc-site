@@ -408,7 +408,7 @@ if (signupForm && loginForm) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
       </button>
     </div>
-    <div class="leroc-footer-credit" style="margin:28px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);text-align:center;color:rgba(255,255,255,.88);font-size:13px;letter-spacing:.2px;">
+    <div class="leroc-footer-credit" style="margin:28px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);text-align:left;color:rgba(255,255,255,.88);font-size:15px;letter-spacing:.2px;">
       Site réalisé avec ❤️ par Jeff
     </div>`;
   const topButton = footer.querySelector('.leroc-footer-top');
