@@ -1054,3 +1054,7 @@ body main > section.home-hero > img.home-hero-photo{
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* Crédit du site : alignement forcé à gauche sur toutes les pages */
+footer.leroc-footer > .leroc-footer-credit{display:block!important;width:100%!important;max-width:none!important;margin:28px 0 0!important;padding:14px 0 0!important;border-top:1px solid rgba(255,255,255,.22)!important;box-sizing:border-box!important;text-align:left!important;color:rgba(255,255,255,.88)!important;font-size:15px!important;letter-spacing:.2px!important;}
