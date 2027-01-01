@@ -25,6 +25,7 @@
 <label for="partner-activity">Activité</label><input id="partner-activity" maxlength="180" placeholder="Ex. Artisan, commerce, entreprise…">
 <label for="partner-description">Présentation</label><textarea id="partner-description" maxlength="1200" placeholder="Quelques mots sur le partenaire ou son soutien au club"></textarea>
 <label for="partner-website">Site internet (facultatif)</label><input id="partner-website" type="url" maxlength="500" placeholder="https://…">
+<label for="partner-facebook">Page Facebook (facultatif)</label><input id="partner-facebook" type="url" maxlength="500" placeholder="https://www.facebook.com/…">
 <label for="partner-logo">Logo (JPG, PNG ou WEBP — 5 Mo maximum)</label><input id="partner-logo" type="file" accept="image/jpeg,image/png,image/webp">
 <p id="current-logo" class="admin-note">Aucun logo sélectionné.</p>
 <label for="partner-order">Ordre d’affichage</label><input id="partner-order" type="number" min="0" step="1" value="0">
@@ -69,7 +70,7 @@
    if(item.logo_url){const img=document.createElement('img');img.src=item.logo_url;img.alt='Logo de '+item.name;card.append(img);}
    const body=document.createElement('div'),title=document.createElement('h3'),activity=document.createElement('p'),desc=document.createElement('p'),state=document.createElement('p');
    title.textContent=item.name;activity.textContent=item.activity||'';desc.textContent=item.description||'';state.className='partner-state';state.textContent=item.is_published?'Publié':'Masqué';body.append(title);if(item.activity)body.append(activity);if(item.description)body.append(desc);body.append(state);
-   const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{el('partner-id').value=item.id;el('partner-name').value=item.name;el('partner-activity').value=item.activity||'';el('partner-description').value=item.description||'';el('partner-website').value=item.website||'';el('partner-order').value=item.sort_order??0;el('partner-published').checked=!!item.is_published;el('current-logo').textContent=item.logo_url?'Un logo est déjà enregistré. Choisissez un fichier uniquement pour le remplacer.':'Aucun logo enregistré.';el('form-heading').textContent='Modifier un partenaire';save.textContent='Enregistrer les modifications';el('cancel-edit').hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'});});
+   const edit=document.createElement('button');edit.textContent='Modifier';edit.addEventListener('click',()=>{el('partner-id').value=item.id;el('partner-name').value=item.name;el('partner-activity').value=item.activity||'';el('partner-description').value=item.description||'';el('partner-website').value=item.website||'';el('partner-facebook').value=item.facebook_url||'';el('partner-order').value=item.sort_order??0;el('partner-published').checked=!!item.is_published;el('current-logo').textContent=item.logo_url?'Un logo est déjà enregistré. Choisissez un fichier uniquement pour le remplacer.':'Aucun logo enregistré.';el('form-heading').textContent='Modifier un partenaire';save.textContent='Enregistrer les modifications';el('cancel-edit').hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'});});
    const del=document.createElement('button');del.className='secondary';del.textContent='Supprimer';del.addEventListener('click',async()=>{if(!confirm('Supprimer définitivement ce partenaire ?'))return;const {error}=await client.from('club_partners').delete().eq('id',item.id);if(error){status.textContent='Suppression impossible : '+error.message;return;}await load();});
    body.append(edit,del);card.append(body);list.append(card);
   });
@@ -80,8 +81,10 @@
    const id=el('partner-id').value,old=items.find(x=>x.id===id);let logoUrl=old?.logo_url||null;
    const file=el('partner-logo').files[0];if(file)logoUrl=await upload(file);
    const website=el('partner-website').value.trim();
+   const facebook=el('partner-facebook').value.trim();
    if(website&&!/^https?:\/\//i.test(website))throw new Error('Le lien du site internet doit commencer par https:// ou http://.');
-   const payload={name:el('partner-name').value.trim(),activity:el('partner-activity').value.trim()||null,description:el('partner-description').value.trim()||null,website:website||null,logo_url:logoUrl,sort_order:Math.max(0,Number(el('partner-order').value)||0),is_published:el('partner-published').checked,updated_at:new Date().toISOString()};
+   if(facebook&&!/^https?:\/\//i.test(facebook))throw new Error('Le lien Facebook doit commencer par https:// ou http://.');
+   const payload={name:el('partner-name').value.trim(),activity:el('partner-activity').value.trim()||null,description:el('partner-description').value.trim()||null,website:website||null,facebook_url:facebook||null,logo_url:logoUrl,sort_order:Math.max(0,Number(el('partner-order').value)||0),is_published:el('partner-published').checked,updated_at:new Date().toISOString()};
    if(!payload.name)throw new Error('Renseignez le nom du partenaire.');
    const result=id?await client.from('club_partners').update(payload).eq('id',id):await client.from('club_partners').insert(payload);
    if(result.error)throw result.error;reset();status.textContent='Partenaire enregistré.';await load();
