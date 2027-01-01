@@ -11,7 +11,7 @@
     .hero{position:relative}
     .home-pending-alert{position:absolute;top:14px;right:clamp(16px,5vw,72px);z-index:5;max-width:min(330px,42%);padding:8px 12px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:#fff;color:#7f1727;font-size:12px;line-height:1.35;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.14)}
     @media(max-width:700px){.home-pending-alert{top:10px;right:12px;max-width:58%;font-size:10px;padding:6px 8px}.hero{padding-top:46px}}
-    .home-news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 24px}.home-news-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 5px 18px rgba(20,20,20,.05)}.home-news-card img{display:block;width:100%;height:175px;object-fit:contain;background:#f4f1ee;padding:7px;box-sizing:border-box}.home-news-card-copy{padding:13px 15px}.home-news-card h3{font:800 16px/1.3 Manrope,sans-serif;margin:0 0 8px}.home-news-card time{display:block;color:var(--red);font-size:11px;font-weight:800;text-transform:capitalize;margin-bottom:8px}.home-news-card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}.home-news-empty{color:var(--muted);padding:12px 0}@media(max-width:700px){.home-news-list{grid-template-columns:1fr;gap:12px}.home-news-card{display:grid;grid-template-columns:110px minmax(0,1fr)}.home-news-card img{height:100%;min-height:120px}.home-news-card-copy{padding:11px}.home-news-card h3{font-size:14px}}
+.home-club-cta{display:flex;justify-content:center;padding:30px 20px 44px;background:#fff}.home-club-cta .home-action-primary{min-width:190px;padding:16px 30px;font-size:15px;justify-content:center}.home-stats{grid-template-columns:repeat(6,minmax(0,1fr));padding:34px 22px}.home-stats>div{padding:8px 10px}.home-stats strong{font-size:clamp(34px,3.8vw,48px)}.home-stats small{font-size:12px}.home-news-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:22px 0 24px}.home-news-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 5px 18px rgba(20,20,20,.05)}.home-news-card img{display:block;width:100%;height:245px;object-fit:contain;background:#f4f1ee;padding:7px;box-sizing:border-box}.home-news-card-copy{padding:13px 15px}.home-news-card h3{font:800 16px/1.3 Manrope,sans-serif;margin:0 0 8px}.home-news-card time{display:block;color:var(--red);font-size:11px;font-weight:800;text-transform:capitalize;margin-bottom:8px}.home-news-card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}.home-news-empty{color:var(--muted);padding:12px 0}@media(max-width:900px){.home-stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.home-stats>div:nth-child(3){border-right:0}.home-news-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:25px 12px}.home-stats>div:nth-child(2n){border-right:0}.home-news-list{grid-template-columns:repeat(5,minmax(210px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.home-news-card{scroll-snap-align:start}.home-news-card img{height:250px}.home-news-card-copy{padding:11px}.home-news-card h3{font-size:14px}}
   </style>
 </head>
 <body>
@@ -47,16 +47,8 @@
       <div><strong>21</strong><small>équipes engagées</small></div>
     </section>
 
-    <section class="home-section home-intro">
-      <div class="home-section-heading">
-        <p class="eyebrow">Bienvenue chez nous</p>
-        <h2>Un club à taille humaine,<br><em>une passion qui nous rassemble.</em></h2>
-      </div>
-      <div class="home-intro-copy">
-        <p>Depuis maintenant 50 ans, LEROC fait vivre la passion du tennis au cœur de nos deux villages. Avec plus de 100 licenciés, notre association rassemble petits et grands, jeunes et adultes autour d'une même passion.</p>
-        <p>Compétitions, école de tennis, entraînements, animations et moments de convivialité : au LEROC, le tennis est avant tout une histoire de partage et de bonne humeur.</p>
-        <a class="home-text-link" href="le-club.html">En savoir plus sur le club <span>↗</span></a>
-      </div>
+    <section class="home-club-cta" aria-label="Découvrir le club">
+      <a class="home-action-primary" href="le-club.html">Le club <span>→</span></a>
     </section>
 
     <section class="home-news-section">
@@ -124,7 +116,7 @@
       <div><p class="eyebrow">Merci pour leur soutien</p><h2>Nos <em>partenaires</em></h2><p>Leur engagement contribue à faire vivre le tennis sur notre territoire.</p></div>
       <a class="home-text-link" href="partenaires.html">Découvrir nos partenaires <span>→</span></a>
     </section>
-  </main>n>
+  </main>
   <footer><strong>LEROC</strong><span>Lesperon Raquette Onesse Club</span><small>© LEROC — Lesperon Raquette Onesse Club</small></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261220-homefix2"></script>
@@ -194,7 +186,7 @@
         const today=new Date(); const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
         const future=items.filter(item=>item.event_date>=todayKey);
         const past=items.filter(item=>item.event_date<todayKey).sort((a,b)=>b.event_date.localeCompare(a.event_date));
-        const selected=(future.length?future:past).slice(0,3);
+        const selected=(future.length?future:past).slice(0,5);
         if(!selected.length){const p=document.createElement('p');p.className='home-news-empty';p.textContent='Aucun événement annoncé pour le moment. Revenez bientôt !';list.append(p);return;}
         selected.forEach(item=>{const card=document.createElement('a');card.className='home-news-card';card.href='actualites.html';const img=document.createElement('img');img.src=item.image_url;img.alt='Affiche de '+item.title;img.loading='lazy';const copy=document.createElement('div');copy.className='home-news-card-copy';const title=document.createElement('h3');title.textContent=item.title;const date=document.createElement('time');date.dateTime=item.event_date;date.textContent=new Date(item.event_date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});copy.append(title,date);if(item.description){const desc=document.createElement('p');desc.textContent=item.description;copy.append(desc);}card.append(img,copy);list.append(card);});
       }
