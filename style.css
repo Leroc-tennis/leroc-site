@@ -215,7 +215,7 @@ body img:not(.brand-mark){cursor:zoom-in}
 
 /* === Accueil LEROC : nouvelle identité éditoriale inspirée des grands clubs === */
 .home-redesign{--home-red:#a71932;--home-ink:#202326;--home-muted:#6b7075;--home-paper:#f6f5f2}
-.home-hero{position:relative;isolation:isolate;min-height:570px;display:flex;align-items:center;padding:86px clamp(24px,9vw,138px);color:#fff;background:#25282a url('images/Supporters.JPG') center 43%/cover no-repeat;overflow:hidden}
+.home-hero{position:relative;isolation:isolate;min-height:570px;display:flex;align-items:center;padding:86px clamp(24px,9vw,138px);color:#fff;background:#25282a url('images/Pelouse.jpg') center 43%/cover no-repeat;overflow:hidden}
 .home-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,20,22,.86) 0%,rgba(17,20,22,.62) 48%,rgba(17,20,22,.12) 100%)}
 .home-hero-content{max-width:760px;position:relative;z-index:1}
 .home-hero .eyebrow{color:#f4cbd2;letter-spacing:2.4px}
