@@ -56,6 +56,14 @@
     .partner-pdf-slot h3{margin:0 0 6px;color:#8f172c;font:800 19px/1.3 Manrope,sans-serif}
     .partner-pdf-slot p{margin:0;color:#665d60;font-size:14px;line-height:1.6}
     @media(max-width:600px){.support-partner{padding:54px 20px}.partner-pdf-slot{align-items:flex-start;padding:20px;gap:15px}.partner-pdf-icon{flex-basis:48px;width:48px;height:48px}}
+    .support-volunteer{padding:76px 24px 84px;background:linear-gradient(135deg,#f3e5e8 0%,#f8f1ef 52%,#eee3e1 100%)}
+    .support-volunteer-intro{max-width:920px;margin:0 0 30px;color:#51484a;font-size:17px;line-height:1.8}
+    .volunteer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .volunteer-card{padding:25px 24px;border:1px solid #ead3d9;border-radius:17px;background:#fff;box-shadow:0 8px 22px #4c1d2810}
+    .volunteer-card h3{margin:0 0 9px;color:#94182f;font:800 19px/1.25 Manrope,'DM Sans',sans-serif}
+    .volunteer-card p{margin:0;color:#62585b;font-size:15px;line-height:1.7}
+    @media(max-width:850px){.volunteer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.support-volunteer{padding:54px 20px}.volunteer-grid{grid-template-columns:1fr;gap:13px}.volunteer-card{padding:21px;border-radius:15px}}
     .support-sponsors{padding:65px 24px 75px;background:#fff}
     .support-sponsors .support-kicker,.support-sponsors h2{text-align:center}
     .support-sponsors h2{margin:0;color:#292326;font:800 clamp(28px,3.5vw,38px) Manrope,sans-serif}
@@ -154,7 +162,19 @@
         </div>
       </div>
     </section>
-    <section id="benevolat" class="support-placeholder" aria-label="Être bénévole"><span>3</span><p>Être bénévole — cette partie sera ajoutée ensuite.</p></section>
+    <section id="benevolat" class="support-volunteer">
+      <div class="support-section-inner">
+        <div class="support-step-heading"><span class="support-step-number">3</span><div><p class="support-kicker">La vie du club • Engagement bénévole</p><h2>Être bénévole</h2></div></div>
+        <p class="support-volunteer-intro">Avec plus de 100 licenciés, le LEROC ne pourrait pas vivre et se développer sans ses bénévoles. Que ce soit pour aider lors d’un tournoi, participer à la vie du club ou donner un coup de main ponctuel, toutes les bonnes volontés sont les bienvenues : chacun peut contribuer à sa manière, selon ses envies et ses disponibilités.</p>
+        <div class="volunteer-grid">
+          <article class="volunteer-card"><h3>Tournois</h3><p>Préparer les terrains, installer les équipements, tenir la buvette ou donner un coup de main pour la cuisson.</p></article>
+          <article class="volunteer-card"><h3>Matchs jeunes</h3><p>Apporter un gâteau pour partager un moment convivial avec les jeunes et leurs familles.</p></article>
+          <article class="volunteer-card"><h3>Club-house</h3><p>Participer au nettoyage annuel, réaliser quelques petits travaux ou contribuer à l’entretien des installations.</p></article>
+          <article class="volunteer-card"><h3>Décisions</h3><p>Rejoindre le conseil d’administration ou participer aux travaux d’une commission pour faire avancer le club.</p></article>
+          <article class="volunteer-card"><h3>Vos idées</h3><p>Vous avez une compétence particulière, une envie ou une idée à partager ? Parlons-en !</p></article>
+        </div>
+      </div>
+    </section>
 
     <section class="support-sponsors">
       <div class="support-section-inner">
