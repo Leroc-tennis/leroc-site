@@ -70,10 +70,10 @@ body main > section.page-hero.competitions-hero > h1{position:relative!important
       if(playerError){message.textContent="Impossible de charger les joueurs pour le moment.";return;}
       message.hidden=true;
       const tenupByTeam=[
-        {match:/11\\s*[/\\-]\\s*12.*vert.*fill|fill.*11\\s*[/\\-]\\s*12.*vert/i,url:'https://tenup.fft.fr/championnat/82686230?division=145596&phase=235643&poule=514735'},
-        {match:/11\\s*[/\\-]\\s*12.*vert.*gar|gar.*11\\s*[/\\-]\\s*12.*vert/i,url:'https://tenup.fft.fr/championnat/82686229?division=145595&phase=235642&poule=514733'},
-        {match:/8\\s*[/\\-]\\s*10.*orange|orange.*8\\s*[/\\-]\\s*10/i,url:'https://tenup.fft.fr/championnat/82703438?division=147278&phase=238770&poule=518816'},
-        {match:/11\\s*[/\\-]\\s*12.*dur.*gar|gar.*11\\s*[/\\-]\\s*12.*dur/i,url:'https://tenup.fft.fr/championnat/82686232?division=145593&phase=235640&poule=514722'}
+        {match:/11\s*[/\\-]\s*12.*vert.*fill|fill.*11\s*[/\\-]\s*12.*vert/i,url:'https://tenup.fft.fr/championnat/82686230?division=145596&phase=235643&poule=514735'},
+        {match:/11\s*[/\\-]\s*12.*vert.*gar|gar.*11\s*[/\\-]\s*12.*vert/i,url:'https://tenup.fft.fr/championnat/82686229?division=145595&phase=235642&poule=514733'},
+        {match:/8\s*[/\\-]\s*10.*orange|orange.*8\s*[/\\-]\s*10/i,url:'https://tenup.fft.fr/championnat/82703438?division=147278&phase=238770&poule=518816'},
+        {match:/11\s*[/\\-]\s*12.*dur.*gar|gar.*11\s*[/\\-]\s*12.*dur/i,url:'https://tenup.fft.fr/championnat/82686232?division=145593&phase=235640&poule=514722'}
       ];
       teams.forEach(team=>{
         const tenup=tenupByTeam.find(item=>item.match.test(team.name||''))?.url;
