@@ -1063,6 +1063,6 @@ footer.leroc-footer > .leroc-footer-credit{display:block!important;width:100%!im
 /* Qualifications NTC : photo du groupe au Cap d'Agde */
 body main > .page-hero.competitions-hero.hero-ntc{
   background-image:linear-gradient(90deg,rgba(20,15,16,.22),rgba(20,15,16,.06)),url('images/Groupe%20Agde.jpg')!important;
-  background-position:center 42%!important;
+  background-position:center 25%!important;
   background-size:cover!important;
 }
