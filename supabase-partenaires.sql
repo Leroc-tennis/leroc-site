@@ -7,13 +7,15 @@ create table if not exists public.club_partners (
   activity text,
   description text,
   website text,
+  facebook_url text,
   logo_url text,
   sort_order integer not null default 0,
   is_published boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
-);
+ );
 
+alter table public.club_partners add column if not exists facebook_url text;
 alter table public.club_partners enable row level security;
 
 drop policy if exists "Public can read published club partners" on public.club_partners;
