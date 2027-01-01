@@ -21,7 +21,16 @@
     .partner-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
     .partner-actions .button{margin-top:0}
     .partner-secondary{background:#f5f2f2;color:var(--red)}
-    @media(max-width:760px){.partners-grid{grid-template-columns:1fr}.partner-empty{min-height:115px}.partner-panel{padding:21px}}
+    .support-intro{max-width:850px;margin-bottom:28px;color:var(--muted)}
+    .support-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+    .support-card{padding:22px 20px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:10px;box-shadow:0 5px 18px rgba(30,20,20,.05)}
+    .support-card h3{margin:0 0 10px;color:var(--red);font-size:1.08rem}
+    .support-card p{margin:0;color:var(--muted);line-height:1.6}
+    .support-callout{max-width:900px;margin-top:28px;padding:24px 26px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+    .support-callout h3{margin:0 0 8px}
+    .support-callout p{margin:0;color:var(--muted)}
+    @media(max-width:900px){.support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.partners-grid{grid-template-columns:1fr}.partner-empty{min-height:115px}.partner-panel{padding:21px}.support-grid{grid-template-columns:1fr}.support-card{padding:19px}}
   </style>
 </head>
 <body>
@@ -42,6 +51,18 @@
     </section>
 
     <section class="content-section" style="background:var(--cream)">
+      <div class="section-heading"><p class="eyebrow">Votre soutien en actions</p><h2>Le club avance grâce à vous</h2></div>
+      <p class="support-intro">Formation des jeunes, équipes, installations et moments de convivialité : chaque soutien contribue à faire vivre le Lesperon Raquette Onesse Club. Grâce à vous, le LEROC peut poursuivre ses projets et accompagner ses adhérents tout au long de la saison.</p>
+      <div class="support-grid">
+        <article class="support-card"><h3>Former les jeunes</h3><p>Accompagner les enfants dans leur découverte du tennis, leur progression et leur plaisir de jouer au sein de l’école de tennis.</p></article>
+        <article class="support-card"><h3>Faire vivre les équipes</h3><p>Permettre aux joueuses et joueurs de représenter le LEROC dans les championnats et les compétitions tout au long de l’année.</p></article>
+        <article class="support-card"><h3>Entretenir nos installations</h3><p>Contribuer à l’entretien et à l’amélioration de nos six courts répartis sur les communes d’Onesse-Laharie et de Lesperon.</p></article>
+        <article class="support-card"><h3>Partager la vie du club</h3><p>Faire vivre les tournois, les animations et les rendez-vous qui rassemblent les adhérents, les familles et les habitants.</p></article>
+      </div>
+      <div class="support-callout"><h3>Chaque contribution compte</h3><p>Qu’il soit financier, matériel ou humain, votre soutien aide le LEROC à développer ses activités et à préparer l’avenir du club.</p></div>
+    </section>
+
+    <section class="content-section" style="background:var(--cream)">
       <div class="section-heading"><p class="eyebrow">Soutenir le LEROC</p><h2>Devenir partenaire ou sponsor</h2></div>
       <div class="partner-panel">
         <p>Vous êtes une entreprise, un commerçant ou un acteur local et vous souhaitez soutenir le LEROC ? Le club propose des possibilités de partenariat pour accompagner ses activités, ses équipes et ses événements.</p>
@@ -56,6 +77,15 @@
         <p>Vous souhaitez soutenir le LEROC et contribuer à la vie du club ? Votre don aide à accompagner les activités, les équipes et les projets du club.</p>
         <p>Pour connaître les modalités de don, contactez le club.</p>
         <div class="partner-actions"><a class="button" href="contacter-club.html">Contacter le club</a></div>
+      </div>
+    </section>
+
+    <section class="content-section" style="background:var(--cream)">
+      <div class="section-heading"><p class="eyebrow">Un peu de votre temps</p><h2>Donner un coup de main au club</h2></div>
+      <div class="partner-panel">
+        <p>La vie du LEROC repose aussi sur l’engagement de ses bénévoles. Accueil lors des rencontres, aide pendant les tournois, accompagnement des équipes, animations ou petits coups de main : chacun peut participer selon ses envies et ses disponibilités.</p>
+        <p>Vous avez un peu de temps ou une idée à partager ? Nous serons heureux d’en discuter avec vous.</p>
+        <div class="partner-actions"><a class="button" href="contacter-club.html">Proposer votre aide</a></div>
       </div>
     </section>
   </main>
