@@ -1035,3 +1035,22 @@ body main .page-hero.le-club-subpage-hero.hero-enseignants{
  .home-stats>div:nth-child(-n+4){border-bottom:1px solid #e8e5e1}
  .home-stats>div:nth-child(n+5){border-bottom:0}
 }
+
+
+/* Accueil : image réelle du bandeau, prioritaire sur les anciens fonds CSS. */
+body main > section.home-hero{
+  background:#25282a!important;
+}
+body main > section.home-hero > img.home-hero-photo{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-2!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center 43%!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
