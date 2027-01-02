@@ -1087,3 +1087,13 @@ body main > .page-hero.competitions-hero.hero-ntc{min-height:560px!important;pad
 .club-page-card.ntc-tournoi-card .number{display:none!important}
 .club-page-card.ntc-tournoi-card h3{width:100%;margin:0 0 8px!important;text-align:center!important}
 .club-page-card.ntc-tournoi-card p{text-align:center!important}
+
+
+/* Correction ferme : titre NTC centré tout en haut du cadre photo */
+.club-page-card.ntc-tournoi-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;position:relative!important;min-height:280px!important;padding:24px 22px!important;gap:0!important}
+.club-page-card.ntc-tournoi-card .ntc-tournoi-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 45%!important;z-index:0!important}
+.club-page-card.ntc-tournoi-card:before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 70%,rgba(0,0,0,.25))!important;z-index:1!important;pointer-events:none!important}
+.club-page-card.ntc-tournoi-card>*:not(.ntc-tournoi-photo){position:relative!important;z-index:2!important}
+.club-page-card.ntc-tournoi-card .number{display:none!important}
+.club-page-card.ntc-tournoi-card h3{display:block!important;width:100%!important;margin:0!important;padding:0!important;text-align:center!important;color:#fff!important}
+.club-page-card.ntc-tournoi-card p{width:100%!important;margin:8px 0 0!important;text-align:center!important;color:#fff!important}
