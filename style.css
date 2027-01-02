@@ -1059,10 +1059,3 @@ body main > section.home-hero > img.home-hero-photo{
 /* Crédit du site : alignement forcé à gauche sur toutes les pages */
 footer.leroc-footer > .leroc-footer-credit{display:block!important;width:100%!important;max-width:none!important;margin:28px 0 0!important;padding:14px 0 0!important;border-top:1px solid rgba(255,255,255,.22)!important;box-sizing:border-box!important;text-align:left!important;color:rgba(255,255,255,.88)!important;font-size:15px!important;letter-spacing:.2px!important;}
 
-
-/* Qualifications NTC : photo du groupe au Cap d'Agde */
-body main > .page-hero.competitions-hero.hero-ntc{
-  background-image:linear-gradient(90deg,rgba(20,15,16,.22),rgba(20,15,16,.06)),url('images/Groupe%20Agde.jpg')!important;
-  background-position:center 25%!important;
-  background-size:cover!important;
-}
