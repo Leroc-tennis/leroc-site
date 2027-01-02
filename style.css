@@ -1066,3 +1066,7 @@ body main > .page-hero.competitions-hero.hero-ntc{
   background-position:center 25%!important;
   background-size:cover!important;
 }
+
+/* Qualifications NTC : bandeau principal agrandi */
+body main > .page-hero.competitions-hero.hero-ntc{min-height:560px!important;padding-top:150px!important;padding-bottom:150px!important;}
+@media(max-width:600px){body main > .page-hero.competitions-hero.hero-ntc{min-height:440px!important;padding-top:115px!important;padding-bottom:115px!important;}}
