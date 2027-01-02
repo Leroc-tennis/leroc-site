@@ -1080,3 +1080,10 @@ body main > .page-hero.competitions-hero.hero-ntc{min-height:560px!important;pad
 .club-page-card.ntc-tournoi-card .number{margin-bottom:auto}
 .club-page-card.ntc-tournoi-card h3{margin-top:24px}
 .club-page-card.ntc-tournoi-card p{margin-bottom:0}
+
+
+/* Carte Qualifications NTC : titre centré en haut de la photo */
+.club-page-card.ntc-tournoi-card{align-items:center!important;justify-content:flex-start!important;text-align:center!important;padding-top:24px!important}
+.club-page-card.ntc-tournoi-card .number{display:none!important}
+.club-page-card.ntc-tournoi-card h3{width:100%;margin:0 0 8px!important;text-align:center!important}
+.club-page-card.ntc-tournoi-card p{text-align:center!important}
